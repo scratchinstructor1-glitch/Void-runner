@@ -6,6 +6,9 @@ waiting in the dark. Grab glowing orbs and gems, chain near-miss combos into
 FEVER mode, pick your ship skin, and collect shield, magnet, slow-mo and 2×
 power-ups as the levels speed up.
 
+Sign in with Google to save your best score and compete on the global
+top-10 leaderboard.
+
 **Play:** https://scratchinstructor1-glitch.github.io/Void-runner/
 
 ## How to play
@@ -16,11 +19,14 @@ power-ups as the levels speed up.
 - **FEVER:** chain a ×12 combo to trigger FEVER mode
 - **Boss:** beware the dreadnought every 3 levels
 - Choose your ship (Nova, Viper, Solar, Venom) before you launch
+- **Leaderboard:** sign in with Google and your best score joins the global
+  top 10 (you can still play without signing in)
 
 ## About this site
 
-The whole game is a single self-contained `index.html` (it only loads fonts
-from Google Fonts, with system-font fallbacks). It's hosted free with GitHub
+The whole game is a single `index.html`. It loads fonts from Google Fonts
+(with system-font fallbacks) and uses Firebase Authentication and Firestore
+for Google sign-in and the global leaderboard. It's hosted free with GitHub
 Pages from the `main` branch of this repository.
 
 ## Updating the game

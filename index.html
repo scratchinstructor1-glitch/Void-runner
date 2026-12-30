@@ -224,6 +224,7 @@
   .overlay {
     position: absolute; inset: 0; z-index: 5; border-radius: 20px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
+    justify-content: safe center;
     text-align: center; padding: 20px 18px; gap: 5px; overflow-y: auto;
     background:
       radial-gradient(85% 70% at 50% 40%, rgba(6,10,44,.16), rgba(2,3,18,.60) 78%),
@@ -365,6 +366,138 @@
   }
   .new-best[hidden] { display: none; }
 
+  /* ---------- Google sign-in + global leaderboard ---------- */
+  .menu-main { display: flex; flex-direction: column; align-items: center; min-width: 0; width: 100%; }
+  .menu-side {
+    width: min(410px, 100%); margin-top: 20px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  @media (min-width: 920px) {
+    .overlay.split:not([hidden]) {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(310px, 0.9fr);
+      align-items: center; align-content: safe center;
+      gap: 34px; padding: 24px 38px;
+    }
+    .menu-side { margin-top: 0; width: 100%; }
+    .board-jump { display: none !important; }
+  }
+  .auth-box, .board {
+    border-radius: 18px; padding: 14px 16px;
+    background: linear-gradient(165deg, rgba(16,24,64,.82), rgba(6,10,38,.78) 60%, rgba(24,8,52,.82));
+    border: 1px solid rgba(125,211,252,.38);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 18px 44px rgba(0,0,0,.5), 0 0 30px rgba(56,189,248,.12);
+    backdrop-filter: blur(10px);
+    text-align: left;
+  }
+  .google-btn {
+    width: 100%; display: flex; align-items: center; justify-content: center; gap: 11px;
+    border: 0; border-radius: 999px; padding: 12px 20px; min-height: 48px;
+    background: linear-gradient(180deg, #ffffff, #e8eef7);
+    color: #1f2937; font-size: 16px; font-weight: 700; letter-spacing: .01em;
+    box-shadow: 0 10px 28px rgba(0,0,0,.45), inset 0 1px 0 #fff;
+    transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+  }
+  .google-btn svg { width: 20px; height: 20px; flex: 0 0 auto; }
+  .google-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 14px 34px rgba(0,0,0,.5), 0 0 22px rgba(125,211,252,.35); }
+  .google-btn:active:not(:disabled) { transform: scale(.98); }
+  .google-btn:disabled { opacity: .55; cursor: wait; }
+  .auth-note { margin: 9px 2px 0; font-size: 13.5px; font-weight: 600; line-height: 1.4; color: #a9cdea; text-align: center; }
+  .auth-note.warn { color: #fda4af; }
+  .player-row { display: flex; align-items: center; gap: 12px; }
+  .player-photo {
+    width: 44px; height: 44px; border-radius: 50%; flex: 0 0 auto; object-fit: cover;
+    border: 2px solid rgba(103,232,249,.85);
+    box-shadow: 0 0 18px rgba(34,211,238,.55);
+    background: #0e2a4a;
+  }
+  .player-avatar-fallback {
+    width: 44px; height: 44px; border-radius: 50%; flex: 0 0 auto;
+    display: grid; place-items: center;
+    font-family: "Orbitron", sans-serif; font-weight: 900; font-size: 18px; color: #03131f;
+    background: linear-gradient(160deg, #a5f3fc, #22d3ee 60%, #0284c7);
+    border: 2px solid rgba(207,250,254,.9);
+    box-shadow: 0 0 18px rgba(34,211,238,.55);
+  }
+  .player-meta { min-width: 0; flex: 1 1 auto; }
+  .player-name {
+    font-family: "Orbitron", sans-serif; font-weight: 800; font-size: 15px; letter-spacing: .04em; color: #fff;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .player-sub { font-size: 13px; font-weight: 600; color: #8fd8f7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .signout-btn {
+    flex: 0 0 auto; border-radius: 999px; padding: 8px 14px; min-height: 40px;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.35); color: #e8f6ff;
+    font-size: 13px; font-weight: 700; letter-spacing: .06em;
+  }
+  .signout-btn:active { transform: scale(.96); }
+  .board-head {
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    font-family: "Orbitron", sans-serif; font-weight: 900; letter-spacing: .22em;
+    font-size: 15px; color: #fde68a;
+    text-shadow: 0 0 18px rgba(245,158,11,.65);
+    margin: 2px 0 11px;
+  }
+  .board-head svg { width: 19px; height: 19px; flex: 0 0 auto; filter: drop-shadow(0 0 8px rgba(245,158,11,.8)); }
+  .board-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .board-list li {
+    display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+    padding: 6px 10px 6px 7px; border-radius: 11px;
+    background: rgba(255,255,255,.045);
+    border: 1px solid transparent;
+  }
+  .board-list li.me {
+    background: linear-gradient(90deg, rgba(34,211,238,.28), rgba(167,139,250,.22));
+    border-color: rgba(103,232,249,.75);
+    box-shadow: 0 0 18px rgba(34,211,238,.35), inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  .rank-badge {
+    width: 27px; height: 27px; border-radius: 50%; display: grid; place-items: center;
+    font-family: "Orbitron", sans-serif; font-weight: 900; font-size: 13px; color: #bfe3ff;
+    background: rgba(125,211,252,.14); border: 1px solid rgba(125,211,252,.35);
+  }
+  .rank-badge.r1 { background: linear-gradient(160deg, #fef3c7, #f59e0b); color: #451a03; border-color: #fde68a; box-shadow: 0 0 16px rgba(245,158,11,.75); }
+  .rank-badge.r2 { background: linear-gradient(160deg, #f8fafc, #94a3b8); color: #1e293b; border-color: #e2e8f0; box-shadow: 0 0 12px rgba(226,232,240,.55); }
+  .rank-badge.r3 { background: linear-gradient(160deg, #fed7aa, #c2703d); color: #431407; border-color: #fdba74; box-shadow: 0 0 12px rgba(217,119,6,.6); }
+  .board-name {
+    font-size: 16px; font-weight: 700; color: #eaf7ff; letter-spacing: .02em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .board-name .you-tag {
+    flex: 0 0 auto; font-size: 10px; font-weight: 800; letter-spacing: .14em; color: #03131f;
+    background: linear-gradient(180deg, #a5f3fc, #22d3ee); border-radius: 999px; padding: 2px 8px;
+  }
+  .board-score {
+    font-family: "Orbitron", sans-serif; font-weight: 800; font-size: 16px; color: #fff;
+    font-variant-numeric: tabular-nums; text-shadow: 0 0 12px rgba(103,232,249,.5);
+  }
+  .board-msg { margin: 4px 2px 2px; text-align: center; font-size: 14.5px; font-weight: 600; color: #a9cdea; line-height: 1.45; }
+  .save-status {
+    margin-top: 12px; max-width: 460px; font-size: 15px; font-weight: 700; line-height: 1.45;
+    color: #a5f3fc; text-shadow: 0 2px 10px rgba(0,0,0,.9);
+  }
+  .save-status[data-kind="success"] { color: #fde68a; text-shadow: 0 0 16px rgba(245,158,11,.6), 0 2px 10px rgba(0,0,0,.9); }
+  .save-status[data-kind="error"] { color: #fda4af; }
+  .save-status[hidden] { display: none; }
+  .save-status .retry-btn {
+    margin-left: 8px; border-radius: 999px; padding: 5px 14px; min-height: 36px;
+    background: rgba(255,255,255,.1); border: 1px solid rgba(253,164,175,.7); color: #ffe4e6;
+    font-size: 13px; font-weight: 800; letter-spacing: .08em; vertical-align: 1px;
+  }
+  .board-jump { margin-top: 12px; }
+  @media (max-width: 560px) {
+    .overlay { padding: 14px 14px; }
+    .overlay p.lede { margin-top: 6px; font-size: 15px; }
+    .how { margin-top: 10px; gap: 6px; }
+    .how span { padding: 5px 10px; font-size: 13px; }
+    .skin-picker { margin-top: 10px; }
+    .skin-btn .dot { width: 36px; height: 36px; }
+    .big-btn { margin-top: 12px; padding: 14px 38px; }
+    .menu-side { margin-top: 16px; }
+    .auth-box, .board { padding: 12px 13px; }
+  }
+
   footer {
     flex: 0 0 auto; text-align: center; padding: 9px 14px 12px;
     font-size: 14px; font-weight: 600; color: #6f97b8; letter-spacing: .04em;
@@ -407,27 +540,41 @@
     <div id="chips" aria-hidden="true"></div>
     <button id="dashBtn" type="button" aria-label="Dash">DASH</button>
 
-    <section class="overlay" id="startScreen">
-      <p class="kicker">SURPRISE, JAMIL</p>
-      <h2>VOID<br><span class="pink">RUNNER</span></h2>
-      <div class="infinity-badge">&#8734; INFINITY EDITION &#8734;</div>
-      <p class="lede">Blasters armed, hunter drones incoming, and a dreadnought waiting in the dark. Blast the asteroids, grab the orbs and gems, chain combos into FEVER — and survive the boss.</p>
-      <div class="how">
-        <span><b>Drag / mouse / WASD</b> to steer</span>
-        <span><b>Blasters</b> fire by themselves</span>
-        <span><b>Space / DASH</b> to smash through</span>
-        <span><b>Combo &times;12</b> = FEVER mode</span>
-      </div>
-      <div class="skin-picker">
-        <div class="skin-title">CHOOSE YOUR SHIP</div>
-        <div class="skin-row" id="skinRow">
-          <button class="skin-btn selected" type="button" data-skin="0" aria-label="Nova Cyan ship"><span class="dot" style="background: radial-gradient(circle at 35% 30%, #ecfeff, #22d3ee 55%, #155e75);"></span>NOVA</button>
-          <button class="skin-btn" type="button" data-skin="1" aria-label="Magenta Viper ship"><span class="dot" style="background: radial-gradient(circle at 35% 30%, #fdf2f8, #ec4899 55%, #831843);"></span>VIPER</button>
-          <button class="skin-btn" type="button" data-skin="2" aria-label="Solar Gold ship"><span class="dot" style="background: radial-gradient(circle at 35% 30%, #fffbeb, #f59e0b 55%, #92400e);"></span>SOLAR</button>
-          <button class="skin-btn" type="button" data-skin="3" aria-label="Venom Lime ship"><span class="dot" style="background: radial-gradient(circle at 35% 30%, #f7fee7, #84cc16 55%, #365314);"></span>VENOM</button>
+    <section class="overlay split" id="startScreen">
+      <div class="menu-main">
+        <p class="kicker">SURPRISE, JAMIL</p>
+        <h2>VOID<br><span class="pink">RUNNER</span></h2>
+        <div class="infinity-badge">&#8734; INFINITY EDITION &#8734;</div>
+        <p class="lede">Blasters armed, hunter drones incoming, and a dreadnought waiting in the dark. Blast the asteroids, grab the orbs and gems, chain combos into FEVER — and survive the boss.</p>
+        <div class="how">
+          <span><b>Drag / mouse / WASD</b> to steer</span>
+          <span><b>Blasters</b> fire by themselves</span>
+          <span><b>Space / DASH</b> to smash through</span>
+          <span><b>Combo &times;12</b> = FEVER mode</span>
         </div>
+        <div class="skin-picker">
+          <div class="skin-title">CHOOSE YOUR SHIP</div>
+          <div class="skin-row" id="skinRow">
+            <button class="skin-btn selected" type="button" data-skin="0" aria-label="Nova Cyan ship"><span class="dot" style="background: radial-gradient(circle at 35% 30%, #ecfeff, #22d3ee 55%, #155e75);"></span>NOVA</button>
+            <button class="skin-btn" type="button" data-skin="1" aria-label="Magenta Viper ship"><span class="dot" style="background: radial-gradient(circle at 35% 30%, #fdf2f8, #ec4899 55%, #831843);"></span>VIPER</button>
+            <button class="skin-btn" type="button" data-skin="2" aria-label="Solar Gold ship"><span class="dot" style="background: radial-gradient(circle at 35% 30%, #fffbeb, #f59e0b 55%, #92400e);"></span>SOLAR</button>
+            <button class="skin-btn" type="button" data-skin="3" aria-label="Venom Lime ship"><span class="dot" style="background: radial-gradient(circle at 35% 30%, #f7fee7, #84cc16 55%, #365314);"></span>VENOM</button>
+          </div>
+        </div>
+        <button class="big-btn" id="startBtn" type="button">&#9654;&nbsp; LAUNCH</button>
+        <button class="ghost-btn board-jump" id="menuBoardBtn" type="button">GOOGLE LOGIN &amp; LEADERBOARD &#8595;</button>
       </div>
-      <button class="big-btn" id="startBtn" type="button">&#9654;&nbsp; LAUNCH</button>
+      <aside class="menu-side" id="menuSide">
+        <div class="auth-box" id="menuAuth" aria-live="polite"></div>
+        <div class="board" aria-label="Global leaderboard, top 10">
+          <div class="board-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/><path d="M12 14v3"/><path d="M8.5 20h7"/><path d="M12 17c-1.7 0-3 1.3-3 3h6c0-1.7-1.3-3-3-3z"/></svg>
+            GLOBAL TOP 10
+          </div>
+          <ol class="board-list" id="menuBoardList"></ol>
+          <p class="board-msg" id="menuBoardMsg">Loading the global leaderboard&hellip;</p>
+        </div>
+      </aside>
     </section>
 
     <section class="overlay" id="pauseScreen" hidden>
@@ -439,14 +586,29 @@
       <button class="ghost-btn" id="menuFromPauseBtn" type="button">CHANGE SHIP</button>
     </section>
 
-    <section class="overlay" id="overScreen" hidden>
-      <p class="kicker" id="overKicker">SHIP DOWN</p>
-      <div class="final-score" id="finalScore">0</div>
-      <p class="rank" id="finalRank"></p>
-      <div class="stat-grid" id="finalStats"></div>
-      <div class="new-best" id="newBest" hidden>&#9733; NEW BEST &#9733;</div>
-      <button class="big-btn" id="againBtn" type="button">&#8635;&nbsp; FLY AGAIN</button>
-      <button class="ghost-btn" id="menuFromOverBtn" type="button">CHANGE SHIP</button>
+    <section class="overlay split" id="overScreen" hidden>
+      <div class="menu-main">
+        <p class="kicker" id="overKicker">SHIP DOWN</p>
+        <div class="final-score" id="finalScore">0</div>
+        <p class="rank" id="finalRank"></p>
+        <div class="stat-grid" id="finalStats"></div>
+        <div class="new-best" id="newBest" hidden>&#9733; NEW BEST &#9733;</div>
+        <p class="save-status" id="saveStatus" aria-live="polite" hidden></p>
+        <button class="big-btn" id="againBtn" type="button">&#8635;&nbsp; FLY AGAIN</button>
+        <button class="ghost-btn" id="menuFromOverBtn" type="button">CHANGE SHIP</button>
+        <button class="ghost-btn board-jump" id="overBoardBtn" type="button">VIEW LEADERBOARD &#8595;</button>
+      </div>
+      <aside class="menu-side" id="overSide">
+        <div class="auth-box" id="overAuth" aria-live="polite"></div>
+        <div class="board" aria-label="Global leaderboard, top 10">
+          <div class="board-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/><path d="M12 14v3"/><path d="M8.5 20h7"/><path d="M12 17c-1.7 0-3 1.3-3 3h6c0-1.7-1.3-3-3-3z"/></svg>
+            GLOBAL TOP 10
+          </div>
+          <ol class="board-list" id="overBoardList"></ol>
+          <p class="board-msg" id="overBoardMsg">Loading the global leaderboard&hellip;</p>
+        </div>
+      </aside>
     </section>
   </div>
 
@@ -1003,6 +1165,7 @@
     ship.angle = -Math.PI / 2; ship.bank = 0; ship.trail = [];
     combo = 0; fever = 0; hideCombo(); updateChips();
     startScreen.hidden = false; pauseScreen.hidden = true; overScreen.hidden = true;
+    startScreen.scrollTop = 0;
   }
 
   function pauseGame() {
@@ -1059,9 +1222,27 @@
     }
     document.getElementById("finalStats").innerHTML = html;
     document.getElementById("newBest").hidden = !isBest;
-    setTimeout(function () { if (state === "over") overScreen.hidden = false; }, 750);
+    setTimeout(function () {
+      if (state === "over") { overScreen.hidden = false; overScreen.scrollTop = 0; }
+    }, 750);
     sfx.over();
+    /* Hand the score to the Google / leaderboard layer if it loaded.
+       The game never depends on it: signed out or offline, play goes on. */
+    try {
+      if (window.VoidRunnerCloud && window.VoidRunnerCloud.onGameOver) {
+        window.VoidRunnerCloud.onGameOver(final);
+      }
+    } catch (err) { /* leaderboard is a bonus, never break the game */ }
   }
+
+  /* Lets the cloud layer raise the HUD best to the player's saved
+     global best, so BEST follows them across devices. */
+  window.VoidRunnerGame = {
+    noteCloudBest: function (n) {
+      n = Math.floor(Number(n) || 0);
+      if (n > best) { best = n; bestVal.textContent = String(best); }
+    }
+  };
 
   /* ---------------- HUD helpers ---------------- */
   function updateHud(force) {
@@ -3253,6 +3434,439 @@
   updateHud(true);
   updateHearts();
   requestAnimationFrame(frame);
+})();
+</script>
+
+<!-- Firebase (Google sign-in + Firestore leaderboard).
+     Classic compat builds from Google's CDN, deferred so the game
+     starts instantly even if the network is slow or offline. -->
+<script defer src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var firebaseConfig = {
+    apiKey: "AIzaSyB5Pvp8xQbfYP1TxqBcLeBpb56dmlqZ-Xs",
+    authDomain: "void-runner-307c9.firebaseapp.com",
+    projectId: "void-runner-307c9",
+    storageBucket: "void-runner-307c9.firebasestorage.app",
+    messagingSenderId: "699780310589",
+    appId: "1:699780310589:web:f5ca9c4c43d1c574bd2c54"
+  };
+
+  var authBoxes = [document.getElementById("menuAuth"), document.getElementById("overAuth")];
+  var boardLists = [document.getElementById("menuBoardList"), document.getElementById("overBoardList")];
+  var boardMsgs = [document.getElementById("menuBoardMsg"), document.getElementById("overBoardMsg")];
+  var saveStatusEl = document.getElementById("saveStatus");
+  var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var GOOGLE_G =
+    '<svg viewBox="0 0 48 48" aria-hidden="true">' +
+    '<path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/>' +
+    '<path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>' +
+    '<path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/>' +
+    '<path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.2 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/>' +
+    "</svg>";
+
+  var cloud = {
+    ready: false,        // Firebase SDK loaded and initialised
+    offline: false,      // SDK failed to load (offline / blocked)
+    auth: null,
+    db: null,
+    user: null,
+    userBest: null,      // null = not fetched yet, 0 = no saved score
+    board: [],
+    boardState: "loading", // loading | ready | error | offline
+    pendingScore: null,  // last game-over score waiting to be saved
+    signingIn: false,
+    saving: false,
+    authMsg: "",
+    authMsgWarn: false
+  };
+
+  function fmt(n) {
+    n = Math.floor(Number(n) || 0);
+    return n.toLocaleString ? n.toLocaleString("en-US") : String(n);
+  }
+  function escapeHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function playerName(user) {
+    var name = (user && user.displayName) || "";
+    if (!name && user && user.email) name = String(user.email).split("@")[0];
+    name = String(name || "Void Runner").trim().slice(0, 40);
+    return name || "Void Runner";
+  }
+
+  /* ---------------- rendering ---------------- */
+  function renderAuth() {
+    var html;
+    if (cloud.user) {
+      var name = playerName(cloud.user);
+      var photo = cloud.user.photoURL && /^https:\/\//.test(cloud.user.photoURL)
+        ? cloud.user.photoURL : "";
+      var avatar = photo
+        ? '<img class="player-photo" src="' + escapeHtml(photo) + '" alt="" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">'
+        : '<span class="player-avatar-fallback" aria-hidden="true">' + escapeHtml(name.charAt(0).toUpperCase()) + "</span>";
+      var sub = cloud.userBest === null
+        ? "Signed in — your scores save to the leaderboard"
+        : cloud.userBest > 0
+          ? "Leaderboard best: " + fmt(cloud.userBest)
+          : "No leaderboard score yet — go fly!";
+      html =
+        '<div class="player-row">' + avatar +
+          '<div class="player-meta">' +
+            '<div class="player-name">' + escapeHtml(name) + "</div>" +
+            '<div class="player-sub">' + escapeHtml(sub) + "</div>" +
+          "</div>" +
+          '<button class="signout-btn" type="button" data-cloud-action="signout">SIGN OUT</button>' +
+        "</div>";
+      if (cloud.authMsg) {
+        html += '<p class="auth-note' + (cloud.authMsgWarn ? " warn" : "") + '">' + escapeHtml(cloud.authMsg) + "</p>";
+      }
+    } else if (cloud.offline) {
+      html =
+        '<button class="google-btn" type="button" disabled>' + GOOGLE_G + "Sign in with Google</button>" +
+        '<p class="auth-note warn">The leaderboard is offline right now — you can still play! ' +
+        "Check your connection and reload to sign in.</p>";
+    } else if (!cloud.ready) {
+      html =
+        '<button class="google-btn" type="button" disabled>' + GOOGLE_G + "Connecting to Google&hellip;</button>" +
+        '<p class="auth-note">Loading sign-in and the global leaderboard&hellip;</p>';
+    } else {
+      html =
+        '<button class="google-btn" type="button" data-cloud-action="signin"' +
+          (cloud.signingIn ? " disabled" : "") + ">" + GOOGLE_G +
+          (cloud.signingIn ? "Opening Google sign-in&hellip;" : "Sign in with Google") +
+        "</button>" +
+        '<p class="auth-note' + (cloud.authMsgWarn ? " warn" : "") + '">' +
+          escapeHtml(cloud.authMsg ||
+            "Sign in to save your best score and climb the global leaderboard. Playing without signing in works too!") +
+        "</p>";
+    }
+    for (var i = 0; i < authBoxes.length; i++) {
+      if (authBoxes[i]) authBoxes[i].innerHTML = html;
+    }
+  }
+
+  function renderBoard() {
+    var msg = "";
+    if (cloud.boardState === "loading") msg = "Loading the global leaderboard…";
+    else if (cloud.boardState === "offline") msg = "Leaderboard offline — scores will appear when you're back online. The game still plays!";
+    else if (cloud.boardState === "error") msg = "Couldn't load the leaderboard. Check your connection — the game still plays!";
+    else if (!cloud.board.length) msg = "No scores yet — sign in, fly, and be the first legend on the board!";
+    else if (cloud.user && cloud.userBest > 0) {
+      var onBoard = false;
+      for (var k = 0; k < cloud.board.length; k++) {
+        if (cloud.board[k].uid === cloud.user.uid) { onBoard = true; break; }
+      }
+      if (!onBoard) msg = "Your best is " + fmt(cloud.userBest) + " — keep flying to break into the Top 10!";
+    }
+    for (var i = 0; i < boardLists.length; i++) {
+      var list = boardLists[i];
+      if (!list) continue;
+      list.innerHTML = "";
+      if (cloud.boardState === "ready") {
+        for (var r = 0; r < cloud.board.length; r++) {
+          var entry = cloud.board[r];
+          var li = document.createElement("li");
+          var isMe = !!(cloud.user && entry.uid === cloud.user.uid);
+          if (isMe) li.className = "me";
+          var badge = document.createElement("span");
+          badge.className = "rank-badge" + (r < 3 ? " r" + (r + 1) : "");
+          badge.textContent = String(r + 1);
+          var nameEl = document.createElement("span");
+          nameEl.className = "board-name";
+          var nameText = document.createElement("span");
+          nameText.textContent = entry.name;
+          nameText.style.overflow = "hidden";
+          nameText.style.textOverflow = "ellipsis";
+          nameEl.appendChild(nameText);
+          if (isMe) {
+            var tag = document.createElement("span");
+            tag.className = "you-tag";
+            tag.textContent = "YOU";
+            nameEl.appendChild(tag);
+          }
+          var scoreEl = document.createElement("span");
+          scoreEl.className = "board-score";
+          scoreEl.textContent = fmt(entry.score);
+          li.appendChild(badge);
+          li.appendChild(nameEl);
+          li.appendChild(scoreEl);
+          list.appendChild(li);
+        }
+      }
+      if (boardMsgs[i]) {
+        boardMsgs[i].textContent = msg;
+        boardMsgs[i].hidden = !msg;
+      }
+    }
+  }
+
+  function setSaveStatus(text, kind, withRetry) {
+    if (!saveStatusEl) return;
+    if (!text) { saveStatusEl.hidden = true; saveStatusEl.innerHTML = ""; return; }
+    saveStatusEl.hidden = false;
+    saveStatusEl.setAttribute("data-kind", kind || "prompt");
+    saveStatusEl.innerHTML = escapeHtml(text) +
+      (withRetry ? '<button class="retry-btn" type="button" data-cloud-action="retry-save">RETRY</button>' : "");
+  }
+
+  /* ---------------- score saving ---------------- */
+  function fetchOwnBest(user) {
+    if (!cloud.db || !user) return Promise.resolve(null);
+    return cloud.db.collection("scores").doc(user.uid).get().then(function (snap) {
+      if (cloud.user && cloud.user.uid === user.uid) {
+        cloud.userBest = snap.exists ? Math.max(0, Math.floor(Number(snap.data().score) || 0)) : 0;
+        if (cloud.userBest > 0 && window.VoidRunnerGame) {
+          window.VoidRunnerGame.noteCloudBest(cloud.userBest);
+        }
+        renderAuth(); renderBoard();
+      }
+      return cloud.userBest;
+    }).catch(function () { return null; });
+  }
+
+  function doSave() {
+    if (cloud.saving || !cloud.user || cloud.pendingScore === null) return;
+    var user = cloud.user;
+    var final = cloud.pendingScore;
+    cloud.saving = true;
+    setSaveStatus("Saving your score to the leaderboard…", "prompt");
+    var ensureBest = cloud.userBest === null ? fetchOwnBest(user) : Promise.resolve(cloud.userBest);
+    ensureBest.then(function () {
+      if (cloud.userBest !== null && final <= cloud.userBest) {
+        cloud.pendingScore = null;
+        setSaveStatus("Your leaderboard best is " + fmt(cloud.userBest) + ". Beat it to climb higher!", "prompt");
+        return null;
+      }
+      if (!cloud.auth.currentUser || cloud.auth.currentUser.uid !== user.uid) {
+        throw new Error("signed-out");
+      }
+      var previousBest = cloud.userBest || 0;
+      return cloud.db.collection("scores").doc(user.uid).set({
+        name: playerName(user),
+        score: final,
+        updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true }).then(function () {
+        cloud.userBest = final;
+        cloud.pendingScore = null;
+        if (window.VoidRunnerGame) window.VoidRunnerGame.noteCloudBest(final);
+        setSaveStatus(previousBest > 0
+          ? "★ New leaderboard best saved: " + fmt(final) + "!"
+          : "★ You're on the global leaderboard with " + fmt(final) + "!", "success");
+        renderAuth(); renderBoard();
+      });
+    }).catch(function () {
+      setSaveStatus("Couldn't save your score — check your connection.", "error", true);
+    }).then(function () {
+      cloud.saving = false;
+    });
+  }
+
+  function onGameOver(finalScore) {
+    var final = Math.max(0, Math.min(10000000, Math.floor(Number(finalScore) || 0)));
+    if (final <= 0) {
+      cloud.pendingScore = null;
+      setSaveStatus("Score some points on your next run to join the leaderboard!", "prompt");
+      return;
+    }
+    cloud.pendingScore = final;
+    if (cloud.offline) {
+      setSaveStatus("The leaderboard is offline, so this score couldn't be saved — great flying anyway!", "error");
+    } else if (cloud.user) {
+      doSave();
+    } else {
+      setSaveStatus("Sign in with Google to save this " + fmt(final) + " to the global leaderboard!", "prompt");
+    }
+  }
+
+  /* ---------------- sign in / out ---------------- */
+  function inIframe() {
+    try { return window.self !== window.top; } catch (e) { return true; }
+  }
+  function authErrorMessage(err) {
+    var code = (err && err.code) || "";
+    if (code === "auth/unauthorized-domain") {
+      return "Google sign-in isn't enabled for this web address yet — it works on the live Void Runner site.";
+    }
+    if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request" ||
+        code === "auth/user-cancelled") {
+      return "Sign-in cancelled — no worries, you can still play!";
+    }
+    if (code === "auth/network-request-failed") {
+      return "No connection to Google right now — you can still play, and sign in when you're back online.";
+    }
+    return "Sign-in didn't work that time — please try again. You can keep playing either way!";
+  }
+  function signIn() {
+    if (!cloud.ready || !cloud.auth || cloud.signingIn) return;
+    cloud.signingIn = true;
+    cloud.authMsg = ""; cloud.authMsgWarn = false;
+    renderAuth();
+    var provider = new window.firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    cloud.auth.signInWithPopup(provider).then(function () {
+      cloud.signingIn = false;
+      cloud.authMsg = ""; cloud.authMsgWarn = false;
+      renderAuth();
+    }).catch(function (err) {
+      var code = (err && err.code) || "";
+      var popupFailed = code === "auth/popup-blocked" ||
+        code === "auth/operation-not-supported-in-this-environment" ||
+        code === "auth/web-storage-unsupported";
+      if (popupFailed && !inIframe()) {
+        /* Popup was blocked (common on phones): fall back to redirect. */
+        cloud.authMsg = "Opening Google sign-in…";
+        cloud.authMsgWarn = false;
+        renderAuth();
+        cloud.auth.signInWithRedirect(provider).catch(function (err2) {
+          cloud.signingIn = false;
+          cloud.authMsg = authErrorMessage(err2);
+          cloud.authMsgWarn = true;
+          renderAuth();
+        });
+        return;
+      }
+      cloud.signingIn = false;
+      cloud.authMsg = popupFailed
+        ? "Google sign-in needs a pop-up window, which is blocked here — it works on the live Void Runner site. You can still play!"
+        : authErrorMessage(err);
+      cloud.authMsgWarn = !(code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request");
+      renderAuth();
+    });
+  }
+  function signOut() {
+    if (!cloud.auth) return;
+    cloud.pendingScore = null;
+    cloud.auth.signOut().catch(function () { /* already signed out */ });
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    while (el && el !== document && !(el.getAttribute && el.getAttribute("data-cloud-action"))) {
+      el = el.parentNode;
+    }
+    if (!el || el === document || !el.getAttribute) return;
+    var action = el.getAttribute("data-cloud-action");
+    if (action === "signin") signIn();
+    else if (action === "signout") signOut();
+    else if (action === "retry-save") doSave();
+  });
+
+  /* Phone-only jump buttons scroll the overlay down to the panel. */
+  function wireJump(btnId, sideId) {
+    var btn = document.getElementById(btnId);
+    var side = document.getElementById(sideId);
+    if (!btn || !side) return;
+    btn.addEventListener("click", function () {
+      side.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    });
+  }
+  wireJump("menuBoardBtn", "menuSide");
+  wireJump("overBoardBtn", "overSide");
+
+  /* ---------------- Firebase init ---------------- */
+  function goOffline() {
+    cloud.offline = true;
+    cloud.ready = false;
+    if (cloud.boardState === "loading") cloud.boardState = "offline";
+    renderAuth(); renderBoard();
+  }
+
+  function init() {
+    if (!window.firebase || !window.firebase.initializeApp ||
+        !window.firebase.auth || !window.firebase.firestore) {
+      goOffline();
+      return;
+    }
+    try {
+      if (!window.firebase.apps.length) window.firebase.initializeApp(firebaseConfig);
+      cloud.auth = window.firebase.auth();
+      cloud.db = window.firebase.firestore();
+    } catch (err) {
+      goOffline();
+      return;
+    }
+    cloud.ready = true;
+    renderAuth();
+
+    /* Returning from a redirect sign-in: surface any error, the
+       auth-state listener below handles the success case. */
+    cloud.auth.getRedirectResult().catch(function (err) {
+      if (err && err.code) {
+        cloud.authMsg = authErrorMessage(err);
+        cloud.authMsgWarn = true;
+        renderAuth();
+      }
+    });
+
+    cloud.auth.onAuthStateChanged(function (user) {
+      var changed = (cloud.user && cloud.user.uid) !== (user && user.uid);
+      cloud.user = user || null;
+      if (changed) cloud.userBest = null;
+      if (cloud.user) {
+        cloud.authMsg = ""; cloud.authMsgWarn = false;
+        fetchOwnBest(cloud.user).then(function () {
+          if (cloud.pendingScore !== null) doSave();
+        });
+      }
+      renderAuth(); renderBoard();
+    });
+
+    /* Live global Top 10. Public read per the Firestore rules, so
+       the board shows even before signing in. */
+    var boardTimer = setTimeout(function () {
+      if (cloud.boardState === "loading") {
+        cloud.boardState = "error";
+        renderBoard();
+      }
+    }, 15000);
+    cloud.db.collection("scores")
+      .orderBy("score", "desc")
+      .limit(10)
+      .onSnapshot(function (snap) {
+        clearTimeout(boardTimer);
+        var rows = [];
+        snap.forEach(function (doc) {
+          var data = doc.data() || {};
+          var score = Math.floor(Number(data.score));
+          if (!isFinite(score) || score < 0) return;
+          rows.push({
+            uid: doc.id,
+            name: String(data.name || "Void Runner").slice(0, 40) || "Void Runner",
+            score: score
+          });
+        });
+        rows.sort(function (a, b) { return b.score - a.score; });
+        cloud.board = rows.slice(0, 10);
+        cloud.boardState = "ready";
+        renderBoard();
+      }, function () {
+        clearTimeout(boardTimer);
+        if (cloud.boardState !== "ready") {
+          cloud.boardState = "error";
+          renderBoard();
+        }
+      });
+  }
+
+  /* Exposed before init so a game over is captured even while
+     Firebase is still loading; the score saves once sign-in lands. */
+  window.VoidRunnerCloud = { onGameOver: onGameOver };
+
+  renderAuth();
+  renderBoard();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();
 </script>
 </body>
