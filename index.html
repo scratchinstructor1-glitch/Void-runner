@@ -1,0 +1,1803 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Void Runner — a surprise game for Jamil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(90% 60% at 85% -10%, rgba(124,58,237,.28), transparent 60%),
+      radial-gradient(80% 55% at 8% 110%, rgba(8,145,178,.22), transparent 60%),
+      radial-gradient(60% 40% at 50% 0%, rgba(34,211,238,.10), transparent 65%),
+      #02030d;
+    color: #e8f6ff;
+    font-family: "Rajdhani", system-ui, -apple-system, "Segoe UI", sans-serif;
+    overflow: hidden;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  button { font-family: inherit; cursor: pointer; min-height: 44px; }
+  button:focus-visible { outline: 3px solid #22d3ee; outline-offset: 2px; }
+
+  #app { display: flex; flex-direction: column; height: 100dvh; max-width: 1100px; margin: 0 auto; }
+
+  /* ---------- HUD ---------- */
+  header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px 8px;
+    flex: 0 0 auto;
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+  .brand h1 {
+    margin: 0; font-family: "Orbitron", sans-serif; font-weight: 900;
+    font-size: clamp(18px, 4.5vw, 28px); letter-spacing: .14em; white-space: nowrap;
+    background: linear-gradient(100deg, #ffffff 0%, #a5f3fc 30%, #22d3ee 55%, #a78bfa 82%, #f472b6 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 14px rgba(34,211,238,.45));
+  }
+  .brand .for { font-size: 14px; font-weight: 600; color: #8fb8d8; letter-spacing: .06em; white-space: nowrap; }
+  .hud { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .stat {
+    background: linear-gradient(160deg, rgba(255,255,255,.10), rgba(34,211,238,.05) 55%, rgba(124,58,237,.08));
+    border: 1px solid rgba(165,243,252,.30);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 6px 18px rgba(0,0,0,.35);
+    backdrop-filter: blur(8px);
+    border-radius: 12px; padding: 4px 12px 2px; text-align: center; min-width: 74px;
+  }
+  .stat .label { display: block; font-size: 10px; font-weight: 700; letter-spacing: .22em; color: #7dd3fc; }
+  .stat .value { display: block; font-family: "Orbitron", sans-serif; font-weight: 800; font-size: 19px; line-height: 1.15; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 0 12px rgba(103,232,249,.55); }
+  .icon-btn {
+    width: 44px; height: 44px; border-radius: 12px; flex: 0 0 auto;
+    background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03));
+    border: 1px solid rgba(255,255,255,.20); color: #e8f6ff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.20), 0 6px 18px rgba(0,0,0,.35);
+    backdrop-filter: blur(8px);
+    font-size: 15px; display: grid; place-items: center; padding: 0;
+  }
+  .icon-btn svg { width: 20px; height: 20px; display: block; }
+  .icon-btn:active { transform: scale(.94); }
+  @media (max-width: 560px) {
+    .brand .for { display: none; }
+    .brand { flex: 0 1 auto; overflow: hidden; }
+    .brand h1 { font-size: 13px; letter-spacing: .05em; }
+    .hud { gap: 5px; flex: 0 0 auto; }
+    .stat { min-width: 54px; padding: 3px 6px 1px; border-radius: 10px; }
+    .stat .label { font-size: 9px; letter-spacing: .14em; }
+    .stat .value { font-size: 15px; }
+    .icon-btn { width: 40px; height: 40px; min-height: 40px; border-radius: 10px; }
+    header { gap: 6px; padding: 8px 10px 6px; }
+  }
+  @media (max-width: 360px) {
+    .brand h1 { display: none; }
+  }
+
+  /* ---------- Stage ---------- */
+  #stage { position: relative; flex: 1 1 auto; margin: 0 12px; min-height: 0; }
+  @media (max-width: 560px) { #stage { margin: 0 8px; } }
+  canvas#game {
+    position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+    border-radius: 20px;
+    background: #03041a;
+    border: 1px solid rgba(165,243,252,.28);
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,.5),
+      0 24px 60px rgba(0,0,0,.65),
+      0 0 44px rgba(56,189,248,.14),
+      0 0 90px rgba(124,58,237,.12),
+      inset 0 0 90px rgba(34,211,238,.05);
+    touch-action: none;
+  }
+
+  /* combo + banner floats */
+  #combo {
+    position: absolute; top: 14px; left: 50%; transform: translateX(-50%) scale(.9);
+    font-family: "Orbitron", sans-serif; font-weight: 800; letter-spacing: .12em;
+    font-size: clamp(15px, 3.6vw, 22px); color: #fde68a; text-shadow: 0 0 18px rgba(251,191,36,.65), 0 2px 10px rgba(0,0,0,.7);
+    opacity: 0; transition: opacity .18s ease, transform .18s ease; pointer-events: none; white-space: nowrap; z-index: 3;
+  }
+  #combo.show { opacity: 1; transform: translateX(-50%) scale(1); }
+  #banner {
+    position: absolute; top: 22%; left: 50%; transform: translate(-50%,-50%);
+    font-family: "Orbitron", sans-serif; font-weight: 900; letter-spacing: .18em; text-align: center;
+    font-size: clamp(24px, 7vw, 46px); color: #fff;
+    text-shadow: 0 0 30px rgba(34,211,238,.9), 0 0 70px rgba(167,139,250,.55), 0 3px 14px rgba(0,0,0,.8);
+    opacity: 0; pointer-events: none; z-index: 3; white-space: nowrap;
+  }
+  #banner.pop { animation: bannerPop 1.5s ease forwards; }
+  @keyframes bannerPop {
+    0% { opacity: 0; transform: translate(-50%,-50%) scale(.7); }
+    18% { opacity: 1; transform: translate(-50%,-50%) scale(1.06); }
+    30% { transform: translate(-50%,-50%) scale(1); }
+    75% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%,-58%) scale(1); }
+  }
+
+  /* shield / power chips */
+  #chips { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 6px; z-index: 3; pointer-events: none; flex-wrap: wrap; max-width: 70%; }
+  .chip {
+    font-size: 13px; font-weight: 700; letter-spacing: .08em; padding: 4px 11px; border-radius: 999px;
+    background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(4,10,36,.55));
+    border: 1px solid rgba(255,255,255,.25);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 6px 16px rgba(0,0,0,.4);
+    backdrop-filter: blur(6px);
+  }
+  .chip::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; background: currentColor; box-shadow: 0 0 8px currentColor; vertical-align: 1px; }
+  .chip.shield { color: #67e8f9; border-color: rgba(103,232,249,.6); }
+  .chip.magnet { color: #f9a8d4; border-color: rgba(249,168,212,.6); }
+  .chip.slow { color: #c4b5fd; border-color: rgba(196,181,253,.6); }
+  .chip.double { color: #fde68a; border-color: rgba(253,230,138,.6); }
+
+  /* dash button (touch) */
+  #dashBtn {
+    position: absolute; right: 14px; bottom: 14px; z-index: 4;
+    width: 76px; height: 76px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 28%, rgba(255,255,255,.55), rgba(103,232,249,.34) 42%, rgba(8,145,178,.20) 72%, rgba(34,211,238,.08));
+    border: 2px solid rgba(165,243,252,.8); color: #ecfeff;
+    font-family: "Orbitron", sans-serif; font-weight: 800; font-size: 13px; letter-spacing: .14em;
+    box-shadow: 0 0 28px rgba(34,211,238,.40), inset 0 1px 0 rgba(255,255,255,.6), 0 10px 24px rgba(0,0,0,.45);
+    text-shadow: 0 1px 8px rgba(3,19,31,.8);
+    backdrop-filter: blur(4px);
+    display: none; touch-action: none;
+  }
+  #dashBtn:active { transform: scale(.93); }
+  #dashBtn.cooling { opacity: .35; box-shadow: none; }
+  body.playing #dashBtn { display: block; }
+  @media (min-width: 900px) and (hover: hover) { body.playing #dashBtn { display: none; } }
+
+  /* ---------- Overlays ---------- */
+  .overlay {
+    position: absolute; inset: 0; z-index: 5; border-radius: 20px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 22px 20px; gap: 6px;
+    background:
+      radial-gradient(85% 70% at 50% 40%, rgba(6,10,44,.18), rgba(2,3,18,.62) 78%),
+      linear-gradient(180deg, rgba(2,3,18,.30), transparent 32%, transparent 62%, rgba(2,3,18,.55));
+    backdrop-filter: blur(1.5px) saturate(1.25);
+  }
+  .overlay[hidden] { display: none; }
+  .overlay .kicker {
+    font-size: 13px; font-weight: 700; letter-spacing: .38em; color: #a5f3fc; margin: 0;
+    text-shadow: 0 0 16px rgba(34,211,238,.8), 0 2px 10px rgba(0,0,0,.8);
+  }
+  .overlay h2 {
+    margin: 0; font-family: "Orbitron", sans-serif; font-weight: 900; letter-spacing: .08em;
+    font-size: clamp(38px, 10vw, 72px); line-height: 1.04;
+    background: linear-gradient(180deg, #ffffff 8%, #cffafe 34%, #67e8f9 58%, #0e7490 96%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 26px rgba(34,211,238,.55)) drop-shadow(0 4px 14px rgba(0,0,0,.75));
+  }
+  .overlay h2 .pink {
+    background: linear-gradient(180deg, #fff1f2 6%, #fbcfe8 32%, #f472b6 60%, #9d174d 98%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 26px rgba(244,114,182,.55));
+  }
+  .overlay p.lede {
+    margin: 8px 0 0; font-size: clamp(16px, 3.8vw, 19px); font-weight: 600; color: #dff3ff;
+    max-width: 480px; line-height: 1.45; text-shadow: 0 2px 12px rgba(0,0,0,.9);
+  }
+  .how {
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 16px 0 4px; max-width: 560px;
+  }
+  .how span {
+    font-size: 14px; font-weight: 700; color: #eaf7ff; letter-spacing: .03em;
+    background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.04));
+    border: 1px solid rgba(255,255,255,.22);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 8px 20px rgba(0,0,0,.35);
+    backdrop-filter: blur(6px);
+    padding: 7px 13px; border-radius: 999px;
+  }
+  .how b { color: #67e8f9; }
+  .big-btn {
+    position: relative; overflow: hidden;
+    margin-top: 18px; border: 0; border-radius: 16px; padding: 16px 44px;
+    font-family: "Orbitron", sans-serif; font-weight: 900; font-size: clamp(17px, 4.4vw, 21px); letter-spacing: .16em;
+    color: #03131f;
+    background: linear-gradient(180deg, #cffafe 0%, #67e8f9 34%, #22d3ee 62%, #0284c7 100%);
+    box-shadow: 0 12px 38px rgba(34,211,238,.55), 0 0 0 1px rgba(207,250,254,.55) inset, inset 0 1px 0 rgba(255,255,255,.9), inset 0 -3px 8px rgba(3,60,90,.35);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .big-btn::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: -70%; width: 45%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.75), transparent);
+    transform: skewX(-18deg);
+    animation: shine 3.2s ease-in-out infinite;
+  }
+  @keyframes shine { 0%, 55% { left: -70%; } 85%, 100% { left: 130%; } }
+  .big-btn:hover { transform: translateY(-2px); box-shadow: 0 18px 46px rgba(34,211,238,.65), 0 0 0 1px rgba(207,250,254,.6) inset, inset 0 1px 0 rgba(255,255,255,.9); }
+  .big-btn:active { transform: scale(.97); }
+  .ghost-btn {
+    margin-top: 10px; border-radius: 14px; padding: 12px 30px;
+    background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03));
+    border: 1px solid rgba(255,255,255,.38); color: #e8f6ff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.2);
+    backdrop-filter: blur(6px);
+    font-family: "Orbitron", sans-serif; font-weight: 800; font-size: 15px; letter-spacing: .14em;
+  }
+  .ghost-btn:active { transform: scale(.97); }
+  .final-score {
+    font-family: "Orbitron", sans-serif; font-weight: 900; font-size: clamp(48px, 13vw, 84px); line-height: 1; margin: 8px 0 0;
+    background: linear-gradient(180deg, #ffffff, #a5f3fc 55%, #0891b2);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 30px rgba(34,211,238,.65)) drop-shadow(0 4px 14px rgba(0,0,0,.8));
+    font-variant-numeric: tabular-nums;
+  }
+  .final-meta { font-size: 16px; font-weight: 700; color: #c7e6ff; letter-spacing: .05em; margin: 6px 0 0; text-shadow: 0 2px 10px rgba(0,0,0,.9); }
+  .new-best {
+    margin-top: 12px; font-family: "Orbitron", sans-serif; font-weight: 800; letter-spacing: .18em; font-size: 14px;
+    color: #2b1a02; background: linear-gradient(180deg, #fef3c7, #fde68a 45%, #f59e0b);
+    padding: 7px 18px; border-radius: 999px;
+    box-shadow: 0 8px 28px rgba(245,158,11,.55), inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  .new-best[hidden] { display: none; }
+
+  footer {
+    flex: 0 0 auto; text-align: center; padding: 9px 14px 12px;
+    font-size: 14px; font-weight: 600; color: #6f97b8; letter-spacing: .04em;
+  }
+  footer b { color: #a9d4f5; }
+  @media (max-height: 560px) { footer { display: none; } .how { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    #banner.pop { animation-duration: .01s; }
+    .big-btn, #combo { transition: none; }
+    .big-btn::after { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <h1>VOID RUNNER</h1>
+      <span class="for">a surprise for Jamil</span>
+    </div>
+    <div class="hud" aria-label="Game status">
+      <div class="stat"><span class="label">SCORE</span><span class="value" id="scoreVal">0</span></div>
+      <div class="stat"><span class="label">BEST</span><span class="value" id="bestVal">0</span></div>
+      <button class="icon-btn" id="pauseBtn" type="button" aria-label="Pause game" title="Pause (P)">&#10073;&#10073;</button>
+      <button class="icon-btn" id="soundBtn" type="button" aria-label="Mute sound" title="Sound on/off"></button>
+    </div>
+  </header>
+
+  <div id="stage">
+    <canvas id="game" aria-label="Void Runner game area. Drag, move your mouse, or use arrow keys or WASD to steer the ship. Press Space to dash."></canvas>
+    <div id="combo" aria-hidden="true"></div>
+    <div id="banner" aria-hidden="true"></div>
+    <div id="chips" aria-hidden="true"></div>
+    <button id="dashBtn" type="button" aria-label="Dash">DASH</button>
+
+    <section class="overlay" id="startScreen">
+      <p class="kicker">SURPRISE, JAMIL</p>
+      <h2>VOID<br><span class="pink">RUNNER</span></h2>
+      <p class="lede">Pilot your ship through the asteroid field. Grab the glowing orbs, chain near-misses for combos, and don't get hit.</p>
+      <div class="how">
+        <span><b>Drag / mouse / WASD</b> to steer</span>
+        <span><b>Space / DASH</b> to dash through danger</span>
+        <span><b>Orbs</b> = points &amp; power-ups</span>
+      </div>
+      <button class="big-btn" id="startBtn" type="button">&#9654;&nbsp; LAUNCH</button>
+    </section>
+
+    <section class="overlay" id="pauseScreen" hidden>
+      <p class="kicker">PAUSED</p>
+      <h2>DRIFTING</h2>
+      <p class="lede">Take a breath. The asteroids will wait.</p>
+      <button class="big-btn" id="resumeBtn" type="button">&#9654;&nbsp; RESUME</button>
+      <button class="ghost-btn" id="restartFromPauseBtn" type="button">RESTART RUN</button>
+    </section>
+
+    <section class="overlay" id="overScreen" hidden>
+      <p class="kicker" id="overKicker">SHIP DOWN</p>
+      <div class="final-score" id="finalScore">0</div>
+      <p class="final-meta" id="finalMeta"></p>
+      <div class="new-best" id="newBest" hidden>&#9733; NEW BEST &#9733;</div>
+      <button class="big-btn" id="againBtn" type="button">&#8635;&nbsp; FLY AGAIN</button>
+    </section>
+  </div>
+
+  <footer>Steer with <b>drag, mouse, arrows or WASD</b> &middot; <b>Space</b> dashes (briefly invincible) &middot; skim asteroids for <b>near-miss combos</b></footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var canvas = document.getElementById("game");
+  var ctx = canvas.getContext("2d");
+  var stage = document.getElementById("stage");
+  var scoreVal = document.getElementById("scoreVal");
+  var bestVal = document.getElementById("bestVal");
+  var comboEl = document.getElementById("combo");
+  var bannerEl = document.getElementById("banner");
+  var chipsEl = document.getElementById("chips");
+  var dashBtn = document.getElementById("dashBtn");
+  var startScreen = document.getElementById("startScreen");
+  var pauseScreen = document.getElementById("pauseScreen");
+  var overScreen = document.getElementById("overScreen");
+  var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var W = 0, H = 0, DPR = 1;
+  var bgCanvas = document.createElement("canvas");
+  var bgTimer = null;
+
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function dist2(ax, ay, bx, by) { var dx = ax - bx, dy = ay - by; return dx * dx + dy * dy; }
+  // deterministic-ish pseudo random from a seed, for stable surface detail
+  function seeded(seed) {
+    var s = seed % 2147483647; if (s <= 0) s += 2147483646;
+    return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+  }
+
+  /* ================================================================
+     Pre-rendered deep-space backdrop: nebula, Milky Way band with
+     dust lanes, a ringed gas giant and a small moon. Painted once
+     per resize so the per-frame cost stays tiny.
+     ================================================================ */
+  function softBlob(g, x, y, r, color, alpha) {
+    var grad = g.createRadialGradient(x, y, 0, x, y, r);
+    grad.addColorStop(0, "rgba(" + color + "," + alpha + ")");
+    grad.addColorStop(0.55, "rgba(" + color + "," + (alpha * 0.42) + ")");
+    grad.addColorStop(1, "rgba(" + color + ",0)");
+    g.fillStyle = grad;
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+  }
+
+  function renderBackground() {
+    if (W < 10 || H < 10) return;
+    bgCanvas.width = Math.round(W * DPR);
+    bgCanvas.height = Math.round(H * DPR);
+    var g = bgCanvas.getContext("2d");
+    g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var rng = seeded(28012); // same sky every visit
+    var R = function (a, b) { return a + rng() * (b - a); };
+    var diag = Math.hypot(W, H);
+
+    // base depth gradient
+    var base = g.createLinearGradient(0, 0, W * 0.35, H);
+    base.addColorStop(0, "#0a1030");
+    base.addColorStop(0.42, "#050818");
+    base.addColorStop(1, "#02030d");
+    g.fillStyle = base; g.fillRect(0, 0, W, H);
+
+    // volumetric nebula clouds (additive)
+    g.globalCompositeOperation = "lighter";
+    var clouds = [
+      // x, y, radius, rgb, alpha  — violet heart, teal wisps, rose + amber accents
+      [0.16, 0.20, 0.52, "99,60,220", 0.30],
+      [0.30, 0.34, 0.42, "76,29,149", 0.30],
+      [0.08, 0.52, 0.40, "14,116,144", 0.26],
+      [0.78, 0.12, 0.44, "8,145,178", 0.20],
+      [0.92, 0.46, 0.42, "190,24,93", 0.16],
+      [0.62, 0.78, 0.50, "67,56,202", 0.24],
+      [0.24, 0.88, 0.44, "13,148,136", 0.18],
+      [0.48, 0.55, 0.36, "124,58,237", 0.15],
+      [0.55, 0.10, 0.30, "217,119,6", 0.07],
+      [0.04, 0.06, 0.34, "37,99,235", 0.18]
+    ];
+    for (var c = 0; c < clouds.length; c++) {
+      var cl = clouds[c];
+      // cluster of overlapping puffs reads as gas, not a disc
+      for (var p = 0; p < 16; p++) {
+        var px = (cl[0] + R(-0.13, 0.13)) * W;
+        var py = (cl[1] + R(-0.13, 0.13)) * H;
+        softBlob(g, px, py, cl[2] * diag * R(0.16, 0.34), cl[3], cl[4] * R(0.35, 0.8));
+      }
+    }
+
+    // Milky Way band: a tilted river of star-dust
+    g.save();
+    g.translate(W * 0.5, H * 0.46);
+    g.rotate(-0.62);
+    var band = g.createLinearGradient(0, -H * 0.30, 0, H * 0.30);
+    band.addColorStop(0, "rgba(191,219,254,0)");
+    band.addColorStop(0.38, "rgba(191,219,254,0.055)");
+    band.addColorStop(0.5, "rgba(224,242,254,0.10)");
+    band.addColorStop(0.62, "rgba(191,219,254,0.05)");
+    band.addColorStop(1, "rgba(191,219,254,0)");
+    g.fillStyle = band;
+    g.fillRect(-diag * 0.75, -H * 0.30, diag * 1.5, H * 0.60);
+    for (var s = 0; s < 900; s++) {
+      var sx = R(-diag * 0.72, diag * 0.72);
+      // gaussian-ish falloff from the band centre
+      var sy = (R(-1, 1) + R(-1, 1) + R(-1, 1)) / 3 * H * 0.24;
+      var bright = rng();
+      g.globalAlpha = 0.10 + bright * 0.5;
+      g.fillStyle = bright > 0.86 ? "#fef3c7" : (bright > 0.55 ? "#ffffff" : "#bfdbfe");
+      g.beginPath(); g.arc(sx, sy, R(0.4, 1.25), 0, Math.PI * 2); g.fill();
+    }
+    g.globalAlpha = 1;
+    g.restore();
+
+    // dark dust lanes carved through the glow
+    g.globalCompositeOperation = "source-over";
+    for (var d = 0; d < 26; d++) {
+      var t = d / 25;
+      var dx = W * (0.06 + t * 0.88) + R(-26, 26);
+      var dy = H * (0.78 - t * 0.62) + R(-20, 20);
+      softBlob(g, dx, dy, R(40, 120), "2,3,13", R(0.16, 0.34));
+    }
+    for (var d2 = 0; d2 < 12; d2++) {
+      softBlob(g, R(0, W), R(0, H), R(60, 170), "2,3,13", R(0.10, 0.22));
+    }
+
+    drawPlanet(g, R);
+    drawMoon(g, R);
+
+    // gentle top light so the scene has a light source
+    g.globalCompositeOperation = "lighter";
+    var topLight = g.createLinearGradient(0, 0, 0, H * 0.55);
+    topLight.addColorStop(0, "rgba(125,211,252,0.07)");
+    topLight.addColorStop(1, "rgba(125,211,252,0)");
+    g.fillStyle = topLight; g.fillRect(0, 0, W, H);
+    g.globalCompositeOperation = "source-over";
+  }
+
+  function drawPlanet(g, R) {
+    var pr = clamp(Math.min(W, H) * 0.155, 58, 148);
+    var px = W - pr * 1.45, py = pr * 1.28;
+    if (W < 520) { px = W - pr * 1.15; py = pr * 1.1; }
+
+    // atmosphere halo
+    g.globalCompositeOperation = "lighter";
+    softBlob(g, px, py, pr * 2.15, "56,189,248", 0.20);
+    softBlob(g, px, py, pr * 1.45, "103,232,249", 0.16);
+    g.globalCompositeOperation = "source-over";
+
+    // rings (back half first)
+    function ring(front) {
+      g.save();
+      g.translate(px, py);
+      g.rotate(-0.32);
+      g.scale(1, 0.30);
+      var bands = [
+        [1.34, "rgba(203,225,255,0.16)", 0.10],
+        [1.52, "rgba(224,242,254,0.30)", 0.09],
+        [1.68, "rgba(165,243,252,0.14)", 0.07],
+        [1.86, "rgba(196,181,253,0.20)", 0.10],
+        [2.08, "rgba(251,207,232,0.10)", 0.06]
+      ];
+      for (var i = 0; i < bands.length; i++) {
+        g.beginPath();
+        if (front) g.arc(0, 0, pr * bands[i][0], 0.06, Math.PI - 0.06);
+        else g.arc(0, 0, pr * bands[i][0], Math.PI + 0.06, Math.PI * 2 - 0.06);
+        g.strokeStyle = bands[i][1];
+        g.lineWidth = pr * bands[i][2];
+        g.stroke();
+      }
+      g.restore();
+    }
+    ring(false);
+
+    // planet body
+    g.save();
+    g.beginPath(); g.arc(px, py, pr, 0, Math.PI * 2); g.clip();
+    var body = g.createRadialGradient(px - pr * 0.55, py - pr * 0.6, pr * 0.1, px, py, pr * 1.25);
+    body.addColorStop(0, "#a5f3fc");
+    body.addColorStop(0.28, "#38bdf8");
+    body.addColorStop(0.58, "#2563eb");
+    body.addColorStop(0.84, "#312e81");
+    body.addColorStop(1, "#120e33");
+    g.fillStyle = body; g.fillRect(px - pr, py - pr, pr * 2, pr * 2);
+
+    // gas bands with wavy edges
+    var bandColors = [
+      "rgba(255,255,255,0.20)", "rgba(125,211,252,0.22)", "rgba(251,207,232,0.16)",
+      "rgba(255,255,255,0.13)", "rgba(103,232,249,0.20)", "rgba(196,181,253,0.18)",
+      "rgba(255,255,255,0.10)"
+    ];
+    for (var b = 0; b < bandColors.length; b++) {
+      var by = py - pr + (b + 0.5) * (pr * 2 / bandColors.length);
+      var bh = pr * R(0.16, 0.30);
+      g.fillStyle = bandColors[b];
+      g.beginPath();
+      g.moveTo(px - pr, by);
+      for (var x = -pr; x <= pr; x += pr / 6) {
+        g.lineTo(px + x, by + Math.sin(x / pr * 3.1 + b * 1.7) * pr * 0.045);
+      }
+      for (var x2 = pr; x2 >= -pr; x2 -= pr / 6) {
+        g.lineTo(px + x2, by + bh + Math.sin(x2 / pr * 2.6 + b) * pr * 0.05);
+      }
+      g.closePath(); g.fill();
+    }
+    // cloud swirls + a storm spot
+    for (var sw = 0; sw < 26; sw++) {
+      var ang = R(0, Math.PI * 2), dist = Math.sqrt(R(0, 1)) * pr * 0.88;
+      var cx = px + Math.cos(ang) * dist, cy = py + Math.sin(ang) * dist * 0.92;
+      g.fillStyle = "rgba(255,255,255," + R(0.05, 0.16).toFixed(3) + ")";
+      g.beginPath();
+      g.ellipse(cx, cy, R(pr * 0.10, pr * 0.30), R(pr * 0.025, pr * 0.06), R(-0.25, 0.25), 0, Math.PI * 2);
+      g.fill();
+    }
+    var storm = g.createRadialGradient(px + pr * 0.34, py + pr * 0.30, 0, px + pr * 0.34, py + pr * 0.30, pr * 0.30);
+    storm.addColorStop(0, "rgba(251,113,133,0.55)");
+    storm.addColorStop(0.6, "rgba(244,114,182,0.28)");
+    storm.addColorStop(1, "rgba(244,114,182,0)");
+    g.fillStyle = storm;
+    g.beginPath(); g.ellipse(px + pr * 0.34, py + pr * 0.30, pr * 0.30, pr * 0.17, -0.15, 0, Math.PI * 2); g.fill();
+
+    // terminator: night falls on the lower right
+    var night = g.createRadialGradient(px - pr * 0.85, py - pr * 0.9, pr * 0.4, px + pr * 0.35, py + pr * 0.4, pr * 1.9);
+    night.addColorStop(0, "rgba(2,4,24,0)");
+    night.addColorStop(0.55, "rgba(2,4,24,0.08)");
+    night.addColorStop(0.82, "rgba(2,4,24,0.55)");
+    night.addColorStop(1, "rgba(1,2,14,0.88)");
+    g.fillStyle = night; g.fillRect(px - pr, py - pr, pr * 2, pr * 2);
+    g.restore();
+
+    // lit limb
+    g.save();
+    g.beginPath(); g.arc(px, py, pr - 1, Math.PI * 0.72, Math.PI * 1.98);
+    g.strokeStyle = "rgba(207,250,254,0.85)";
+    g.lineWidth = 2;
+    g.shadowColor = "rgba(103,232,249,0.9)"; g.shadowBlur = 14;
+    g.stroke();
+    g.restore();
+
+    ring(true);
+  }
+
+  function drawMoon(g, R) {
+    var mr = clamp(Math.min(W, H) * 0.045, 16, 40);
+    var mx = W * 0.11 + mr, my = H * 0.20;
+    g.globalCompositeOperation = "lighter";
+    softBlob(g, mx, my, mr * 2.6, "191,219,254", 0.13);
+    g.globalCompositeOperation = "source-over";
+    g.save();
+    g.beginPath(); g.arc(mx, my, mr, 0, Math.PI * 2); g.clip();
+    var body = g.createRadialGradient(mx - mr * 0.55, my - mr * 0.55, mr * 0.1, mx, my, mr * 1.3);
+    body.addColorStop(0, "#f1f5f9");
+    body.addColorStop(0.45, "#94a3b8");
+    body.addColorStop(0.8, "#475569");
+    body.addColorStop(1, "#1e293b");
+    g.fillStyle = body; g.fillRect(mx - mr, my - mr, mr * 2, mr * 2);
+    for (var i = 0; i < 14; i++) {
+      var ang = R(0, Math.PI * 2), dist = Math.sqrt(R(0, 1)) * mr * 0.82;
+      var cx = mx + Math.cos(ang) * dist, cy = my + Math.sin(ang) * dist;
+      var cr = R(mr * 0.07, mr * 0.22);
+      g.fillStyle = "rgba(15,23,42,0.28)";
+      g.beginPath(); g.arc(cx, cy, cr, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = "rgba(255,255,255,0.35)"; g.lineWidth = 1;
+      g.beginPath(); g.arc(cx, cy, cr, Math.PI * 0.9, Math.PI * 1.7); g.stroke();
+    }
+    var night = g.createRadialGradient(mx - mr * 0.8, my - mr * 0.8, mr * 0.3, mx + mr * 0.4, my + mr * 0.4, mr * 1.8);
+    night.addColorStop(0, "rgba(2,4,24,0)");
+    night.addColorStop(0.75, "rgba(2,4,24,0.35)");
+    night.addColorStop(1, "rgba(1,2,14,0.8)");
+    g.fillStyle = night; g.fillRect(mx - mr, my - mr, mr * 2, mr * 2);
+    g.restore();
+  }
+
+  function resize() {
+    var r = stage.getBoundingClientRect();
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(280, r.width); H = Math.max(320, r.height);
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    if (!bgCanvas.width) renderBackground();
+    else { clearTimeout(bgTimer); bgTimer = setTimeout(renderBackground, 90); }
+    ship.x = clamp(ship.x, 24, W - 24);
+    ship.y = clamp(ship.y, 24, H - 24);
+    if (!ship.placed) { ship.x = W / 2; ship.y = H * 0.72; ship.tx = ship.x; ship.ty = ship.y; ship.placed = true; }
+  }
+
+  /* ---------------- audio (synthesised, no files) ---------------- */
+  var audioCtx = null, muted = false;
+  function ensureAudio() {
+    if (!audioCtx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  }
+  function tone(freq, dur, type, vol, slideTo) {
+    if (muted || !audioCtx) return;
+    try {
+      var t = audioCtx.currentTime;
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = type || "sine";
+      o.frequency.setValueAtTime(freq, t);
+      if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(30, slideTo), t + dur);
+      g.gain.setValueAtTime(vol || 0.12, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t); o.stop(t + dur + 0.02);
+    } catch (e) { /* audio is a bonus, never break the game */ }
+  }
+  function noiseBurst(dur, vol) {
+    if (muted || !audioCtx) return;
+    try {
+      var n = Math.floor(audioCtx.sampleRate * dur);
+      var buf = audioCtx.createBuffer(1, n, audioCtx.sampleRate);
+      var d = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+      var src = audioCtx.createBufferSource(); src.buffer = buf;
+      var g = audioCtx.createGain(); g.gain.value = vol;
+      var f = audioCtx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 900;
+      src.connect(f); f.connect(g); g.connect(audioCtx.destination);
+      src.start();
+    } catch (e) { /* ignore */ }
+  }
+  var sfx = {
+    orb: function (combo) { tone(620 + Math.min(combo, 12) * 45, 0.14, "sine", 0.11, 980 + Math.min(combo, 12) * 60); },
+    power: function () { tone(440, 0.16, "triangle", 0.14, 880); setTimeout(function () { tone(880, 0.18, "triangle", 0.12, 1320); }, 70); },
+    near: function () { tone(1180, 0.07, "sine", 0.05, 1560); },
+    dash: function () { tone(300, 0.22, "sawtooth", 0.05, 900); noiseBurst(0.16, 0.05); },
+    hit: function () { noiseBurst(0.45, 0.28); tone(160, 0.45, "sawtooth", 0.16, 40); },
+    shieldBreak: function () { tone(900, 0.3, "square", 0.08, 220); noiseBurst(0.25, 0.14); },
+    level: function () { tone(523, 0.14, "triangle", 0.12); setTimeout(function () { tone(784, 0.2, "triangle", 0.12); }, 110); },
+    over: function () { tone(392, 0.3, "triangle", 0.14, 392); setTimeout(function () { tone(262, 0.55, "triangle", 0.14, 196); }, 240); }
+  };
+
+  /* ---------------- state ---------------- */
+  var state = "menu"; // menu | playing | paused | over
+  var score = 0, best = 0, displayScore = -1;
+  var elapsed = 0, level = 1, levelTimer = 0;
+  var combo = 0, comboTimer = 0, bestCombo = 0, orbsCollected = 0;
+  var shake = 0, flash = 0;
+  var spawnRock = 0, spawnOrb = 0, spawnPower = 6;
+  var rocks = [], orbs = [], powers = [], particles = [], floaters = [], stars = [], dust = [], meteors = [];
+  var meteorTimer = rand(2.5, 6);
+
+  var ship = {
+    x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, r: 15, angle: -Math.PI / 2, bank: 0,
+    placed: false, invuln: 0, dashTime: 0, dashCd: 0, trail: []
+  };
+  var fx = { shield: false, magnet: 0, slow: 0, double: 0 };
+  var keys = {};
+  var pointer = { active: false, x: 0, y: 0, using: false };
+
+  var STAR_COLORS = ["#ffffff", "#dbeafe", "#bfdbfe", "#fef3c7", "#fde68a", "#fbcfe8", "#a5f3fc"];
+  for (var i = 0; i < 230; i++) {
+    var z = Math.pow(Math.random(), 1.6); // many faint far stars, few bright near ones
+    stars.push({
+      x: Math.random(), y: Math.random(), z: 0.15 + z * 0.85,
+      s: 0.4 + z * 1.7, tw: rand(0, Math.PI * 2),
+      color: STAR_COLORS[(Math.random() * STAR_COLORS.length) | 0],
+      flare: z > 0.86
+    });
+  }
+  for (var di = 0; di < 42; di++) {
+    dust.push({ x: Math.random(), y: Math.random(), z: rand(0.5, 1), s: rand(6, 26), a: rand(0.02, 0.07) });
+  }
+
+  function speedScale() { return 1 + (level - 1) * 0.16; }
+
+  function reset() {
+    score = 0; elapsed = 0; level = 1; levelTimer = 0;
+    combo = 0; comboTimer = 0; bestCombo = 0; orbsCollected = 0;
+    shake = 0; flash = 0;
+    spawnRock = 0.5; spawnOrb = 0.4; spawnPower = rand(7, 11);
+    rocks = []; orbs = []; powers = []; particles = []; floaters = [];
+    fx = { shield: false, magnet: 0, slow: 0, double: 0 };
+    ship.x = W / 2; ship.y = H * 0.72; ship.tx = ship.x; ship.ty = ship.y;
+    ship.vx = 0; ship.vy = 0; ship.bank = 0; ship.invuln = 1.2; ship.dashTime = 0; ship.dashCd = 0; ship.trail = [];
+    pointer.using = false;
+    updateHud(true); updateChips(); hideCombo();
+  }
+
+  function startGame() {
+    ensureAudio();
+    reset();
+    state = "playing";
+    document.body.classList.add("playing");
+    startScreen.hidden = true; pauseScreen.hidden = true; overScreen.hidden = true;
+    showBanner("LEVEL 1");
+    tone(523, 0.14, "triangle", 0.12); setTimeout(function () { tone(784, 0.2, "triangle", 0.12); }, 110);
+  }
+
+  function pauseGame() {
+    if (state !== "playing") return;
+    state = "paused";
+    document.body.classList.remove("playing");
+    pauseScreen.hidden = false;
+  }
+  function resumeGame() {
+    if (state !== "paused") return;
+    ensureAudio();
+    state = "playing";
+    document.body.classList.add("playing");
+    pauseScreen.hidden = true;
+  }
+
+  function gameOver() {
+    state = "over";
+    document.body.classList.remove("playing");
+    var final = Math.floor(score);
+    var isBest = final > best;
+    if (isBest) best = final;
+    bestVal.textContent = String(best);
+    document.getElementById("finalScore").textContent = String(final);
+    document.getElementById("overKicker").textContent =
+      final >= 1500 ? "LEGENDARY RUN" : final >= 800 ? "GREAT FLYING" : final >= 350 ? "SHIP DOWN" : "THE VOID WINS… THIS TIME";
+    document.getElementById("finalMeta").textContent =
+      "Survived " + Math.floor(elapsed) + "s · " + orbsCollected + " orbs · best combo ×" + Math.max(1, bestCombo) + " · reached level " + level;
+    document.getElementById("newBest").hidden = !isBest;
+    setTimeout(function () { if (state === "over") overScreen.hidden = false; }, 650);
+    sfx.over();
+  }
+
+  /* ---------------- HUD helpers ---------------- */
+  function updateHud(force) {
+    var s = Math.floor(score);
+    if (force || s !== displayScore) { displayScore = s; scoreVal.textContent = String(s); }
+  }
+  function showCombo() {
+    if (combo >= 2) {
+      comboEl.textContent = "COMBO ×" + combo;
+      comboEl.classList.add("show");
+    } else hideCombo();
+  }
+  function hideCombo() { comboEl.classList.remove("show"); }
+  var bannerTimeout = null;
+  function showBanner(text) {
+    bannerEl.textContent = text;
+    bannerEl.classList.remove("pop");
+    void bannerEl.offsetWidth; // restart animation
+    bannerEl.classList.add("pop");
+    clearTimeout(bannerTimeout);
+    bannerTimeout = setTimeout(function () { bannerEl.classList.remove("pop"); }, 1600);
+  }
+  function updateChips() {
+    var html = "";
+    if (fx.shield) html += '<span class="chip shield">SHIELD</span>';
+    if (fx.magnet > 0) html += '<span class="chip magnet">MAGNET ' + Math.ceil(fx.magnet) + 's</span>';
+    if (fx.slow > 0) html += '<span class="chip slow">SLOW-MO ' + Math.ceil(fx.slow) + 's</span>';
+    if (fx.double > 0) html += '<span class="chip double">2× POINTS ' + Math.ceil(fx.double) + 's</span>';
+    if (chipsEl.innerHTML !== html) chipsEl.innerHTML = html;
+  }
+  function addFloater(x, y, text, color, size) {
+    floaters.push({ x: x, y: y, text: text, color: color, size: size || 17, life: 0.95, max: 0.95 });
+  }
+  function burst(x, y, n, colors, speed, life, size) {
+    for (var i = 0; i < n; i++) {
+      var a = rand(0, Math.PI * 2), v = rand(speed * 0.25, speed);
+      particles.push({
+        x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+        life: rand(life * 0.5, life), max: life,
+        color: colors[(Math.random() * colors.length) | 0],
+        size: rand(size * 0.5, size),
+        spark: Math.random() < 0.35
+      });
+    }
+  }
+  function addScore(points, x, y, label, color) {
+    var pts = points * (fx.double > 0 ? 2 : 1);
+    score += pts;
+    if (x !== undefined) addFloater(x, y, (label || ("+" + pts)), color || "#a5f3fc");
+    updateHud(false);
+  }
+  function bumpCombo() {
+    combo++; comboTimer = 3.2;
+    if (combo > bestCombo) bestCombo = combo;
+    showCombo();
+    return combo;
+  }
+
+  /* ---------------- spawning ---------------- */
+  var ROCK_PALETTES = [
+    { hi: "#a8b6cc", mid: "#5d6d8a", low: "#2a3550", edge: "148,197,255" },  // slate
+    { hi: "#c49a7c", mid: "#7d5a44", low: "#3d2a20", edge: "251,191,36" },   // rust
+    { hi: "#b9c4d6", mid: "#6b7a99", low: "#333f5c", edge: "196,181,253" },  // violet-grey
+    { hi: "#d7e6ee", mid: "#7d99a8", low: "#39505e", edge: "165,243,252" }   // icy
+  ];
+  function spawnRockFn() {
+    var r = rand(15, 44);
+    var x = rand(r, Math.max(r + 1, W - r));
+    // keep the spawn column fair: not right on top of the ship
+    if (Math.abs(x - ship.x) < 70 && ship.y < H * 0.45) x = clamp(x + (x < W / 2 ? 130 : -130), r, W - r);
+    var verts = [], facets = [], n = 10 + ((Math.random() * 4) | 0);
+    for (var i = 0; i < n; i++) { verts.push(rand(0.70, 1.10)); facets.push(rand(-0.16, 0.20)); }
+    var craters = [], speckles = [];
+    var nc = 3 + ((Math.random() * 4) | 0);
+    for (var c = 0; c < nc; c++) {
+      craters.push({ a: rand(0, Math.PI * 2), d: rand(0.1, 0.62), r: rand(0.10, 0.26) });
+    }
+    for (var s = 0; s < 26; s++) {
+      speckles.push({ a: rand(0, Math.PI * 2), d: Math.sqrt(Math.random()) * 0.88, r: rand(0.5, 1.8), light: Math.random() < 0.5 });
+    }
+    rocks.push({
+      x: x, y: -r - 10, r: r, verts: verts, facets: facets,
+      craters: craters, speckles: speckles,
+      palette: ROCK_PALETTES[(Math.random() * ROCK_PALETTES.length) | 0],
+      vx: rand(-26, 26), vy: rand(120, 210) * speedScale(),
+      rot: rand(0, Math.PI * 2), vr: rand(-1.1, 1.1),
+      nearCounted: false
+    });
+  }
+  function spawnOrbFn() {
+    orbs.push({
+      x: rand(30, W - 30), y: -20, r: 10,
+      vy: rand(95, 150) * (0.9 + speedScale() * 0.1),
+      phase: rand(0, Math.PI * 2), vx: 0
+    });
+  }
+  var POWER_TYPES = [
+    { kind: "shield", color: "#67e8f9", label: "SHIELD!" },
+    { kind: "magnet", color: "#f9a8d4", label: "MAGNET!" },
+    { kind: "slow", color: "#c4b5fd", label: "SLOW-MO!" },
+    { kind: "double", color: "#fde68a", label: "2× POINTS!" }
+  ];
+  function spawnPowerFn() {
+    var t = POWER_TYPES[(Math.random() * POWER_TYPES.length) | 0];
+    powers.push({ x: rand(40, W - 40), y: -26, r: 17, vy: 105, phase: rand(0, Math.PI * 2), type: t });
+  }
+
+  /* ---------------- dash ---------------- */
+  function tryDash() {
+    if (state !== "playing" || ship.dashCd > 0) return;
+    ensureAudio();
+    ship.dashTime = 0.26; ship.dashCd = 1.6;
+    ship.invuln = Math.max(ship.invuln, 0.34);
+    var dx = ship.vx, dy = ship.vy, m = Math.hypot(dx, dy);
+    if (m < 30) { dx = Math.cos(ship.angle); dy = Math.sin(ship.angle); m = 1; }
+    ship.vx += (dx / m) * 620; ship.vy += (dy / m) * 620;
+    burst(ship.x, ship.y, 16, ["#67e8f9", "#a5f3fc", "#ffffff"], 240, 0.4, 3.5);
+    sfx.dash();
+    if (navigator.vibrate) navigator.vibrate(12);
+  }
+
+  /* ---------------- update ---------------- */
+  function update(dtRaw) {
+    // starfield + foreground dust always drift (menu backdrop too)
+    var starSpeed = state === "playing" ? (60 + level * 22) : 24;
+    for (var i = 0; i < stars.length; i++) {
+      var st = stars[i];
+      st.y += (starSpeed * st.z * dtRaw) / Math.max(H, 1);
+      st.tw += dtRaw * (reducedMotion ? 0.6 : 2.4);
+      if (st.y > 1.02) { st.y = -0.02; st.x = Math.random(); }
+    }
+    for (var di = 0; di < dust.length; di++) {
+      var du = dust[di];
+      du.y += ((starSpeed * 2.6 * du.z) * dtRaw) / Math.max(H, 1);
+      if (du.y > 1.08) { du.y = -0.08; du.x = Math.random(); }
+    }
+    // occasional shooting star
+    if (!reducedMotion) {
+      meteorTimer -= dtRaw;
+      if (meteorTimer <= 0) {
+        meteorTimer = rand(3.5, 9);
+        var mx = rand(W * 0.15, W * 0.95), my = rand(0, H * 0.35);
+        var ma = rand(Math.PI * 0.72, Math.PI * 0.88);
+        var ms = rand(520, 820);
+        meteors.push({ x: mx, y: my, vx: Math.cos(ma) * ms, vy: -Math.sin(ma) * ms * -1, life: rand(0.7, 1.1), max: 1.1 });
+        meteors[meteors.length - 1].vy = Math.abs(Math.sin(ma)) * ms * 0.55;
+      }
+    }
+    for (var mi = meteors.length - 1; mi >= 0; mi--) {
+      var me = meteors[mi];
+      me.x += me.vx * dtRaw; me.y += me.vy * dtRaw; me.life -= dtRaw;
+      if (me.life <= 0) meteors.splice(mi, 1);
+    }
+    // particles & floaters animate in every state (explosion on game over)
+    updateParticles(dtRaw);
+
+    if (state !== "playing") return;
+
+    var timeScale = fx.slow > 0 ? 0.45 : 1;
+    var dt = dtRaw * timeScale;
+    elapsed += dtRaw;
+    levelTimer += dtRaw;
+    if (levelTimer >= 18) {
+      levelTimer = 0; level++;
+      showBanner("LEVEL " + level);
+      sfx.level();
+      burst(ship.x, ship.y, 26, ["#67e8f9", "#f472b6", "#fde68a"], 260, 0.7, 4);
+    }
+    score += dtRaw * 6 * (fx.double > 0 ? 2 : 1); // survival points
+    updateHud(false);
+
+    if (comboTimer > 0) { comboTimer -= dtRaw; if (comboTimer <= 0) { combo = 0; hideCombo(); } }
+    if (fx.magnet > 0) fx.magnet -= dtRaw;
+    if (fx.slow > 0) fx.slow -= dtRaw;
+    if (fx.double > 0) fx.double -= dtRaw;
+    updateChips();
+    if (ship.invuln > 0) ship.invuln -= dtRaw;
+    if (ship.dashTime > 0) ship.dashTime -= dtRaw;
+    if (ship.dashCd > 0) ship.dashCd -= dtRaw;
+    dashBtn.classList.toggle("cooling", ship.dashCd > 0);
+    if (shake > 0) shake = Math.max(0, shake - dtRaw * 46);
+    if (flash > 0) flash = Math.max(0, flash - dtRaw * 2.6);
+
+    /* ship movement */
+    var ax = 0, ay = 0, KEY_ACC = 2600;
+    if (keys.left) ax -= KEY_ACC;
+    if (keys.right) ax += KEY_ACC;
+    if (keys.up) ay -= KEY_ACC;
+    if (keys.down) ay += KEY_ACC;
+    if (ax !== 0 || ay !== 0) {
+      pointer.using = false;
+      ship.vx += ax * dtRaw; ship.vy += ay * dtRaw;
+    } else if (pointer.using) {
+      // spring toward the pointer target — snappy but smooth
+      var k = 1 - Math.pow(0.0001, dtRaw); // frame-rate independent
+      var nx = ship.x + (pointer.x - ship.x) * Math.min(1, k * 1.9);
+      var ny = ship.y + (pointer.y - ship.y) * Math.min(1, k * 1.9);
+      ship.vx = (nx - ship.x) / Math.max(dtRaw, 0.001);
+      ship.vy = (ny - ship.y) / Math.max(dtRaw, 0.001);
+      ship.x = nx; ship.y = ny;
+    }
+    if (!(pointer.using && ax === 0 && ay === 0)) {
+      var damp = Math.pow(0.12, dtRaw);
+      if (ship.dashTime <= 0) { ship.vx *= damp; ship.vy *= damp; }
+      ship.x += ship.vx * dtRaw;
+      ship.y += ship.vy * dtRaw;
+    }
+    ship.x = clamp(ship.x, 20, W - 20);
+    ship.y = clamp(ship.y, 20, H - 20);
+    var spd = Math.hypot(ship.vx, ship.vy);
+    if (spd > 60) {
+      var targetAngle = Math.atan2(ship.vy, ship.vx);
+      var diff = targetAngle - ship.angle;
+      while (diff > Math.PI) diff -= Math.PI * 2;
+      while (diff < -Math.PI) diff += Math.PI * 2;
+      ship.angle += diff * Math.min(1, dtRaw * 14);
+    } else {
+      // ease back to pointing up
+      var up = -Math.PI / 2, d2 = up - ship.angle;
+      while (d2 > Math.PI) d2 -= Math.PI * 2;
+      while (d2 < -Math.PI) d2 += Math.PI * 2;
+      ship.angle += d2 * Math.min(1, dtRaw * 5);
+    }
+    // banking into turns, like a real airframe rolling
+    var bankTarget = clamp(ship.vx / 1050, -0.55, 0.55);
+    ship.bank += (bankTarget - ship.bank) * Math.min(1, dtRaw * 8);
+
+    // engine trail
+    ship.trail.push({ x: ship.x - Math.cos(ship.angle) * 16, y: ship.y - Math.sin(ship.angle) * 16, angle: ship.angle, life: 0.34 });
+    if (ship.trail.length > 26) ship.trail.shift();
+    for (var t = ship.trail.length - 1; t >= 0; t--) {
+      ship.trail[t].life -= dtRaw;
+      if (ship.trail[t].life <= 0) ship.trail.splice(t, 1);
+    }
+    if (Math.random() < 0.85) {
+      particles.push({
+        x: ship.x - Math.cos(ship.angle) * 19 + rand(-3, 3),
+        y: ship.y - Math.sin(ship.angle) * 19 + rand(-3, 3),
+        vx: -Math.cos(ship.angle) * rand(70, 150) + rand(-24, 24),
+        vy: -Math.sin(ship.angle) * rand(70, 150) + 46,
+        life: rand(0.22, 0.46), max: 0.46,
+        color: ship.dashTime > 0 ? "#a5f3fc" : (Math.random() < 0.45 ? "#fbbf24" : (Math.random() < 0.5 ? "#f472b6" : "#38bdf8")),
+        size: rand(1.8, 4.2), spark: false
+      });
+    }
+
+    /* spawning */
+    spawnRock -= dt;
+    if (spawnRock <= 0) {
+      spawnRockFn();
+      if (level >= 3 && Math.random() < 0.3) spawnRockFn();
+      spawnRock = Math.max(0.34, rand(0.62, 1.0) - level * 0.045);
+    }
+    spawnOrb -= dt;
+    if (spawnOrb <= 0) { spawnOrbFn(); spawnOrb = rand(1.1, 2.1); }
+    spawnPower -= dtRaw;
+    if (spawnPower <= 0) { spawnPowerFn(); spawnPower = rand(9, 15); }
+
+    /* rocks */
+    for (var ri = rocks.length - 1; ri >= 0; ri--) {
+      var rock = rocks[ri];
+      rock.x += rock.vx * dt; rock.y += rock.vy * dt; rock.rot += rock.vr * dt;
+      if (rock.x < rock.r) { rock.x = rock.r; rock.vx = Math.abs(rock.vx); }
+      if (rock.x > W - rock.r) { rock.x = W - rock.r; rock.vx = -Math.abs(rock.vx); }
+      if (rock.y - rock.r > H + 30) { rocks.splice(ri, 1); continue; }
+
+      var hitDist = rock.r * 0.82 + ship.r * 0.8;
+      var dSq = dist2(rock.x, rock.y, ship.x, ship.y);
+      if (dSq < hitDist * hitDist) {
+        if (ship.dashTime > 0) {
+          // dashing smashes through!
+          rocks.splice(ri, 1);
+          burst(rock.x, rock.y, 34, ["#fda4af", "#f472b6", "#fde68a", "#ffffff"], 340, 0.75, 4.5);
+          bumpCombo();
+          addScore(25 + combo * 5, rock.x, rock.y - rock.r, "SMASH +" + ((25 + combo * 5) * (fx.double > 0 ? 2 : 1)), "#f9a8d4");
+          shake = Math.max(shake, 7);
+          sfx.near(); noiseBurst(0.2, 0.16);
+          continue;
+        }
+        if (ship.invuln > 0) continue;
+        if (fx.shield) {
+          fx.shield = false; updateChips();
+          rocks.splice(ri, 1);
+          ship.invuln = 1.6; shake = 12; flash = 0.5;
+          burst(ship.x, ship.y, 46, ["#67e8f9", "#a5f3fc", "#ffffff"], 380, 0.85, 4.5);
+          addFloater(ship.x, ship.y - 34, "SHIELD SAVED YOU!", "#67e8f9", 19);
+          combo = 0; hideCombo();
+          sfx.shieldBreak();
+          if (navigator.vibrate) navigator.vibrate([40, 30, 40]);
+          continue;
+        }
+        // fatal hit
+        burst(ship.x, ship.y, 80, ["#f472b6", "#f59e0b", "#67e8f9", "#ffffff"], 440, 1.15, 5);
+        shake = 20; flash = 0.85;
+        sfx.hit();
+        if (navigator.vibrate) navigator.vibrate(160);
+        gameOver();
+        return;
+      }
+      // near miss: skimmed past without touching
+      var nearDist = hitDist + 34;
+      if (!rock.nearCounted && dSq < nearDist * nearDist && rock.y > ship.y - 6) {
+        rock.nearCounted = true;
+        bumpCombo();
+        addScore(10 + combo * 4, ship.x, ship.y - 30, "NEAR MISS +" + ((10 + combo * 4) * (fx.double > 0 ? 2 : 1)), "#fde68a");
+        sfx.near();
+      }
+    }
+
+    /* orbs */
+    for (var oi = orbs.length - 1; oi >= 0; oi--) {
+      var orb = orbs[oi];
+      orb.phase += dtRaw * 4;
+      if (fx.magnet > 0) {
+        var md = Math.hypot(ship.x - orb.x, ship.y - orb.y);
+        if (md < 210 && md > 1) {
+          var pull = (1 - md / 210) * 560;
+          orb.x += ((ship.x - orb.x) / md) * pull * dtRaw;
+          orb.y += ((ship.y - orb.y) / md) * pull * dtRaw;
+        }
+      }
+      orb.y += orb.vy * dt;
+      orb.x += Math.sin(orb.phase) * 22 * dt;
+      if (orb.y > H + 26) { orbs.splice(oi, 1); continue; }
+      var od = orb.r + ship.r + 6;
+      if (dist2(orb.x, orb.y, ship.x, ship.y) < od * od) {
+        orbs.splice(oi, 1);
+        orbsCollected++;
+        bumpCombo();
+        addScore(20 + combo * 3, orb.x, orb.y - 16, null, "#a5f3fc");
+        burst(orb.x, orb.y, 20, ["#67e8f9", "#a5f3fc", "#fde68a", "#ffffff"], 250, 0.6, 3.6);
+        sfx.orb(combo);
+      }
+    }
+
+    /* power-ups */
+    for (var pi = powers.length - 1; pi >= 0; pi--) {
+      var pw = powers[pi];
+      pw.phase += dtRaw * 3;
+      pw.y += pw.vy * dt;
+      pw.x += Math.sin(pw.phase) * 30 * dt;
+      if (pw.y > H + 34) { powers.splice(pi, 1); continue; }
+      var pd = pw.r + ship.r + 8;
+      if (dist2(pw.x, pw.y, ship.x, ship.y) < pd * pd) {
+        powers.splice(pi, 1);
+        if (pw.type.kind === "shield") fx.shield = true;
+        else if (pw.type.kind === "magnet") fx.magnet = 9;
+        else if (pw.type.kind === "slow") fx.slow = 6;
+        else if (pw.type.kind === "double") fx.double = 10;
+        updateChips();
+        addFloater(ship.x, ship.y - 38, pw.type.label, pw.type.color, 21);
+        burst(pw.x, pw.y, 32, [pw.type.color, "#ffffff"], 320, 0.75, 4);
+        addScore(15, undefined);
+        sfx.power();
+        if (navigator.vibrate) navigator.vibrate(25);
+      }
+    }
+  }
+
+  function updateParticles(dt) {
+    for (var i = particles.length - 1; i >= 0; i--) {
+      var p = particles[i];
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      p.vx *= Math.pow(0.25, dt); p.vy *= Math.pow(0.25, dt);
+      p.life -= dt;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+    for (var j = floaters.length - 1; j >= 0; j--) {
+      var f = floaters[j];
+      f.y -= 52 * dt; f.life -= dt;
+      if (f.life <= 0) floaters.splice(j, 1);
+    }
+  }
+
+  /* ================================================================
+     Drawing
+     ================================================================ */
+  function rockPath(rock) {
+    // smoothed irregular silhouette through the vertices
+    var n = rock.verts.length, pts = [];
+    for (var i = 0; i < n; i++) {
+      var ang = (i / n) * Math.PI * 2;
+      var rr = rock.r * rock.verts[i];
+      pts.push([Math.cos(ang) * rr, Math.sin(ang) * rr]);
+    }
+    ctx.beginPath();
+    for (var j = 0; j < n; j++) {
+      var p = pts[j], q = pts[(j + 1) % n];
+      var mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
+      if (j === 0) ctx.moveTo(mx, my);
+      else {
+        var prev = pts[j];
+        ctx.quadraticCurveTo(prev[0], prev[1], mx, my);
+      }
+    }
+    var first = pts[0], last = pts[n - 1];
+    ctx.quadraticCurveTo(first[0], first[1], (first[0] + pts[1][0]) / 2, (first[1] + pts[1][1]) / 2);
+    ctx.closePath();
+    return pts;
+  }
+
+  function drawRock(rock) {
+    var pal = rock.palette, r = rock.r;
+    ctx.save();
+    ctx.translate(rock.x, rock.y);
+
+    // soft contact shadow / depth beneath the rock
+    ctx.save();
+    ctx.translate(r * 0.14, r * 0.22);
+    ctx.globalAlpha = 0.35;
+    ctx.fillStyle = "#01020a";
+    ctx.beginPath(); ctx.ellipse(0, 0, r * 0.95, r * 0.9, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    ctx.rotate(rock.rot);
+    var pts = rockPath(rock);
+
+    // lit stone body — light comes from the upper left, like the planet
+    var body = ctx.createRadialGradient(-r * 0.55, -r * 0.6, r * 0.1, r * 0.15, r * 0.2, r * 1.35);
+    body.addColorStop(0, pal.hi);
+    body.addColorStop(0.45, pal.mid);
+    body.addColorStop(0.82, pal.low);
+    body.addColorStop(1, "#0d1226");
+    ctx.fillStyle = body;
+    ctx.fill();
+
+    ctx.save();
+    ctx.clip();
+    // rock facets: each face catches the light differently
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i], q = pts[(i + 1) % pts.length];
+      var shade = rock.facets[i];
+      ctx.fillStyle = shade > 0
+        ? "rgba(255,255,255," + shade.toFixed(3) + ")"
+        : "rgba(0,0,10," + (-shade).toFixed(3) + ")";
+      ctx.beginPath();
+      ctx.moveTo(0, 0); ctx.lineTo(p[0], p[1]); ctx.lineTo(q[0], q[1]);
+      ctx.closePath(); ctx.fill();
+    }
+    // craters with a lit rim and shadowed bowl
+    for (var c = 0; c < rock.craters.length; c++) {
+      var cr = rock.craters[c];
+      var cx = Math.cos(cr.a) * cr.d * r, cy = Math.sin(cr.a) * cr.d * r, crr = cr.r * r;
+      var bowl = ctx.createRadialGradient(cx + crr * 0.35, cy + crr * 0.4, crr * 0.1, cx, cy, crr);
+      bowl.addColorStop(0, "rgba(0,0,12,0.52)");
+      bowl.addColorStop(0.75, "rgba(0,0,12,0.30)");
+      bowl.addColorStop(1, "rgba(0,0,12,0)");
+      ctx.fillStyle = bowl;
+      ctx.beginPath(); ctx.arc(cx, cy, crr, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.38)";
+      ctx.lineWidth = Math.max(1, r * 0.035);
+      ctx.beginPath(); ctx.arc(cx, cy, crr * 0.92, Math.PI * 0.85, Math.PI * 1.75); ctx.stroke();
+    }
+    // mineral speckles
+    for (var s = 0; s < rock.speckles.length; s++) {
+      var sp = rock.speckles[s];
+      ctx.globalAlpha = sp.light ? 0.35 : 0.4;
+      ctx.fillStyle = sp.light ? "#ffffff" : "#05070f";
+      ctx.beginPath();
+      ctx.arc(Math.cos(sp.a) * sp.d * r, Math.sin(sp.a) * sp.d * r, sp.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    // terminator shading toward the lower right
+    var night = ctx.createRadialGradient(-r * 0.9, -r * 0.95, r * 0.35, r * 0.3, r * 0.35, r * 1.9);
+    night.addColorStop(0, "rgba(2,4,20,0)");
+    night.addColorStop(0.62, "rgba(2,4,20,0.10)");
+    night.addColorStop(1, "rgba(1,2,14,0.62)");
+    ctx.fillStyle = night;
+    ctx.fillRect(-r * 1.2, -r * 1.2, r * 2.4, r * 2.4);
+    ctx.restore();
+
+    // rim light: cyan key light fading to a magenta bounce
+    rockPath(rock);
+    var rim = ctx.createLinearGradient(-r, -r, r, r);
+    rim.addColorStop(0, "rgba(207,250,254,0.95)");
+    rim.addColorStop(0.35, "rgba(" + pal.edge + ",0.45)");
+    rim.addColorStop(0.72, "rgba(" + pal.edge + ",0.10)");
+    rim.addColorStop(1, "rgba(244,114,182,0.38)");
+    ctx.strokeStyle = rim;
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawOrb(orb) {
+    var pulse = 1 + Math.sin(orb.phase * 1.6) * 0.14;
+    ctx.save();
+    ctx.translate(orb.x, orb.y);
+    ctx.globalCompositeOperation = "lighter";
+    var halo = ctx.createRadialGradient(0, 0, 0, 0, 0, orb.r * 3.1 * pulse);
+    halo.addColorStop(0, "rgba(207,250,254,0.95)");
+    halo.addColorStop(0.30, "rgba(34,211,238,0.50)");
+    halo.addColorStop(0.65, "rgba(56,189,248,0.16)");
+    halo.addColorStop(1, "rgba(34,211,238,0)");
+    ctx.fillStyle = halo;
+    ctx.beginPath(); ctx.arc(0, 0, orb.r * 3.1 * pulse, 0, Math.PI * 2); ctx.fill();
+    ctx.globalCompositeOperation = "source-over";
+    // plasma core
+    var core = ctx.createRadialGradient(-orb.r * 0.3, -orb.r * 0.35, 0, 0, 0, orb.r * 0.78 * pulse);
+    core.addColorStop(0, "#ffffff");
+    core.addColorStop(0.45, "#a5f3fc");
+    core.addColorStop(1, "#0891b2");
+    ctx.fillStyle = core;
+    ctx.beginPath(); ctx.arc(0, 0, orb.r * 0.72 * pulse, 0, Math.PI * 2); ctx.fill();
+    // orbiting energy ring, tilted like a gyroscope
+    ctx.rotate(Math.sin(orb.phase * 0.7) * 0.5);
+    ctx.scale(1, 0.38);
+    ctx.strokeStyle = "rgba(165,243,252,0.85)";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(0, 0, orb.r * 1.45, orb.phase, orb.phase + Math.PI * 1.35); ctx.stroke();
+    ctx.strokeStyle = "rgba(251,207,232,0.55)";
+    ctx.beginPath(); ctx.arc(0, 0, orb.r * 1.45, orb.phase + Math.PI, orb.phase + Math.PI * 1.7); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawPowerIcon(kind, color) {
+    ctx.strokeStyle = "#ffffff";
+    ctx.fillStyle = "#ffffff";
+    ctx.lineWidth = 2.1;
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.shadowColor = color; ctx.shadowBlur = 8;
+    if (kind === "shield") {
+      ctx.beginPath();
+      ctx.moveTo(0, -8.5);
+      ctx.quadraticCurveTo(6.5, -6.5, 7.5, -5);
+      ctx.quadraticCurveTo(7.5, 3.5, 0, 9);
+      ctx.quadraticCurveTo(-7.5, 3.5, -7.5, -5);
+      ctx.quadraticCurveTo(-6.5, -6.5, 0, -8.5);
+      ctx.closePath(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-3.4, 0.4); ctx.lineTo(-1, 3); ctx.lineTo(3.8, -2.6); ctx.stroke();
+    } else if (kind === "magnet") {
+      ctx.lineWidth = 4.6;
+      ctx.beginPath(); ctx.arc(0, -1, 5.6, Math.PI, 0, false); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-5.6, -1); ctx.lineTo(-5.6, 6.5); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(5.6, -1); ctx.lineTo(5.6, 6.5); ctx.stroke();
+      ctx.lineWidth = 4.6; ctx.strokeStyle = color;
+      ctx.beginPath(); ctx.moveTo(-5.6, 3.4); ctx.lineTo(-5.6, 6.5); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(5.6, 3.4); ctx.lineTo(5.6, 6.5); ctx.stroke();
+    } else if (kind === "slow") {
+      ctx.beginPath(); ctx.arc(0, 0, 8, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -5.2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(3.8, 2.2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, 1.3, 0, Math.PI * 2); ctx.fill();
+    } else { // double — a four-point star
+      ctx.beginPath();
+      ctx.moveTo(0, -9.5);
+      ctx.quadraticCurveTo(1.8, -1.8, 9.5, 0);
+      ctx.quadraticCurveTo(1.8, 1.8, 0, 9.5);
+      ctx.quadraticCurveTo(-1.8, 1.8, -9.5, 0);
+      ctx.quadraticCurveTo(-1.8, -1.8, 0, -9.5);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+  }
+
+  function drawPower(pw, now) {
+    var pulse = 1 + Math.sin(pw.phase * 1.8) * 0.08;
+    ctx.save();
+    ctx.translate(pw.x, pw.y);
+    ctx.globalCompositeOperation = "lighter";
+    var halo = ctx.createRadialGradient(0, 0, 0, 0, 0, pw.r * 2.5 * pulse);
+    halo.addColorStop(0, "rgba(255,255,255,0.28)");
+    halo.addColorStop(0.4, pw.type.color + "55");
+    halo.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = halo;
+    ctx.beginPath(); ctx.arc(0, 0, pw.r * 2.5 * pulse, 0, Math.PI * 2); ctx.fill();
+    ctx.globalCompositeOperation = "source-over";
+    // glass sphere
+    var glass = ctx.createRadialGradient(-pw.r * 0.4, -pw.r * 0.45, pw.r * 0.1, 0, 0, pw.r * 1.15);
+    glass.addColorStop(0, "rgba(255,255,255,0.42)");
+    glass.addColorStop(0.35, "rgba(15,23,66,0.55)");
+    glass.addColorStop(1, "rgba(3,6,30,0.92)");
+    ctx.fillStyle = glass;
+    ctx.strokeStyle = pw.type.color;
+    ctx.lineWidth = 2.2;
+    ctx.shadowColor = pw.type.color; ctx.shadowBlur = 18;
+    ctx.beginPath(); ctx.arc(0, 0, pw.r * pulse, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.shadowBlur = 0;
+    // specular highlight
+    ctx.fillStyle = "rgba(255,255,255,0.75)";
+    ctx.beginPath(); ctx.ellipse(-pw.r * 0.38, -pw.r * 0.48, pw.r * 0.20, pw.r * 0.11, -0.6, 0, Math.PI * 2); ctx.fill();
+    drawPowerIcon(pw.type.kind, pw.type.color);
+    // orbiting ring
+    ctx.rotate(now / 900 + pw.phase);
+    ctx.scale(1, 0.34);
+    ctx.strokeStyle = pw.type.color;
+    ctx.globalAlpha = 0.75;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(0, 0, pw.r * 1.42, 0, Math.PI * 1.5); ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.restore();
+  }
+
+  function drawShip(now, bobY) {
+    var blink = ship.invuln > 0 && state === "playing" && Math.floor(now / 90) % 2 === 0;
+    var dashing = ship.dashTime > 0;
+    var speed = Math.hypot(ship.vx, ship.vy);
+
+    ctx.save();
+    ctx.translate(ship.x, ship.y + bobY);
+
+    // shield bubble: layered glass with a moving sheen
+    if (fx.shield) {
+      var sr = 31 + Math.sin(now / 200) * 2.5;
+      var bubble = ctx.createRadialGradient(-sr * 0.4, -sr * 0.45, sr * 0.1, 0, 0, sr);
+      bubble.addColorStop(0, "rgba(207,250,254,0.20)");
+      bubble.addColorStop(0.7, "rgba(34,211,238,0.06)");
+      bubble.addColorStop(1, "rgba(34,211,238,0.22)");
+      ctx.fillStyle = bubble;
+      ctx.beginPath(); ctx.arc(0, 0, sr, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 0.8 + Math.sin(now / 160) * 0.18;
+      ctx.strokeStyle = "#67e8f9"; ctx.lineWidth = 2;
+      ctx.shadowColor = "#22d3ee"; ctx.shadowBlur = 16;
+      ctx.beginPath(); ctx.arc(0, 0, sr, 0, Math.PI * 2); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+      ctx.strokeStyle = "rgba(255,255,255,0.8)"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+      var sheen = now / 1400;
+      ctx.beginPath(); ctx.arc(0, 0, sr - 2, sheen, sheen + 0.85); ctx.stroke();
+    }
+
+    // engine glow behind everything
+    ctx.globalCompositeOperation = "lighter";
+    var glowR = 34 + Math.sin(now / 60) * 4 + (dashing ? 26 : 0) + Math.min(speed / 40, 10);
+    var eg = ctx.createRadialGradient(0, 14, 0, 0, 14, glowR);
+    eg.addColorStop(0, dashing ? "rgba(165,243,252,0.55)" : "rgba(251,191,36,0.42)");
+    eg.addColorStop(0.5, dashing ? "rgba(34,211,238,0.22)" : "rgba(244,114,182,0.16)");
+    eg.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = eg;
+    ctx.beginPath(); ctx.arc(0, 14, glowR, 0, Math.PI * 2); ctx.fill();
+    ctx.globalCompositeOperation = "source-over";
+
+    ctx.rotate(ship.angle + Math.PI / 2);
+    // roll into the turn
+    ctx.transform(1 - Math.abs(ship.bank) * 0.22, ship.bank * 0.30, 0, 1, 0, 0);
+    ctx.globalAlpha = blink ? 0.35 : 1;
+
+    /* --- exhaust flame: layered, flickering, with a shock-diamond core --- */
+    var flicker = Math.sin(now / 31) * 3 + Math.sin(now / 17) * 2;
+    var flameLen = 20 + flicker + Math.min(speed / 26, 14) + (dashing ? 30 : 0) + (state === "menu" ? 4 : 0);
+    function flame(width, len, stops) {
+      var fg = ctx.createLinearGradient(0, 12, 0, 12 + len);
+      for (var i = 0; i < stops.length; i++) fg.addColorStop(stops[i][0], stops[i][1]);
+      ctx.fillStyle = fg;
+      ctx.beginPath();
+      ctx.moveTo(-width, 12);
+      ctx.quadraticCurveTo(-width * 0.55, 12 + len * 0.55, Math.sin(now / 47) * 1.6, 12 + len);
+      ctx.quadraticCurveTo(width * 0.55, 12 + len * 0.55, width, 12);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.globalCompositeOperation = "lighter";
+    if (dashing) {
+      flame(8.5, flameLen, [[0, "rgba(207,250,254,0.95)"], [0.35, "rgba(103,232,249,0.85)"], [0.75, "rgba(37,99,235,0.35)"], [1, "rgba(37,99,235,0)"]]);
+      flame(4.5, flameLen * 0.62, [[0, "rgba(255,255,255,1)"], [1, "rgba(165,243,252,0)"]]);
+    } else {
+      flame(8.5, flameLen, [[0, "rgba(255,251,235,0.95)"], [0.30, "rgba(251,191,36,0.88)"], [0.68, "rgba(249,115,22,0.45)"], [1, "rgba(244,114,182,0)"]]);
+      flame(4.6, flameLen * 0.6, [[0, "rgba(255,255,255,1)"], [0.6, "rgba(253,230,138,0.8)"], [1, "rgba(251,191,36,0)"]]);
+    }
+    // shock diamonds
+    ctx.fillStyle = "rgba(255,255,255,0.75)";
+    for (var sd = 0; sd < 3; sd++) {
+      var sy = 17 + sd * (flameLen * 0.20);
+      var sw2 = 3.4 - sd * 0.8;
+      ctx.beginPath();
+      ctx.moveTo(0, sy - 3); ctx.lineTo(sw2, sy); ctx.lineTo(0, sy + 3); ctx.lineTo(-sw2, sy);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.globalCompositeOperation = "source-over";
+
+    /* --- wings: swept, metallic, magenta-tipped --- */
+    function wing(side) {
+      ctx.save();
+      ctx.scale(side, 1);
+      var wg = ctx.createLinearGradient(4, -4, 26, 18);
+      wg.addColorStop(0, "#e2e8f0");
+      wg.addColorStop(0.4, "#7d8aa5");
+      wg.addColorStop(0.78, "#db2777");
+      wg.addColorStop(1, "#831843");
+      ctx.fillStyle = wg;
+      ctx.shadowColor = "rgba(244,114,182,0.55)"; ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.moveTo(5, -3);
+      ctx.quadraticCurveTo(17, 5, 26, 17);   // leading edge sweep
+      ctx.lineTo(24.5, 19.5);
+      ctx.quadraticCurveTo(15, 15, 7, 14.5); // trailing edge
+      ctx.closePath(); ctx.fill();
+      ctx.shadowBlur = 0;
+      // leading-edge highlight
+      ctx.strokeStyle = "rgba(255,255,255,0.75)"; ctx.lineWidth = 1.4; ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(5.5, -2.4);
+      ctx.quadraticCurveTo(17, 5.4, 25.4, 16.8);
+      ctx.stroke();
+      // panel line
+      ctx.strokeStyle = "rgba(15,23,42,0.35)"; ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(9, 3); ctx.quadraticCurveTo(16, 9, 21, 16.4);
+      ctx.stroke();
+      ctx.restore();
+    }
+    wing(-1); wing(1);
+
+    /* --- tail fins --- */
+    ctx.fillStyle = "#9d174d";
+    ctx.beginPath();
+    ctx.moveTo(-3.5, 8); ctx.lineTo(-9.5, 17); ctx.lineTo(-3.5, 15.5); ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(3.5, 8); ctx.lineTo(9.5, 17); ctx.lineTo(3.5, 15.5); ctx.closePath(); ctx.fill();
+
+    /* --- fuselage: polished hull with a lit spine --- */
+    var hull = ctx.createLinearGradient(-10, 0, 10, 0);
+    hull.addColorStop(0, "#f8fafc");
+    hull.addColorStop(0.30, "#cbd5e1");
+    hull.addColorStop(0.52, "#f1f5f9");
+    hull.addColorStop(0.78, "#64748b");
+    hull.addColorStop(1, "#334155");
+    ctx.fillStyle = hull;
+    ctx.shadowColor = "rgba(34,211,238,0.65)"; ctx.shadowBlur = 16;
+    ctx.beginPath();
+    ctx.moveTo(0, -27);
+    ctx.quadraticCurveTo(6.5, -17, 8.6, -4);
+    ctx.quadraticCurveTo(9.6, 6, 7.5, 13.5);
+    ctx.quadraticCurveTo(5, 16, 0, 16);
+    ctx.quadraticCurveTo(-5, 16, -7.5, 13.5);
+    ctx.quadraticCurveTo(-9.6, 6, -8.6, -4);
+    ctx.quadraticCurveTo(-6.5, -17, 0, -27);
+    ctx.closePath(); ctx.fill();
+    ctx.shadowBlur = 0;
+
+    // cyan racing stripe down the spine
+    var stripe = ctx.createLinearGradient(0, -27, 0, 16);
+    stripe.addColorStop(0, "#a5f3fc"); stripe.addColorStop(0.6, "#06b6d4"); stripe.addColorStop(1, "#155e75");
+    ctx.fillStyle = stripe;
+    ctx.beginPath();
+    ctx.moveTo(0, -26.4);
+    ctx.quadraticCurveTo(2.6, -16, 2.9, -2);
+    ctx.lineTo(2.4, 15.4); ctx.lineTo(-2.4, 15.4); ctx.lineTo(-2.9, -2);
+    ctx.quadraticCurveTo(-2.6, -16, 0, -26.4);
+    ctx.closePath(); ctx.fill();
+
+    // panel lines + rivets
+    ctx.strokeStyle = "rgba(15,23,42,0.30)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(-8.2, 2); ctx.quadraticCurveTo(0, 4.2, 8.2, 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-7.6, 10); ctx.quadraticCurveTo(0, 12, 7.6, 10); ctx.stroke();
+    ctx.fillStyle = "rgba(15,23,42,0.45)";
+    for (var rv = -3; rv <= 3; rv++) {
+      if (rv === 0) continue;
+      ctx.beginPath(); ctx.arc(rv * 2.1, 3.4 - Math.abs(rv) * 0.28, 0.55, 0, Math.PI * 2); ctx.fill();
+    }
+    // hull marking
+    ctx.fillStyle = "rgba(15,42,74,0.85)";
+    ctx.font = "800 5.2px Orbitron, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("J-28", 0, 7.6);
+
+    // engine nozzle
+    var nozzle = ctx.createLinearGradient(-6, 0, 6, 0);
+    nozzle.addColorStop(0, "#475569"); nozzle.addColorStop(0.5, "#1e293b"); nozzle.addColorStop(1, "#0f172a");
+    ctx.fillStyle = nozzle;
+    ctx.beginPath();
+    ctx.moveTo(-5.5, 13.5); ctx.lineTo(5.5, 13.5); ctx.lineTo(6.8, 17.5); ctx.lineTo(-6.8, 17.5);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = dashing ? "#cffafe" : "#fde68a";
+    ctx.beginPath(); ctx.ellipse(0, 16.6, 4.6, 1.5, 0, 0, Math.PI * 2); ctx.fill();
+
+    /* --- canopy: tinted glass, pilot silhouette, specular streak --- */
+    var glass = ctx.createLinearGradient(-5, -16, 5, 2);
+    glass.addColorStop(0, "#bae6fd");
+    glass.addColorStop(0.35, "#0284c7");
+    glass.addColorStop(0.75, "#0c2d52");
+    glass.addColorStop(1, "#082f49");
+    ctx.fillStyle = glass;
+    ctx.beginPath();
+    ctx.moveTo(0, -17.5);
+    ctx.quadraticCurveTo(5.2, -13, 5.0, -4);
+    ctx.quadraticCurveTo(4.8, 1.5, 0, 2.4);
+    ctx.quadraticCurveTo(-4.8, 1.5, -5.0, -4);
+    ctx.quadraticCurveTo(-5.2, -13, 0, -17.5);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(224,242,254,0.85)"; ctx.lineWidth = 1.1; ctx.stroke();
+    // pilot
+    ctx.fillStyle = "rgba(4,16,36,0.85)";
+    ctx.beginPath(); ctx.arc(0, -6.4, 2.5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, -1.6, 3.1, 2.6, 0, Math.PI, 0); ctx.fill();
+    // visor glint
+    ctx.fillStyle = "rgba(165,243,252,0.9)";
+    ctx.beginPath(); ctx.ellipse(-0.7, -7.2, 1.5, 0.8, -0.4, 0, Math.PI * 2); ctx.fill();
+    // canopy specular streak
+    ctx.save();
+    ctx.globalAlpha = 0.75;
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.ellipse(-2.1, -11.5, 1.15, 3.6, 0.32, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    /* --- navigation lights: red port, green starboard, white strobe --- */
+    var strobe = (now % 1400) < 90;
+    function navLight(x, y, color, on) {
+      ctx.globalCompositeOperation = "lighter";
+      var ng = ctx.createRadialGradient(x, y, 0, x, y, on ? 11 : 6);
+      ng.addColorStop(0, color);
+      ng.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.globalAlpha = on ? 0.95 : 0.45;
+      ctx.fillStyle = ng;
+      ctx.beginPath(); ctx.arc(x, y, on ? 11 : 6, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(x, y, 1.5, 0, Math.PI * 2); ctx.fill();
+    }
+    navLight(-25.4, 18, "rgba(248,113,113,0.9)", true);
+    navLight(25.4, 18, "rgba(74,222,128,0.9)", true);
+    if (strobe) navLight(0, -26.4, "rgba(255,255,255,0.95)", true);
+
+    ctx.restore();
+  }
+
+  function draw(now) {
+    ctx.clearRect(0, 0, W, H);
+
+    // painted sky
+    if (bgCanvas.width) ctx.drawImage(bgCanvas, 0, 0, W, H);
+
+    ctx.save();
+    if (shake > 0 && !reducedMotion) ctx.translate(rand(-shake, shake) * 0.5, rand(-shake, shake) * 0.5);
+
+    // shooting stars
+    ctx.globalCompositeOperation = "lighter";
+    for (var mei = 0; mei < meteors.length; mei++) {
+      var me = meteors[mei];
+      var fade = clamp(me.life / me.max, 0, 1);
+      var tx = me.x - me.vx * 0.16, ty = me.y - me.vy * 0.16;
+      var mg = ctx.createLinearGradient(me.x, me.y, tx, ty);
+      mg.addColorStop(0, "rgba(255,255,255," + (0.95 * fade).toFixed(3) + ")");
+      mg.addColorStop(0.25, "rgba(165,243,252," + (0.55 * fade).toFixed(3) + ")");
+      mg.addColorStop(1, "rgba(103,232,249,0)");
+      ctx.strokeStyle = mg;
+      ctx.lineWidth = 2.2; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(me.x, me.y); ctx.lineTo(tx, ty); ctx.stroke();
+      ctx.fillStyle = "rgba(255,255,255," + fade.toFixed(3) + ")";
+      ctx.beginPath(); ctx.arc(me.x, me.y, 2, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalCompositeOperation = "source-over";
+
+    // parallax stars with colour temperature + diffraction spikes
+    for (var i = 0; i < stars.length; i++) {
+      var st = stars[i];
+      var sx = st.x * W, sy = st.y * H;
+      var a = 0.22 + st.z * 0.68 + Math.sin(st.tw) * 0.16;
+      ctx.globalAlpha = clamp(a, 0.06, 1);
+      ctx.fillStyle = st.color;
+      if (state === "playing" && st.z > 0.68) {
+        // warp streak
+        ctx.strokeStyle = st.color;
+        ctx.lineWidth = st.s * 0.9; ctx.lineCap = "round";
+        ctx.globalAlpha *= 0.75;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx, sy - (12 + level * 6) * st.z);
+        ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.arc(sx, sy, st.s, 0, Math.PI * 2); ctx.fill();
+      }
+      if (st.flare) {
+        var fl = 7 + Math.sin(st.tw * 1.3) * 2.5;
+        ctx.globalAlpha = clamp(a, 0, 1) * 0.55;
+        ctx.strokeStyle = st.color; ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(sx - fl, sy); ctx.lineTo(sx + fl, sy);
+        ctx.moveTo(sx, sy - fl); ctx.lineTo(sx, sy + fl);
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+
+    // orbs & power-ups
+    for (var oi = 0; oi < orbs.length; oi++) drawOrb(orbs[oi]);
+    for (var pi = 0; pi < powers.length; pi++) drawPower(powers[pi], now);
+
+    // asteroids
+    for (var ri = 0; ri < rocks.length; ri++) drawRock(rocks[ri]);
+
+    // engine trail: additive glow, ghost silhouettes while dashing
+    ctx.globalCompositeOperation = "lighter";
+    for (var ti = 0; ti < ship.trail.length; ti++) {
+      var tp = ship.trail[ti];
+      var tAlpha = (tp.life / 0.34);
+      var tR = 5 + (0.34 - tp.life) * 30;
+      var tg = ctx.createRadialGradient(tp.x, tp.y, 0, tp.x, tp.y, tR);
+      var tCol = ship.dashTime > 0 ? "103,232,249" : "56,189,248";
+      tg.addColorStop(0, "rgba(" + tCol + "," + (tAlpha * 0.34).toFixed(3) + ")");
+      tg.addColorStop(1, "rgba(" + tCol + ",0)");
+      ctx.fillStyle = tg;
+      ctx.beginPath(); ctx.arc(tp.x, tp.y, tR, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalCompositeOperation = "source-over";
+
+    // ship (hidden once destroyed; gently hovering in the menu)
+    if (state !== "over") {
+      var bob = state === "menu" && !reducedMotion ? Math.sin(now / 620) * 7 : 0;
+      drawShip(now, bob);
+    }
+
+    // particles: additive sparks and embers
+    ctx.globalCompositeOperation = "lighter";
+    for (var i2 = 0; i2 < particles.length; i2++) {
+      var p = particles[i2];
+      var pa = clamp(p.life / p.max, 0, 1);
+      ctx.globalAlpha = pa;
+      if (p.spark) {
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = Math.max(1, p.size * 0.55);
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p.x - p.vx * 0.035, p.y - p.vy * 0.035);
+        ctx.stroke();
+      } else {
+        var pg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 2.4);
+        pg.addColorStop(0, p.color);
+        pg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = pg;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 2.4, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+
+    // foreground dust motes drifting past the camera
+    for (var dui = 0; dui < dust.length; dui++) {
+      var du = dust[dui];
+      var dg = ctx.createRadialGradient(du.x * W, du.y * H, 0, du.x * W, du.y * H, du.s);
+      dg.addColorStop(0, "rgba(191,219,254," + du.a.toFixed(3) + ")");
+      dg.addColorStop(1, "rgba(191,219,254,0)");
+      ctx.fillStyle = dg;
+      ctx.beginPath(); ctx.arc(du.x * W, du.y * H, du.s, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // floating score text
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    for (var fi = 0; fi < floaters.length; fi++) {
+      var f = floaters[fi];
+      ctx.globalAlpha = clamp(f.life / f.max, 0, 1);
+      ctx.font = "800 " + f.size + "px Orbitron, sans-serif";
+      ctx.fillStyle = f.color;
+      ctx.shadowColor = "rgba(0,0,0,0.85)"; ctx.shadowBlur = 7;
+      ctx.fillText(f.text, f.x, f.y);
+      ctx.shadowBlur = 0;
+    }
+    ctx.globalAlpha = 1;
+
+    ctx.restore();
+
+    /* --- colour grade: vignette, slow-mo tint, hit flash --- */
+    var vig = ctx.createRadialGradient(W / 2, H * 0.46, Math.min(W, H) * 0.42, W / 2, H * 0.52, Math.max(W, H) * 0.78);
+    vig.addColorStop(0, "rgba(1,2,12,0)");
+    vig.addColorStop(0.75, "rgba(1,2,12,0.18)");
+    vig.addColorStop(1, "rgba(0,1,8,0.52)");
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+
+    if (fx.slow > 0 && state === "playing") {
+      ctx.fillStyle = "rgba(124,58,237,0.10)";
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "rgba(196,181,253,0.55)"; ctx.lineWidth = 5;
+      ctx.shadowColor = "rgba(167,139,250,0.8)"; ctx.shadowBlur = 18;
+      ctx.strokeRect(3, 3, W - 6, H - 6);
+      ctx.shadowBlur = 0;
+    }
+    if (flash > 0) {
+      var fg2 = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.7);
+      fg2.addColorStop(0, "rgba(255,214,224," + (flash * 0.5).toFixed(3) + ")");
+      fg2.addColorStop(0.55, "rgba(255,120,160," + (flash * 0.34).toFixed(3) + ")");
+      fg2.addColorStop(1, "rgba(190,24,93," + (flash * 0.22).toFixed(3) + ")");
+      ctx.fillStyle = fg2;
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  /* ---------------- main loop ---------------- */
+  var last = performance.now();
+  function frame(now) {
+    var dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    update(dt);
+    draw(now);
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------------- input ---------------- */
+  function canvasPos(e) {
+    var r = canvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+  canvas.addEventListener("pointerdown", function (e) {
+    ensureAudio();
+    if (state !== "playing") return;
+    var p = canvasPos(e);
+    pointer.active = true; pointer.using = true;
+    pointer.x = p.x; pointer.y = p.y - 46; // ship rides above the finger so you can see it
+    if (e.pointerType === "mouse") pointer.y = p.y;
+    canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  canvas.addEventListener("pointermove", function (e) {
+    if (state !== "playing") return;
+    var p = canvasPos(e);
+    if (e.pointerType === "mouse" || pointer.active) {
+      pointer.using = true;
+      pointer.x = p.x;
+      pointer.y = e.pointerType === "mouse" ? p.y : p.y - 46;
+    }
+  });
+  function endPointer() { pointer.active = false; }
+  canvas.addEventListener("pointerup", endPointer);
+  canvas.addEventListener("pointercancel", endPointer);
+  canvas.addEventListener("dblclick", function (e) { e.preventDefault(); tryDash(); });
+
+  dashBtn.addEventListener("pointerdown", function (e) { e.preventDefault(); e.stopPropagation(); tryDash(); });
+
+  var KEYMAP = {
+    ArrowLeft: "left", KeyA: "left", ArrowRight: "right", KeyD: "right",
+    ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down"
+  };
+  window.addEventListener("keydown", function (e) {
+    if (KEYMAP[e.code]) { keys[KEYMAP[e.code]] = true; if (state === "playing") e.preventDefault(); }
+    else if (e.code === "Space") {
+      e.preventDefault();
+      if (state === "playing") tryDash();
+      else if (state === "menu" || state === "over") { if (overScreen.hidden || state === "menu") startGame(); }
+      else if (state === "paused") resumeGame();
+    }
+    else if (e.code === "Enter") {
+      if (state === "menu") startGame();
+      else if (state === "over" && !overScreen.hidden) startGame();
+      else if (state === "paused") resumeGame();
+    }
+    else if (e.code === "KeyP" || e.code === "Escape") {
+      if (state === "playing") pauseGame();
+      else if (state === "paused") resumeGame();
+    }
+  });
+  window.addEventListener("keyup", function (e) {
+    if (KEYMAP[e.code]) keys[KEYMAP[e.code]] = false;
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && state === "playing") pauseGame();
+  });
+
+  document.getElementById("startBtn").addEventListener("click", startGame);
+  document.getElementById("againBtn").addEventListener("click", startGame);
+  document.getElementById("resumeBtn").addEventListener("click", resumeGame);
+  document.getElementById("restartFromPauseBtn").addEventListener("click", startGame);
+  document.getElementById("pauseBtn").addEventListener("click", function () {
+    if (state === "playing") pauseGame();
+    else if (state === "paused") resumeGame();
+  });
+  var soundBtn = document.getElementById("soundBtn");
+  var SVG_SOUND_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>';
+  var SVG_SOUND_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/></svg>';
+  soundBtn.innerHTML = SVG_SOUND_ON;
+  soundBtn.addEventListener("click", function () {
+    muted = !muted;
+    soundBtn.innerHTML = muted ? SVG_SOUND_OFF : SVG_SOUND_ON;
+    soundBtn.setAttribute("aria-label", muted ? "Unmute sound" : "Mute sound");
+    if (!muted) { ensureAudio(); tone(880, 0.12, "sine", 0.1); }
+  });
+
+  window.addEventListener("resize", resize);
+  resize();
+  updateHud(true);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
