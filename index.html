@@ -142,7 +142,7 @@
 
   /* combo + banner + toast floats */
   #combo {
-    position: absolute; top: 52px; left: 50%; transform: translateX(-50%) scale(.9);
+    position: absolute; top: 106px; left: 50%; transform: translateX(-50%) scale(.9);
     font-family: "Orbitron", sans-serif; font-weight: 800; letter-spacing: .12em;
     font-size: clamp(15px, 3.6vw, 22px); color: #fde68a; text-shadow: 0 0 18px rgba(251,191,36,.65), 0 2px 10px rgba(0,0,0,.7);
     opacity: 0; transition: opacity .18s ease, transform .18s ease; pointer-events: none; white-space: nowrap; z-index: 3;
@@ -697,6 +697,123 @@
   .panel .back-top { margin-top:2px; align-self:flex-start; }
   @media (min-width:920px){ .menu-actions{grid-template-columns:repeat(3,minmax(0,1fr));width:min(560px,100%)} .pause-actions{grid-template-columns:repeat(2,minmax(0,1fr))} }
 
+
+  /* ---------- story / ghost race / warp / account / friends ---------- */
+  #objectiveHud {
+    position:absolute; top:52px; left:50%; transform:translateX(-50%); z-index:4;
+    max-width:94%; text-align:center; pointer-events:none;
+    font-family:"Orbitron",sans-serif; font-weight:800; letter-spacing:.07em;
+    font-size:clamp(12px,3.4vw,16px); color:#fef3c7;
+    padding:8px 18px; border-radius:999px;
+    background:linear-gradient(160deg,rgba(69,26,3,.78),rgba(20,10,52,.82));
+    border:1px solid rgba(253,230,138,.75);
+    box-shadow:0 0 24px rgba(245,158,11,.35),inset 0 1px 0 rgba(255,255,255,.25);
+    backdrop-filter:blur(6px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  #objectiveHud[hidden]{display:none}
+  #raceHud {
+    position:absolute; top:96px; right:12px; z-index:4; pointer-events:none;
+    min-width:158px; padding:9px 12px; border-radius:14px;
+    background:linear-gradient(165deg,rgba(16,24,64,.82),rgba(6,10,38,.78));
+    border:1px solid rgba(125,211,252,.45);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 30px rgba(0,0,0,.45);
+    backdrop-filter:blur(8px); font-size:14px; font-weight:700;
+  }
+  #raceHud[hidden]{display:none}
+  #raceHud .race-title{font-family:"Orbitron",sans-serif;font-size:11px;letter-spacing:.22em;color:#fde68a;margin-bottom:5px}
+  #raceHud .race-row{display:flex;justify-content:space-between;gap:14px;padding:2px 4px;border-radius:7px;color:#dff3ff}
+  #raceHud .race-row.me{background:rgba(34,211,238,.28);color:#fff}
+  #raceHud .race-score{font-family:"Orbitron",sans-serif;font-variant-numeric:tabular-nums}
+  @media (max-width:560px){ #raceHud{top:92px;right:8px;min-width:132px;font-size:12.5px;padding:7px 9px} #objectiveHud{top:48px} }
+  .story-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:11px;width:min(920px,100%);margin:8px 0 6px;text-align:left}
+  @media (max-width:560px){.story-grid{grid-template-columns:1fr}}
+  .chapter-head{grid-column:1/-1;font-family:"Orbitron",sans-serif;font-weight:900;letter-spacing:.2em;font-size:15px;color:#a5f3fc;margin-top:10px;text-shadow:0 0 16px rgba(34,211,238,.7)}
+  .mission-card{
+    text-align:left;border-radius:17px;padding:14px 15px;color:#eaf7ff;width:100%;
+    background:linear-gradient(165deg,rgba(255,255,255,.13),rgba(255,255,255,.03));
+    border:1px solid rgba(125,211,252,.4);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 28px rgba(0,0,0,.42);
+    backdrop-filter:blur(7px); transition:transform .12s ease;
+  }
+  .mission-card:hover:not(:disabled){transform:translateY(-2px)}
+  .mission-card:active:not(:disabled){transform:scale(.98)}
+  .mission-card:disabled{opacity:.48;cursor:not-allowed}
+  .mission-card .m-num{font-size:11px;font-weight:800;letter-spacing:.24em;color:#7dd3fc}
+  .mission-card .m-name{font-family:"Orbitron",sans-serif;font-weight:900;font-size:17px;letter-spacing:.04em;color:#fff;margin:2px 0}
+  .mission-card .m-story{font-size:14.5px;font-weight:600;color:#c7e6ff;line-height:1.4}
+  .mission-card .m-goal{font-size:14.5px;font-weight:800;color:#fde68a;margin-top:7px}
+  .mission-card .m-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:14px;font-weight:800}
+  .mission-card .m-stars{color:#fbbf24;letter-spacing:.14em;text-shadow:0 0 12px rgba(245,158,11,.75)}
+  .mission-card .m-stars .off{color:rgba(255,255,255,.25);text-shadow:none}
+  .mission-card .m-reward{color:#a5f3fc}
+  .account-title{font-family:"Orbitron",sans-serif;font-weight:900;letter-spacing:.18em;font-size:13.5px;color:#a5f3fc;text-align:center;margin:2px 0 10px;text-shadow:0 0 14px rgba(34,211,238,.65)}
+  .auth-field{display:block;font-size:12px;font-weight:800;letter-spacing:.16em;color:#8fd8f7;margin-bottom:9px;text-align:left}
+  .auth-input{
+    display:block;width:100%;margin-top:4px;padding:12px 14px;border-radius:12px;
+    font-family:"Rajdhani",sans-serif;font-size:16px;font-weight:700;color:#fff;
+    background:rgba(2,6,28,.72);border:1px solid rgba(125,211,252,.5);
+    box-shadow:inset 0 2px 8px rgba(0,0,0,.55);outline:none;user-select:text;-webkit-user-select:text;
+  }
+  .auth-input:focus{border-color:#22d3ee;box-shadow:0 0 0 3px rgba(34,211,238,.3),inset 0 2px 8px rgba(0,0,0,.55)}
+  .auth-input::placeholder{color:#5f87a8}
+  .auth-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .auth-primary,.auth-secondary{
+    border-radius:999px;padding:12px 10px;min-height:48px;
+    font-family:"Orbitron",sans-serif;font-weight:900;font-size:13px;letter-spacing:.09em;
+    transition:transform .12s ease,opacity .12s ease;
+  }
+  .auth-primary{border:0;color:#03131f;background:linear-gradient(180deg,#cffafe,#22d3ee 60%,#0284c7);box-shadow:0 10px 26px rgba(34,211,238,.45),inset 0 1px 0 #fff}
+  .auth-secondary{color:#e8f6ff;background:linear-gradient(160deg,rgba(167,139,250,.5),rgba(46,16,101,.55));border:1px solid rgba(196,181,253,.8)}
+  .auth-primary:active:not(:disabled),.auth-secondary:active:not(:disabled){transform:scale(.96)}
+  .auth-primary:disabled,.auth-secondary:disabled{opacity:.55;cursor:wait}
+  .auth-divider{display:flex;align-items:center;gap:12px;margin:13px 2px;color:#7fa8c9;font-size:12px;font-weight:800;letter-spacing:.24em}
+  .auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:rgba(125,211,252,.35)}
+  .claim-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:11px;align-items:end}
+  .claim-row .auth-field{margin-bottom:0}
+  .claim-btn{border:0;border-radius:12px;padding:12px 16px;min-height:48px;color:#03131f;font-family:"Orbitron",sans-serif;font-weight:900;font-size:12.5px;letter-spacing:.07em;background:linear-gradient(180deg,#fef3c7,#f59e0b);box-shadow:0 8px 22px rgba(245,158,11,.45)}
+  .friends-wrap{width:min(640px,100%);text-align:left}
+  .friend-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:end}
+  .friend-search .auth-field{margin-bottom:0}
+  .friend-card{
+    display:flex;align-items:center;gap:13px;margin-top:14px;padding:14px 16px;border-radius:18px;
+    background:linear-gradient(165deg,rgba(34,211,238,.28),rgba(124,58,237,.3) 65%,rgba(24,8,52,.6));
+    border:2px solid rgba(103,232,249,.85);
+    box-shadow:0 0 32px rgba(34,211,238,.4),inset 0 1px 0 rgba(255,255,255,.3),0 16px 36px rgba(0,0,0,.5);
+  }
+  .friend-card.pop{animation:friendPop .45s cubic-bezier(.2,1.7,.4,1)}
+  @keyframes friendPop{0%{opacity:0;transform:scale(.7) translateY(16px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+  .friend-avatar{
+    width:56px;height:56px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+    font-family:"Orbitron",sans-serif;font-weight:900;font-size:24px;color:#fff;
+    border:2.5px solid rgba(255,255,255,.9);box-shadow:0 0 22px rgba(255,255,255,.35),inset 0 2px 6px rgba(255,255,255,.55);
+    text-shadow:0 2px 8px rgba(0,0,0,.6);
+  }
+  .friend-avatar.sm{width:42px;height:42px;font-size:18px;border-width:2px}
+  .friend-meta{min-width:0;flex:1 1 auto}
+  .friend-name{font-family:"Orbitron",sans-serif;font-weight:900;font-size:17px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .friend-sub{font-size:14.5px;font-weight:700;color:#fde68a}
+  .add-friend-btn{
+    flex:0 0 auto;border:0;border-radius:999px;padding:12px 18px;min-height:48px;
+    font-family:"Orbitron",sans-serif;font-weight:900;font-size:13px;letter-spacing:.07em;color:#052e16;
+    background:linear-gradient(180deg,#bbf7d0,#34d399 60%,#059669);
+    box-shadow:0 10px 26px rgba(52,211,153,.5),inset 0 1px 0 #fff;transition:transform .12s ease,opacity .12s ease;
+  }
+  .add-friend-btn:active:not(:disabled){transform:scale(.95)}
+  .add-friend-btn:disabled{opacity:.6;cursor:default;background:linear-gradient(180deg,#e2e8f0,#94a3b8);color:#1e293b;box-shadow:none}
+  .friends-msg{margin:12px 2px 0;font-size:15px;font-weight:700;color:#a9cdea;line-height:1.45;text-align:center}
+  .friends-msg.warn{color:#fda4af}
+  .friends-msg.good{color:#6ee7b7}
+  .friends-section{font-family:"Orbitron",sans-serif;font-weight:900;letter-spacing:.2em;font-size:14px;color:#fde68a;margin:22px 0 10px;text-shadow:0 0 14px rgba(245,158,11,.6)}
+  .friend-row{
+    display:flex;align-items:center;gap:12px;padding:10px 13px;border-radius:15px;margin-bottom:8px;
+    background:linear-gradient(165deg,rgba(255,255,255,.11),rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  .friend-row.me{border-color:rgba(103,232,249,.8);background:linear-gradient(90deg,rgba(34,211,238,.3),rgba(167,139,250,.22))}
+  .remove-friend-btn{flex:0 0 auto;border-radius:999px;padding:8px 13px;min-height:40px;background:rgba(244,63,94,.16);border:1px solid rgba(253,164,175,.65);color:#fecdd3;font-size:12.5px;font-weight:800;letter-spacing:.06em}
+  .remove-friend-btn:active{transform:scale(.95)}
+  @media (prefers-reduced-motion: reduce){ .friend-card.pop{animation:none} }
+
   footer {
     flex: 0 0 auto; text-align: center; padding: 9px 14px 12px;
     font-size: 14px; font-weight: 600; color: #6f97b8; letter-spacing: .04em;
@@ -739,6 +856,8 @@
     <div id="banner" aria-hidden="true"></div>
     <div id="toast" aria-hidden="true"></div>
     <div id="badgeToast" aria-live="polite"><span class="medal" id="badgeToastIcon">&#9733;</span><span><span class="bt-small">BADGE UNLOCKED!</span><br><span class="bt-name" id="badgeToastName"></span><br><span class="bt-reward" id="badgeToastReward"></span></span></div>
+    <div id="objectiveHud" hidden></div>
+    <div id="raceHud" hidden></div>
     <div id="chips" aria-hidden="true"></div>
     <button id="dashBtn" type="button" aria-label="Dash">DASH</button>
 
@@ -747,7 +866,7 @@
         <p class="kicker">SURPRISE, JAMIL</p>
         <h2>VOID<br><span class="pink">RUNNER</span></h2>
         <div class="infinity-badge">&#8734; INFINITY EDITION &#8734;</div>
-        <p class="lede">Blasters armed, hunter drones incoming, and a dreadnought waiting in the dark. Blast the asteroids, grab the orbs and gems, chain combos into FEVER — and survive the boss.</p>
+        <p class="lede">Blasters armed, hunter drones incoming, and a dreadnought waiting in the dark. Fly the Story Campaign, race your best ghost, warp between sectors, add friends by username — and survive the boss.</p>
         <div class="how">
           <span><b>Drag anywhere</b> to steer — lift to stop</span>
           <span><b>Blasters</b> fire by themselves</span>
@@ -771,9 +890,12 @@
         </div>
         <button class="big-btn" id="startBtn" type="button">&#9654;&nbsp; LAUNCH</button>
         <div class="menu-actions">
+          <button class="action-btn violet wide" id="menuStoryBtn" type="button"><span class="ic" aria-hidden="true">&#128214;</span><span>STORY CAMPAIGN<span class="sub" id="menuStoryProgress">3 chapters &middot; 9 missions &middot; earn stars</span></span></button>
+          <button class="action-btn pink" id="menuGhostBtn" type="button"><span class="ic" aria-hidden="true">&#128123;</span><span>GHOST RACE<span class="sub">75s vs 3 AI rivals + your best ghost</span></span></button>
+          <button class="action-btn green" id="menuFriendsBtn" type="button"><span class="ic" aria-hidden="true">&#128101;</span><span>FRIENDS<span class="sub">add players by username</span></span></button>
           <button class="action-btn gold" id="menuBadgesBtn" type="button"><span class="ic" aria-hidden="true">&#127942;</span><span>BADGES<span class="sub" id="menuBadgeCount">0 / 17 unlocked</span></span></button>
           <button class="action-btn pink" id="menuShopBtn" type="button"><span class="ic" aria-hidden="true">&#128640;</span><span>SHIP SHOP<span class="sub">spend your coins</span></span></button>
-          <button class="action-btn cyan" id="menuBoardBtn" type="button"><span class="ic" aria-hidden="true">&#9819;</span><span>LEADERBOARD<span class="sub">Google login &amp; top 10</span></span></button>
+          <button class="action-btn cyan" id="menuBoardBtn" type="button"><span class="ic" aria-hidden="true">&#9819;</span><span>LEADERBOARD<span class="sub">username, Google &amp; top 10</span></span></button>
           <button class="action-btn violet" id="menuHowBtn" type="button"><span class="ic" aria-hidden="true">?</span><span>HOW TO PLAY<span class="sub">controls &amp; tips</span></span></button>
           <button class="action-btn green" id="menuSoundBtn" type="button"><span class="ic" aria-hidden="true">&#128266;</span><span>SOUND<span class="sub sound-label">ON</span></span></button>
           <button class="action-btn" id="menuTiltBtn" type="button"><span class="ic" aria-hidden="true">&#127916;</span><span>SCREEN TILT<span class="sub tilt-label">ON</span></span></button>
@@ -826,6 +948,8 @@
           <button class="action-btn pink" id="menuFromOverBtn" type="button"><span class="ic" aria-hidden="true">&#128640;</span><span>SHIP SHOP</span></button>
           <button class="action-btn cyan" id="overBoardBtn" type="button"><span class="ic" aria-hidden="true">&#9819;</span><span>LEADERBOARD</span></button>
           <button class="action-btn violet" id="overHowBtn" type="button"><span class="ic" aria-hidden="true">?</span><span>HOW TO PLAY</span></button>
+          <button class="action-btn green" id="overFriendsBtn" type="button"><span class="ic" aria-hidden="true">&#128101;</span><span>FRIENDS</span></button>
+          <button class="action-btn" id="overStoryBtn" type="button"><span class="ic" aria-hidden="true">&#128214;</span><span>STORY</span></button>
         </div>
       </div>
       <aside class="menu-side" id="overSide">
@@ -851,6 +975,40 @@
       <button class="big-btn" id="badgeBackBtn" type="button">&#8592;&nbsp; BACK</button>
     </section>
 
+
+    <section class="overlay panel" id="storyScreen" hidden aria-label="Story campaign missions">
+      <button class="ghost-btn back-top panel-back" type="button">&#8592; BACK</button>
+      <p class="kicker">STORY CAMPAIGN</p>
+      <h2 class="panel-title">VOID <span class="pink">SAGA</span></h2>
+      <p class="panel-progress" id="storyProgress"></p>
+      <p class="lede">The Dreadnought fleet is stealing the starlight, sector by sector. Fly the missions, complete each objective, earn up to 3 stars and bonus coins — and take the sky back!</p>
+      <div class="story-grid" id="storyGrid"></div>
+      <button class="big-btn" id="storyBackBtn" type="button">&#8592;&nbsp; BACK</button>
+    </section>
+
+    <section class="overlay panel" id="friendsScreen" hidden aria-label="Friends">
+      <button class="ghost-btn back-top panel-back" type="button">&#8592; BACK</button>
+      <p class="kicker">PLAYER CREW</p>
+      <h2 class="panel-title">MY <span class="pink">FRIENDS</span></h2>
+      <p class="lede">Type a player's username and their pilot card pops up — then tap <b>Add Friend</b>!</p>
+      <div class="friends-wrap">
+        <div id="myUsernameBox"></div>
+        <div class="friend-search">
+          <label class="auth-field">FIND A PLAYER BY USERNAME
+            <input class="auth-input" id="friendSearchInput" type="text" maxlength="16" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. jamil7">
+          </label>
+          <button class="claim-btn" id="friendSearchBtn" type="button">&#128269; FIND</button>
+        </div>
+        <div id="friendResult" aria-live="polite"></div>
+        <p class="friends-msg" id="friendsMsg" aria-live="polite"></p>
+        <div class="friends-section">&#128101; MY FRIENDS</div>
+        <div id="friendsList"></div>
+        <div class="friends-section">&#127942; FRIENDS LEADERBOARD</div>
+        <div id="friendsBoard"></div>
+      </div>
+      <button class="big-btn" id="friendsBackBtn" type="button">&#8592;&nbsp; BACK</button>
+    </section>
+
     <section class="overlay panel" id="howScreen" hidden aria-label="How to play">
       <button class="ghost-btn back-top panel-back" type="button">&#8592; BACK</button>
       <p class="kicker">PILOT MANUAL</p>
@@ -863,6 +1021,10 @@
         <div class="how-card"><span class="h-ic" aria-hidden="true">&#129689;</span>Every run pays <b>coins = score &divide; 10</b>, plus bonuses. Spend coins in the <b>Ship Shop</b> on new ships.</div>
         <div class="how-card"><span class="h-ic" aria-hidden="true">&#127942;</span>Earn <b>badges</b> for big scores, boss kills, gems and more. Every badge pays bonus coins!</div>
         <div class="how-card"><span class="h-ic" aria-hidden="true">&#128126;</span>Every 3 levels the <b>Void Dreadnought</b> arrives. Dodge the pink plasma, keep blasting, grab the loot it drops.</div>
+        <div class="how-card"><span class="h-ic" aria-hidden="true">&#128214;</span><b>Story Campaign:</b> 9 missions in 3 chapters. Complete the objective at the top of the screen to win stars and bonus coins. Finish with full hearts for 3 stars!</div>
+        <div class="how-card"><span class="h-ic" aria-hidden="true">&#128123;</span><b>Ghost Race:</b> 75 seconds to out-score 3 AI rivals — and the ghost of your own best run flies beside you. Beat it to set a new ghost!</div>
+        <div class="how-card"><span class="h-ic" aria-hidden="true">&#127744;</span><b>Warp gates:</b> fly through a glowing ring to warp to a new sector of the galaxy for +150 points and a clear sky.</div>
+        <div class="how-card"><span class="h-ic" aria-hidden="true">&#128101;</span><b>Friends:</b> make a username + password account (or use Google), then type a friend's username in FRIENDS and tap Add Friend when their card pops up.</div>
         <div class="how-card"><span class="h-ic" aria-hidden="true">&#9000;</span>Keys: <b>P</b> pause &middot; <b>M</b> sound &middot; <b>B</b> badges &middot; <b>H</b> help &middot; <b>Space</b> dash / launch.</div>
       </div>
       <div class="menu-actions">
@@ -900,6 +1062,10 @@
   var overScreen = document.getElementById("overScreen");
   var badgeScreen = document.getElementById("badgeScreen");
   var howScreen = document.getElementById("howScreen");
+  var storyScreen = document.getElementById("storyScreen");
+  var friendsScreen = document.getElementById("friendsScreen");
+  var objectiveHud = document.getElementById("objectiveHud");
+  var raceHud = document.getElementById("raceHud");
   var badgeGrid = document.getElementById("badgeGrid");
   var badgeProgress = document.getElementById("badgeProgress");
   var badgeToast = document.getElementById("badgeToast");
@@ -1036,10 +1202,13 @@
     { id:"shredder100", icon:"\uD83D\uDCA5", name:"Asteroid Shredder", goal:"Blast 100 enemies (lifetime)", reward:100, c1:"#fecaca", c2:"#dc2626", glow:"rgba(248,113,113,.55)", prog:function(){return [stats.kills,100];} },
     { id:"orb100", icon:"\uD83D\uDD2E", name:"Orb Collector", goal:"Collect 100 orbs (lifetime)", reward:75, c1:"#a5f3fc", c2:"#0e7490", glow:"rgba(34,211,238,.55)", prog:function(){return [stats.orbs,100];} },
     { id:"firstShip", icon:"\uD83D\uDE80", name:"New Ride", goal:"Buy your first ship in the shop", reward:50, c1:"#fbcfe8", c2:"#c026d3", glow:"rgba(217,70,239,.55)" },
-    { id:"fullFleet", icon:"\uD83C\uDFC6", name:"Full Fleet", goal:"Own every ship in the shop", reward:300, c1:"#fef3c7", c2:"#d97706", glow:"rgba(251,191,36,.65)" }
+    { id:"fullFleet", icon:"\uD83C\uDFC6", name:"Full Fleet", goal:"Own every ship in the shop", reward:300, c1:"#fef3c7", c2:"#d97706", glow:"rgba(251,191,36,.65)" },
+    { id:"storyStar", icon:"\uD83D\uDCD6", name:"Story Hero", goal:"Complete a Story Campaign mission", reward:100, c1:"#e9d5ff", c2:"#7c3aed", glow:"rgba(167,139,250,.6)" },
+    { id:"ghostWin", icon:"\uD83D\uDC7B", name:"Ghost Champion", goal:"Win a Ghost Race against the AI rivals", reward:150, c1:"#fbcfe8", c2:"#db2777", glow:"rgba(244,114,182,.6)" },
+    { id:"warp5", icon:"\uD83C\uDF00", name:"Warp Runner", goal:"Fly through 5 warp gates (lifetime)", reward:100, c1:"#a5f3fc", c2:"#0369a1", glow:"rgba(56,189,248,.6)", prog:function(){return [stats.gates,5];} }
   ];
   var badges = {};   // id -> unlock timestamp
-  var stats = { runs:0, kills:0, orbs:0, gems:0, near:0, boss:0 };
+  var stats = { runs:0, kills:0, orbs:0, gems:0, near:0, boss:0, gates:0, story:0, ghostWins:0 };
   (function loadBadges() {
     try {
       var b = JSON.parse(window.localStorage.getItem("voidRunnerBadges") || "{}");
@@ -1149,9 +1318,14 @@
     }
     startScreen.hidden = true; pauseScreen.hidden = true; overScreen.hidden = true;
     badgeScreen.hidden = true; howScreen.hidden = true;
+    storyScreen.hidden = true; friendsScreen.hidden = true;
     panel.hidden = false; panel.scrollTop = 0;
     openPanelEl = panel;
     if (panel === badgeScreen) renderBadges();
+    if (panel === storyScreen) renderStory();
+    if (panel === friendsScreen && window.VoidRunnerCloud && window.VoidRunnerCloud.onFriendsOpen) {
+      try { window.VoidRunnerCloud.onFriendsOpen(); } catch (err) { /* friends are a bonus */ }
+    }
     ensureAudio(); tone(880, 0.1, "triangle", 0.08, 1175);
   }
   function closePanel() {
@@ -1163,6 +1337,7 @@
   }
   function hidePanels() {
     badgeScreen.hidden = true; howScreen.hidden = true;
+    storyScreen.hidden = true; friendsScreen.hidden = true;
     openPanelEl = null; panelReturn = null;
   }
 
@@ -1614,6 +1789,382 @@
     dust.push({ x: Math.random(), y: Math.random(), z: rand(0.5, 1), s: rand(6, 26), a: rand(0.02, 0.07) });
   }
 
+
+  /* ================================================================
+     Game modes: Endless, Story Campaign (9 missions, 3 chapters,
+     objectives + stars) and Ghost Race (75s vs 3 AI rivals plus a
+     replay ghost of your best run). Warp gates carry you between
+     sectors of a bigger galaxy in every mode.
+     ================================================================ */
+  var gameMode = "endless"; // endless | story | ghost
+  var currentMission = 0, lastRunSuccess = false, lastStars = 0;
+  var runBonus = 0, runBonusLabel = "";
+  var damageTaken = 0, gatesUsed = 0, sector = 1;
+  var gates = [], gateTimer = 11;
+  var raceTime = 0, rivals = [], racePlace = 0, hudTimer = 0;
+  var ghostRecord = [], ghostTimerRec = 0, bestGhost = null;
+  var bossTimer = -1;
+  var landmarks = [];
+  for (var lmi = 0; lmi < 6; lmi++) {
+    landmarks.push({ x: Math.random(), y: Math.random(), type: lmi % 3,
+      scale: rand(0.6, 1.5), hue: [190, 320, 150, 45, 265, 200][lmi], drift: rand(0.008, 0.02) });
+  }
+  var CHAPTERS = ["CHAPTER 1 · NEBULA DRIFT", "CHAPTER 2 · CRIMSON BELT", "CHAPTER 3 · INFINITY WAR"];
+  var MISSIONS = [
+    { name:"First Light", chapter:0, zone:0, type:"orbs", target:8, reward:60,
+      story:"The starlight is fading. Gather glowing orbs to relight the Nebula Drift!",
+      goal:"Collect 8 orbs" },
+    { name:"Asteroid Alley", chapter:0, zone:0, type:"kills", target:15, reward:80,
+      story:"A rock storm blocks the trade route. Blast a path through for the convoy!",
+      goal:"Blast 15 enemies" },
+    { name:"Orb Rush", chapter:0, zone:2, type:"score", target:800, reward:100,
+      story:"The Emerald Void is rich with energy. Grab everything and score big, pilot!",
+      goal:"Score 800 points" },
+    { name:"Crimson Run", chapter:1, zone:1, type:"survive", target:35, reward:120,
+      story:"Enemy drones patrol the Crimson Belt. Survive their ambush!",
+      goal:"Survive 35 seconds" },
+    { name:"Gem Thief", chapter:1, zone:3, type:"gems", target:2, reward:150,
+      story:"Rainbow gems power the fleet's shields. Steal two back from the pirates!",
+      goal:"Collect 2 rainbow gems" },
+    { name:"Combo King", chapter:1, zone:1, type:"combo", target:8, reward:150,
+      story:"Chain orbs, near misses and kills without stopping. Show them your combo!",
+      goal:"Reach a ×8 combo" },
+    { name:"Dreadnought", chapter:2, zone:4, type:"boss", target:1, reward:250,
+      story:"A Void Dreadnought guards the gate to the Infinity War. Take it down!",
+      goal:"Defeat the Void Dreadnought" },
+    { name:"Warp Runner", chapter:2, zone:2, type:"gates", target:3, reward:200,
+      story:"The fleet is scattered across sectors. Warp through the gates to regroup!",
+      goal:"Fly through 3 warp gates" },
+    { name:"Infinity Finale", chapter:2, zone:4, type:"score", target:2500, reward:400, bossAt:18,
+      story:"The final battle! Score 2,500 while the last Dreadnought hunts you. For Jamil!",
+      goal:"Score 2,500 points" }
+  ];
+  var storyProgress = { unlocked: 1, stars: {} };
+  (function loadStory() {
+    try {
+      var sp = JSON.parse(window.localStorage.getItem("voidRunnerStory") || "null");
+      if (sp && typeof sp === "object") {
+        if (isFinite(sp.unlocked)) storyProgress.unlocked = clamp(Math.floor(sp.unlocked), 1, MISSIONS.length);
+        if (sp.stars && typeof sp.stars === "object") storyProgress.stars = sp.stars;
+      }
+      var gh = JSON.parse(window.localStorage.getItem("voidRunnerGhost") || "null");
+      if (gh && gh.pts && gh.pts.length > 20 && isFinite(gh.score)) bestGhost = gh;
+    } catch (err) { /* session-only progress */ }
+  })();
+  function saveStory() {
+    try { window.localStorage.setItem("voidRunnerStory", JSON.stringify(storyProgress)); } catch (err) { /* session only */ }
+  }
+  function totalStars() {
+    var n = 0;
+    for (var i = 0; i < MISSIONS.length; i++) n += storyProgress.stars[i] || 0;
+    return n;
+  }
+  function missionProgress(m) {
+    if (m.type === "orbs") return orbsCollected;
+    if (m.type === "kills") return kills;
+    if (m.type === "score") return Math.floor(score);
+    if (m.type === "survive") return Math.floor(elapsed);
+    if (m.type === "gems") return gemsCollected;
+    if (m.type === "combo") return bestCombo;
+    if (m.type === "boss") return bossKills;
+    if (m.type === "gates") return gatesUsed;
+    return 0;
+  }
+  function renderStory() {
+    var grid = document.getElementById("storyGrid");
+    var prog = document.getElementById("storyProgress");
+    if (prog) prog.textContent = "★ " + totalStars() + " / " + (MISSIONS.length * 3) + " STARS · " +
+      Math.min(storyProgress.unlocked, MISSIONS.length) + " / " + MISSIONS.length + " MISSIONS OPEN ★";
+    var menuProg = document.getElementById("menuStoryProgress");
+    if (menuProg) menuProg.textContent = totalStars() + " / " + (MISSIONS.length * 3) + " stars · mission " +
+      Math.min(storyProgress.unlocked, MISSIONS.length) + " of " + MISSIONS.length + " open";
+    if (!grid) return;
+    var html = "", lastChapter = -1;
+    for (var i = 0; i < MISSIONS.length; i++) {
+      var m = MISSIONS[i];
+      if (m.chapter !== lastChapter) {
+        lastChapter = m.chapter;
+        html += '<div class="chapter-head">' + CHAPTERS[m.chapter] + '</div>';
+      }
+      var locked = i >= storyProgress.unlocked;
+      var st = storyProgress.stars[i] || 0;
+      var starsHtml = "";
+      for (var k = 0; k < 3; k++) starsHtml += k < st ? "★" : '<span class="off">★</span>';
+      html += '<button class="mission-card" type="button" data-mission="' + i + '"' + (locked ? " disabled" : "") + '>' +
+        '<span class="m-num">MISSION ' + (i + 1) + (locked ? " · 🔒 LOCKED" : "") + '</span>' +
+        '<div class="m-name">' + m.name + '</div>' +
+        '<div class="m-story">' + (locked ? "Complete the mission before this one to unlock it." : m.story) + '</div>' +
+        '<div class="m-goal">🎯 ' + m.goal + '</div>' +
+        '<div class="m-foot"><span class="m-stars">' + starsHtml + '</span>' +
+        '<span class="m-reward">+' + m.reward + ' coins</span></div></button>';
+    }
+    grid.innerHTML = html;
+    var cards = grid.querySelectorAll(".mission-card");
+    for (var c = 0; c < cards.length; c++) {
+      (function (card) {
+        card.addEventListener("click", function () {
+          var idx = parseInt(card.getAttribute("data-mission"), 10) || 0;
+          startGame("story", idx);
+        });
+      })(cards[c]);
+    }
+  }
+  function updateObjectiveHud() {
+    if (!objectiveHud) return;
+    if (state !== "playing" || gameMode === "endless") { objectiveHud.hidden = true; return; }
+    objectiveHud.hidden = false;
+    if (gameMode === "story") {
+      var m = MISSIONS[currentMission];
+      objectiveHud.textContent = "🎯 " + m.goal + "  ·  " +
+        Math.min(missionProgress(m), m.target) + " / " + fmtNum(m.target);
+    } else if (gameMode === "ghost") {
+      objectiveHud.textContent = "👻 GHOST RACE  ·  " + Math.max(0, Math.ceil(raceTime)) + "s left" +
+        (bestGhost ? "  ·  best ghost " + fmtNum(bestGhost.score) : "");
+    }
+  }
+  function updateRaceHud() {
+    if (!raceHud) return;
+    if (state !== "playing" || gameMode !== "ghost") { raceHud.hidden = true; return; }
+    raceHud.hidden = false;
+    var rows = [{ name: "YOU", score: Math.floor(score), me: true }];
+    for (var i = 0; i < rivals.length; i++) {
+      rows.push({ name: rivals[i].name, score: Math.floor(rivals[i].score), me: false });
+    }
+    rows.sort(function (a, b) { return b.score - a.score; });
+    var html = '<div class="race-title">🏁 STANDINGS</div>';
+    for (var r = 0; r < rows.length; r++) {
+      html += '<div class="race-row' + (rows[r].me ? " me" : "") + '"><span>' + (r + 1) + ". " +
+        rows[r].name + '</span><span class="race-score">' + fmtNum(rows[r].score) + '</span></div>';
+    }
+    raceHud.innerHTML = html;
+  }
+  function spawnGate() {
+    gates.push({ x: rand(80, Math.max(81, W - 80)), y: -80, r: 48,
+      vy: rand(78, 98), phase: rand(0, Math.PI * 2), used: false, dead: false });
+    showToast("🌀 WARP GATE AHEAD — FLY THROUGH IT!");
+  }
+  function doWarp(gate) {
+    gate.used = true; gate.dead = true;
+    gatesUsed++; stats.gates++; saveBadges();
+    if (stats.gates >= 5) awardBadge("warp5");
+    sector++;
+    zoneIndex = (zoneIndex + 1) % ZONES.length;
+    renderBackground();
+    flash = Math.max(flash, 0.5); shake = Math.max(shake, 6); tiltKick = 0.05;
+    ship.invuln = Math.max(ship.invuln, 1.2);
+    for (var i = 0; i < rocks.length; i++) {
+      if (!rocks[i].dead && dist2(rocks[i].x, rocks[i].y, ship.x, ship.y) < 200 * 200) {
+        rocks[i].dead = true;
+        burst(rocks[i].x, rocks[i].y, 14, ["#a5f3fc", "#f0abfc", "#ffffff"], 300, 0.6, 4);
+      }
+    }
+    burst(ship.x, ship.y, 70, ["#67e8f9", "#f0abfc", "#fde68a", "#ffffff"], 460, 0.95, 4.5);
+    shockwave(ship.x, ship.y, "103,232,249", 240);
+    addScore(150, ship.x, ship.y - 44, "WARP +150", "#67e8f9");
+    showBanner("🌀 WARP!");
+    showToast("SECTOR " + sector + " · " + ZONES[zoneIndex].name);
+    sfx.power(); tone(392, 0.35, "sawtooth", 0.06, 1568);
+    if (navigator.vibrate) navigator.vibrate([30, 30, 60]);
+  }
+  function finishGhostRace() {
+    var rows = [Math.floor(score)];
+    for (var i = 0; i < rivals.length; i++) rows.push(Math.floor(rivals[i].score));
+    rows.sort(function (a, b) { return b - a; });
+    racePlace = rows.indexOf(Math.floor(score)) + 1;
+    lastRunSuccess = racePlace === 1;
+    runBonus = racePlace === 1 ? 150 : racePlace === 2 ? 75 : racePlace === 3 ? 40 : 15;
+    runBonusLabel = "ghost race " + ["1st", "2nd", "3rd", "4th"][racePlace - 1] + " place";
+    if (racePlace === 1) { stats.ghostWins++; saveBadges(); awardBadge("ghostWin"); }
+    gameOver(lastRunSuccess);
+  }
+  function finishMission() {
+    var m = MISSIONS[currentMission];
+    lastStars = 1 + (hearts >= 2 ? 1 : 0) + (damageTaken === 0 ? 1 : 0);
+    var firstTime = !(storyProgress.stars[currentMission] > 0);
+    if (lastStars > (storyProgress.stars[currentMission] || 0)) {
+      storyProgress.stars[currentMission] = lastStars;
+    }
+    if (currentMission + 2 > storyProgress.unlocked) {
+      storyProgress.unlocked = Math.min(MISSIONS.length, currentMission + 2);
+    }
+    saveStory();
+    stats.story++; saveBadges();
+    awardBadge("storyStar");
+    runBonus = firstTime ? m.reward : 25;
+    runBonusLabel = "mission reward";
+    lastRunSuccess = true;
+    burst(ship.x, ship.y, 90, ["#fde68a", "#67e8f9", "#f472b6", "#ffffff"], 480, 1.1, 4.5);
+    shockwave(ship.x, ship.y, "253,230,138", 280);
+    sfx.bossDown();
+    gameOver(true);
+  }
+  function updateModes(dtRaw) {
+    /* warp gates in every mode */
+    gateTimer -= dtRaw;
+    if (gateTimer <= 0) {
+      if (!gates.length) spawnGate();
+      gateTimer = gameMode === "story" && MISSIONS[currentMission].type === "gates"
+        ? rand(6, 9) : rand(16, 24);
+    }
+    for (var gi = gates.length - 1; gi >= 0; gi--) {
+      var g = gates[gi];
+      g.phase += dtRaw * 2.6;
+      g.y += g.vy * dtRaw;
+      g.x += Math.sin(g.phase * 0.7) * 16 * dtRaw;
+      if (g.y - g.r > H + 30) { g.dead = true; continue; }
+      if (!g.used && dist2(g.x, g.y, ship.x, ship.y) < (g.r * 0.78) * (g.r * 0.78)) doWarp(g);
+    }
+    gates = gates.filter(function (x) { return !x.dead; });
+    /* mission boss timer */
+    if (bossTimer > 0) {
+      bossTimer -= dtRaw;
+      if (bossTimer <= 0 && !boss) {
+        spawnBoss();
+        if (gameMode === "story" && MISSIONS[currentMission].type === "boss") {
+          boss.hp = boss.maxHp = 55;
+        }
+      }
+    }
+    /* record this run for the best-run ghost */
+    ghostTimerRec -= dtRaw;
+    if (ghostTimerRec <= 0 && W > 0 && H > 0) {
+      ghostTimerRec = 0.12;
+      if (ghostRecord.length < 900) {
+        ghostRecord.push([Math.round(ship.x / W * 1000) / 1000,
+          Math.round(ship.y / H * 1000) / 1000,
+          Math.round(ship.angle * 100) / 100]);
+      }
+    }
+    /* AI rivals */
+    if (gameMode === "ghost") {
+      raceTime -= dtRaw;
+      for (var ri = 0; ri < rivals.length; ri++) {
+        var rv = rivals[ri];
+        rv.phase += dtRaw * rv.wobble;
+        var diff = score - rv.score;
+        var rubber = clamp(1 + diff / 1600, 0.72, 1.38);
+        rv.score += rv.rate * rubber * dtRaw;
+        rv.burstTimer -= dtRaw;
+        if (rv.burstTimer <= 0) {
+          rv.burstTimer = rand(5, 11);
+          var burstPts = Math.round(rand(35, 95)); rv.score += burstPts;
+          addFloater(rv.x, rv.y - 34, rv.name + " +" + burstPts, rv.color, 14);
+        }
+        rv.x = W * rv.lane + Math.sin(rv.phase) * Math.min(W * 0.16, 120);
+        rv.y = H * 0.34 + Math.sin(rv.phase * 0.63 + ri * 2.1) * H * 0.17;
+        rv.bank = Math.cos(rv.phase) * 0.45;
+      }
+      if (raceTime <= 0) { finishGhostRace(); return; }
+    }
+    if (gameMode === "story") {
+      var m = MISSIONS[currentMission];
+      if (missionProgress(m) >= m.target) { finishMission(); return; }
+    }
+    hudTimer -= dtRaw;
+    if (hudTimer <= 0) { hudTimer = 0.2; updateObjectiveHud(); updateRaceHud(); }
+  }
+  function drawGate(g, now) {
+    ctx.save();
+    ctx.translate(g.x, g.y);
+    var pulse = 1 + Math.sin(now / 240 + g.phase) * 0.05;
+    ctx.scale(pulse, pulse);
+    ctx.globalCompositeOperation = "lighter";
+    var glow = ctx.createRadialGradient(0, 0, 0, 0, 0, g.r * 1.7);
+    glow.addColorStop(0, "rgba(103,232,249,0.34)");
+    glow.addColorStop(0.6, "rgba(167,139,250,0.16)");
+    glow.addColorStop(1, "rgba(167,139,250,0)");
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(0, 0, g.r * 1.7, 0, Math.PI * 2); ctx.fill();
+    for (var ring = 0; ring < 3; ring++) {
+      ctx.save();
+      ctx.rotate(g.phase * (ring % 2 ? -1.4 : 1) + ring * 1.1);
+      ctx.strokeStyle = ["#67e8f9", "#f0abfc", "#fde68a"][ring];
+      ctx.lineWidth = 5 - ring;
+      ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 16;
+      ctx.setLineDash([g.r * 0.55, g.r * 0.30]);
+      ctx.beginPath(); ctx.arc(0, 0, g.r - ring * 9, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+    ctx.setLineDash([]);
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "rgba(224,242,254,0.9)";
+    ctx.font = "900 13px Orbitron, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("WARP", 0, 0);
+    ctx.restore();
+  }
+  function drawRivalShip(x, y, angle, bank, color, alpha, label) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle + Math.PI / 2);
+    ctx.transform(1 - Math.abs(bank) * 0.22, bank * 0.3, 0, 1, 0, 0);
+    ctx.globalAlpha = alpha;
+    ctx.shadowColor = color; ctx.shadowBlur = 18;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, -27);
+    ctx.quadraticCurveTo(7, -16, 9, -3);
+    ctx.lineTo(26, 18); ctx.lineTo(24, 20); ctx.lineTo(8, 15);
+    ctx.lineTo(-8, 15); ctx.lineTo(-24, 20); ctx.lineTo(-26, 18);
+    ctx.lineTo(-9, -3);
+    ctx.quadraticCurveTo(-7, -16, 0, -27);
+    ctx.closePath(); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "rgba(255,255,255,0.92)";
+    ctx.beginPath(); ctx.arc(0, -8, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    if (label) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, alpha + 0.25);
+      ctx.font = "800 11px Orbitron, sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillStyle = color;
+      ctx.shadowColor = "rgba(0,0,0,0.9)"; ctx.shadowBlur = 6;
+      ctx.fillText(label, x, y - 40);
+      ctx.restore();
+    }
+  }
+  function drawLandmarks(now) {
+    for (var i = 0; i < landmarks.length; i++) {
+      var lm = landmarks[i];
+      var x = lm.x * W, y = lm.y * H, r = 46 * lm.scale;
+      ctx.save();
+      ctx.globalAlpha = 0.5;
+      if (lm.type === 0) { /* distant planet with ring */
+        var pg = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r);
+        pg.addColorStop(0, "hsla(" + lm.hue + ",85%,82%,0.9)");
+        pg.addColorStop(0.55, "hsla(" + lm.hue + ",75%,52%,0.75)");
+        pg.addColorStop(1, "hsla(" + lm.hue + ",80%,22%,0.55)");
+        ctx.fillStyle = pg;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "hsla(" + lm.hue + ",90%,80%,0.55)";
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(x, y, r * 1.65, r * 0.42, -0.32, 0, Math.PI * 2); ctx.stroke();
+      } else if (lm.type === 1) { /* space station */
+        ctx.translate(x, y);
+        ctx.rotate(Math.sin(now / 4000 + i) * 0.12);
+        ctx.fillStyle = "rgba(148,197,255,0.5)";
+        ctx.fillRect(-r * 1.5, -5, r * 3, 10);
+        ctx.fillStyle = "rgba(103,232,249,0.55)";
+        ctx.fillRect(-r * 1.5, -16, r * 0.85, 32);
+        ctx.fillRect(r * 0.65, -16, r * 0.85, 32);
+        ctx.fillStyle = "rgba(226,246,255,0.8)";
+        ctx.beginPath(); ctx.arc(0, 0, 13 * lm.scale, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(253,230,138,0.95)";
+        for (var wnd = -2; wnd <= 2; wnd++) ctx.fillRect(wnd * 16 * lm.scale - 2, -2, 4, 4);
+      } else { /* glowing nebula gate post / beacon */
+        var bg2 = ctx.createRadialGradient(x, y, 0, x, y, r * 1.4);
+        bg2.addColorStop(0, "hsla(" + lm.hue + ",95%,75%,0.5)");
+        bg2.addColorStop(1, "hsla(" + lm.hue + ",95%,60%,0)");
+        ctx.fillStyle = bg2;
+        ctx.beginPath(); ctx.arc(x, y, r * 1.4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,0.9)";
+        ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
   function speedScale() { return 1 + (level - 1) * 0.16; }
   function scoreMult() { return 1 + (fx.double > 0 ? 1 : 0) + (fever > 0 ? 1 : 0); }
 
@@ -1628,7 +2179,30 @@
     rocks = []; orbs = []; powers = []; particles = []; floaters = [];
     bullets = []; drones = []; comets = []; gems = []; plasma = [];
     shockwaves = []; ghosts = []; boss = null;
-    zoneIndex = 0; renderBackground();
+    gates = []; damageTaken = 0; gatesUsed = 0; sector = 1;
+    runBonus = 0; runBonusLabel = ""; lastRunSuccess = false; lastStars = 0;
+    ghostRecord = []; ghostTimerRec = 0; hudTimer = 0; racePlace = 0;
+    bossTimer = -1;
+    if (gameMode === "story") {
+      var m = MISSIONS[currentMission];
+      zoneIndex = m.zone;
+      gateTimer = m.type === "gates" ? 2.2 : 11;
+      if (m.type === "gems") spawnGem = 2.5;
+      if (m.type === "boss") bossTimer = 2.5;
+      if (m.bossAt) bossTimer = m.bossAt;
+    } else {
+      zoneIndex = 0;
+      gateTimer = 10;
+    }
+    if (gameMode === "ghost") {
+      raceTime = 75;
+      rivals = [
+        { name:"NOVA-9", color:"#f472b6", lane:0.20, rate:16, score:0, phase:rand(0,6.28), wobble:0.9, burstTimer:rand(4,8), x:0, y:0, bank:0 },
+        { name:"VIPER X", color:"#a3e635", lane:0.50, rate:19, score:0, phase:rand(0,6.28), wobble:1.15, burstTimer:rand(4,8), x:0, y:0, bank:0 },
+        { name:"COMET KID", color:"#fbbf24", lane:0.80, rate:14, score:0, phase:rand(0,6.28), wobble:0.75, burstTimer:rand(4,8), x:0, y:0, bank:0 }
+      ];
+    } else rivals = [];
+    renderBackground();
     fx = { shield: false, magnet: 0, slow: 0, double: 0, weapon: 0 };
     ship.x = W / 2; ship.y = H * 0.72; ship.tx = ship.x; ship.ty = ship.y;
     ship.vx = 0; ship.vy = 0; ship.bank = 0; ship.angle = -Math.PI / 2;
@@ -1639,9 +2213,12 @@
     keys = {};
     bossBar.hidden = true;
     updateHud(true); updateChips(); updateHearts(); hideCombo();
+    updateObjectiveHud(); updateRaceHud();
   }
 
-  function startGame() {
+  function startGame(mode, missionIdx) {
+    gameMode = mode || "endless";
+    if (typeof missionIdx === "number") currentMission = clamp(missionIdx, 0, MISSIONS.length - 1);
     if (!ownedSkins[skinIndex]) skinIndex = 0;
     ensureAudio(); startMusic();
     reset();
@@ -1652,8 +2229,17 @@
     hidePanels();
     stats.runs++; saveBadges();
     awardBadge("firstFlight");
-    showBanner("LEVEL 1");
-    showToast(ZONES[0].name);
+    if (gameMode === "story") {
+      showBanner("MISSION " + (currentMission + 1));
+      showToast("🎯 " + MISSIONS[currentMission].goal);
+    } else if (gameMode === "ghost") {
+      showBanner("GHOST RACE!");
+      showToast(bestGhost ? "BEAT YOUR BEST GHOST: " + fmtNum(bestGhost.score) : "OUT-SCORE THE 3 RIVALS IN 75s!");
+    } else {
+      showBanner("LEVEL 1");
+      showToast(ZONES[zoneIndex].name);
+    }
+    updateObjectiveHud(); updateRaceHud();
     sfx.level();
   }
 
@@ -1669,10 +2255,13 @@
     ship.angle = -Math.PI / 2; ship.bank = 0; ship.trail = []; ship.knockTime = 0;
     pointer.active = false; pointer.using = false; pointer.id = null; keys = {};
     combo = 0; fever = 0; hideCombo(); updateChips();
+    gates = []; rivals = []; gameMode = "endless";
+    if (objectiveHud) objectiveHud.hidden = true;
+    if (raceHud) raceHud.hidden = true;
     hidePanels();
     startScreen.hidden = false; pauseScreen.hidden = true; overScreen.hidden = true;
     startScreen.scrollTop = 0;
-    updateCoinsUI(); updateShop();
+    updateCoinsUI(); updateShop(); renderStory();
   }
 
   function pauseGame() {
@@ -1704,7 +2293,7 @@
     return "SPACE CADET";
   }
 
-  function gameOver() {
+  function gameOver(success) {
     state = "over";
     music.mode = "menu";
     document.body.classList.remove("playing");
@@ -1714,9 +2303,39 @@
     if (isBest) best = final;
     bestVal.textContent = String(best);
     document.getElementById("finalScore").textContent = String(final);
-    document.getElementById("overKicker").textContent =
-      final >= 2200 ? "LEGENDARY RUN" : final >= 1000 ? "GREAT FLYING" : final >= 400 ? "SHIP DOWN" : "THE VOID WINS… THIS TIME";
-    document.getElementById("finalRank").textContent = rankFor(final);
+    var kicker, rankText;
+    if (gameMode === "story" && success) {
+      kicker = "MISSION COMPLETE!";
+      rankText = MISSIONS[currentMission].name.toUpperCase() + "  " +
+        "★".repeat(lastStars) + "☆".repeat(3 - lastStars);
+    } else if (gameMode === "story") {
+      kicker = "MISSION FAILED";
+      rankText = "🎯 " + MISSIONS[currentMission].goal + " — " +
+        Math.min(missionProgress(MISSIONS[currentMission]), MISSIONS[currentMission].target) +
+        " / " + fmtNum(MISSIONS[currentMission].target);
+    } else if (gameMode === "ghost") {
+      kicker = racePlace === 1 ? "🏆 GHOST RACE CHAMPION!" : "GHOST RACE FINISHED";
+      rankText = "YOU FINISHED " + ["1ST", "2ND", "3RD", "4TH"][racePlace - 1] +
+        (bestGhost && final > bestGhost.score ? " · NEW BEST GHOST!" : "");
+    } else {
+      kicker = final >= 2200 ? "LEGENDARY RUN" : final >= 1000 ? "GREAT FLYING" : final >= 400 ? "SHIP DOWN" : "THE VOID WINS… THIS TIME";
+      rankText = rankFor(final);
+    }
+    document.getElementById("overKicker").textContent = kicker;
+    document.getElementById("finalRank").textContent = rankText;
+    var againBtn = document.getElementById("againBtn");
+    if (againBtn) {
+      againBtn.innerHTML = gameMode === "story"
+        ? (success && currentMission < MISSIONS.length - 1 ? "▶&nbsp; NEXT MISSION" : "↻&nbsp; RETRY MISSION")
+        : gameMode === "ghost" ? "↻&nbsp; RACE AGAIN" : "↻&nbsp; FLY AGAIN";
+    }
+    if (objectiveHud) objectiveHud.hidden = true;
+    if (raceHud) raceHud.hidden = true;
+    /* save this run as the best-run ghost if it beats the old one */
+    if (final > 0 && ghostRecord.length > 20 && (!bestGhost || final > bestGhost.score)) {
+      bestGhost = { score: final, pts: ghostRecord };
+      try { window.localStorage.setItem("voidRunnerGhost", JSON.stringify(bestGhost)); } catch (err) { /* session only */ }
+    }
     var cells = [
       [Math.floor(elapsed) + "s", "SURVIVED"],
       [String(kills), "BLASTED"],
@@ -1724,7 +2343,9 @@
       [String(gemsCollected), "GEMS"],
       ["×" + Math.max(1, bestCombo), "BEST COMBO"],
       [String(bossKills), "DREADNOUGHTS"],
-      [String(level), "LEVEL"]
+      [String(level), "LEVEL"],
+      [String(gatesUsed), "WARP GATES"],
+      [String(sector), "SECTORS"]
     ];
     var html = "";
     for (var i = 0; i < cells.length; i++) {
@@ -1736,6 +2357,7 @@
     saveBadges();
     /* Pay out the run's coins and show the breakdown. */
     var payout = coinsForRun(final);
+    payout.total += runBonus;
     if (!coinsAwarded) {
       coinsAwarded = true;
       coins += payout.total;
@@ -1746,6 +2368,7 @@
     var breakParts = ["Score " + fmtNum(final) + " \u00f7 10 = " + fmtNum(payout.base)];
     if (payout.bossBonus) breakParts.push("dreadnought bonus +" + fmtNum(payout.bossBonus));
     if (payout.comboBonus) breakParts.push("combo bonus +" + fmtNum(payout.comboBonus));
+    if (runBonus) breakParts.push(runBonusLabel + " +" + fmtNum(runBonus));
     document.getElementById("coinBreak").textContent =
       breakParts.join(" \u00b7 ") + " \u00b7 Balance: " + fmtNum(coins) + " coins";
     var hint = "";
@@ -1839,6 +2462,7 @@
     if (fx.magnet > 0) html += '<span class="chip magnet">MAGNET ' + Math.ceil(fx.magnet) + 's</span>';
     if (fx.slow > 0) html += '<span class="chip slow">SLOW-MO ' + Math.ceil(fx.slow) + 's</span>';
     if (fx.double > 0) html += '<span class="chip double">2× POINTS ' + Math.ceil(fx.double) + 's</span>';
+    if (sector > 1) html += '<span class="chip shield">SECTOR ' + sector + '</span>';
     if (chipsEl.innerHTML !== html) chipsEl.innerHTML = html;
   }
   function addFloater(x, y, text, color, size) {
@@ -2148,7 +2772,7 @@
       if (navigator.vibrate) navigator.vibrate([40, 30, 40]);
       return false;
     }
-    hearts--;
+    hearts--; damageTaken++;
     updateHearts();
     combo = 0; fever = 0; hideCombo(); updateChips();
     plasma = [];
@@ -2336,6 +2960,10 @@
     }
     updateParticles(dtRaw);
     updateCamera(dtRaw, now);
+    for (i = 0; i < landmarks.length; i++) {
+      landmarks[i].y += landmarks[i].drift * dtRaw * (state === "playing" ? 2.2 : 1);
+      if (landmarks[i].y > 1.18) { landmarks[i].y = -0.18; landmarks[i].x = Math.random(); }
+    }
     if (shake > 0) shake = Math.max(0, shake - dtRaw * 52);
     if (flash > 0) flash = Math.max(0, flash - dtRaw * 2.6);
 
@@ -2403,6 +3031,8 @@
     score += dtRaw * 4 * scoreMult();
     checkScoreBadges();
     updateHud(false);
+    updateModes(dtRaw);
+    if (state !== "playing") return;
 
     if (comboTimer > 0 && fever <= 0) {
       comboTimer -= dtRaw;
@@ -2548,7 +3178,7 @@
       if (spawnComet <= 0) { spawnCometFn(); spawnComet = rand(11, 18); }
     }
     spawnGem -= dtRaw;
-    if (spawnGem <= 0) { spawnGemFn(); spawnGem = rand(15, 23); }
+    if (spawnGem <= 0) { spawnGemFn(); spawnGem = (gameMode === "story" && MISSIONS[currentMission].type === "gems") ? rand(7, 11) : rand(15, 23); }
 
     /* ---- bullets ---- */
     var bi, ri;
@@ -3750,7 +4380,9 @@
     }
     ctx.globalAlpha = 1;
 
+    drawLandmarks(now);
     var oi, pi, ri;
+    for (oi = 0; oi < gates.length; oi++) drawGate(gates[oi], now);
     for (oi = 0; oi < orbs.length; oi++) drawOrb(orbs[oi]);
     for (oi = 0; oi < gems.length; oi++) drawGem(gems[oi], now);
     for (pi = 0; pi < powers.length; pi++) drawPower(powers[pi], now);
@@ -3829,6 +4461,18 @@
       ctx.restore();
     }
 
+    /* ghost race: AI rivals + replay of your best run */
+    if (state === "playing" && gameMode === "ghost") {
+      for (oi = 0; oi < rivals.length; oi++) {
+        drawRivalShip(rivals[oi].x, rivals[oi].y, -Math.PI / 2, rivals[oi].bank,
+          rivals[oi].color, 0.92, rivals[oi].name + " " + fmtNum(rivals[oi].score));
+      }
+      if (bestGhost && bestGhost.pts.length) {
+        var gIdx = Math.floor(elapsed / 0.12);
+        var gp = gIdx < bestGhost.pts.length ? bestGhost.pts[gIdx] : null;
+        if (gp) drawRivalShip(gp[0] * W, gp[1] * H, gp[2], 0, "#e2e8f0", 0.38, "YOUR BEST GHOST");
+      }
+    }
     if (state !== "over") {
       var bob = state === "menu" && !reducedMotion ? Math.sin(now / 620) * 7 : 0;
       drawShip(now, bob);
@@ -4066,6 +4710,8 @@
     ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down"
   };
   window.addEventListener("keydown", function (e) {
+    var tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
     if (openPanelEl) {
       if (e.code === "Escape" || e.code === "KeyB" || e.code === "KeyH") { e.preventDefault(); closePanel(); }
       return;
@@ -4086,13 +4732,13 @@
       if (state === "playing") tryDash();
       else if (e.code === "Space") {
         if (state === "menu") startGame();
-        else if (state === "over" && !overScreen.hidden) startGame();
+        else if (state === "over" && !overScreen.hidden) flyAgain();
         else if (state === "paused") resumeGame();
       }
     }
     else if (e.code === "Enter") {
       if (state === "menu") startGame();
-      else if (state === "over" && !overScreen.hidden) startGame();
+      else if (state === "over" && !overScreen.hidden) flyAgain();
       else if (state === "paused") resumeGame();
     }
     else if (e.code === "KeyP" || e.code === "Escape") {
@@ -4110,8 +4756,15 @@
     if (document.hidden && state === "playing") pauseGame();
   });
 
-  document.getElementById("startBtn").addEventListener("click", startGame);
-  document.getElementById("againBtn").addEventListener("click", startGame);
+  function flyAgain() {
+    if (gameMode === "story") {
+      startGame("story", lastRunSuccess && currentMission < MISSIONS.length - 1
+        ? currentMission + 1 : currentMission);
+    } else if (gameMode === "ghost") startGame("ghost");
+    else startGame("endless");
+  }
+  document.getElementById("startBtn").addEventListener("click", function () { startGame("endless"); });
+  document.getElementById("againBtn").addEventListener("click", flyAgain);
   document.getElementById("resumeBtn").addEventListener("click", resumeGame);
   document.getElementById("restartFromPauseBtn").addEventListener("click", startGame);
   document.getElementById("menuFromPauseBtn").addEventListener("click", goMenu);
@@ -4132,6 +4785,13 @@
   var backBtns = document.querySelectorAll(".panel-back");
   for (var bbi = 0; bbi < backBtns.length; bbi++) backBtns[bbi].addEventListener("click", closePanel);
   on("menuBadgesBtn", function () { openPanel(badgeScreen); });
+  on("menuStoryBtn", function () { openPanel(storyScreen); });
+  on("overStoryBtn", function () { openPanel(storyScreen); });
+  on("menuFriendsBtn", function () { openPanel(friendsScreen); });
+  on("overFriendsBtn", function () { openPanel(friendsScreen); });
+  on("menuGhostBtn", function () { startGame("ghost"); });
+  on("storyBackBtn", closePanel);
+  on("friendsBackBtn", closePanel);
   on("pauseBadgesBtn", function () { openPanel(badgeScreen); });
   on("overBadgesBtn", function () { openPanel(badgeScreen); });
   on("menuHowBtn", function () { openPanel(howScreen); });
@@ -4251,6 +4911,7 @@
   updateCoinsUI();
   updateShop();
   renderBadges();
+  renderStory();
   checkShopBadges(true);
   requestAnimationFrame(frame);
 })();
@@ -4302,8 +4963,38 @@
     signingIn: false,
     saving: false,
     authMsg: "",
-    authMsgWarn: false
+    authMsgWarn: false,
+    /* username + password accounts and friends */
+    username: null,        // display username, e.g. "Jamil7"
+    usernameLower: null,   // unique key in usernames/{usernameLower}
+    friends: [],           // [{uid, username, usernameLower, bestScore}]
+    authBusy: false,
+    searchResult: null,
+    searchPop: false,
+    friendsMsg: "",
+    friendsMsgKind: "",
+    lastAuthHtml: ""
   };
+  var USERNAME_RE = /^[A-Za-z0-9_]{3,16}$/;
+  var SYNTHETIC_DOMAIN = "@players.jamilgames.local";
+  function syntheticEmail(usernameLower) { return usernameLower + SYNTHETIC_DOMAIN; }
+  function isUsernameAccount(user) {
+    return !!(user && user.email && String(user.email).slice(-SYNTHETIC_DOMAIN.length) === SYNTHETIC_DOMAIN);
+  }
+  function isPermError(err) { return err && err.code === "permission-denied"; }
+  var ACTIVATING_MSG = "Username accounts & friends are activating on the server — " +
+    "try again in a little while. You can still play as a guest or with Google!";
+  function avatarHue(name) {
+    var h = 0, str = String(name || "?");
+    for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 360;
+    return h;
+  }
+  function avatarHtml(name, small) {
+    var hue = avatarHue(name);
+    return '<span class="friend-avatar' + (small ? " sm" : "") + '" aria-hidden="true" style="background:' +
+      'radial-gradient(circle at 35% 28%, hsl(' + hue + ',95%,78%), hsl(' + hue + ',85%,52%) 55%, hsl(' +
+      ((hue + 50) % 360) + ',80%,34%))">' + escapeHtml(String(name || "?").charAt(0).toUpperCase()) + "</span>";
+  }
 
   function fmt(n) {
     n = Math.floor(Number(n) || 0);
@@ -4315,6 +5006,7 @@
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
   function playerName(user) {
+    if (user && cloud.user && user.uid === cloud.user.uid && cloud.username) return cloud.username;
     var name = (user && user.displayName) || "";
     if (!name && user && user.email) name = String(user.email).split("@")[0];
     name = String(name || "Void Runner").trim().slice(0, 40);
@@ -4322,6 +5014,29 @@
   }
 
   /* ---------------- rendering ---------------- */
+  function accountFormHtml() {
+    var busy = cloud.authBusy || cloud.signingIn;
+    return '<div class="account-title">👤 PLAYER ACCOUNT</div>' +
+      '<label class="auth-field">USERNAME' +
+        '<input class="auth-input" data-auth-field="username" type="text" maxlength="16" ' +
+        'autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. jamil7"></label>' +
+      '<label class="auth-field">PASSWORD' +
+        '<input class="auth-input" data-auth-field="password" type="password" maxlength="64" ' +
+        'autocomplete="current-password" placeholder="at least 6 characters"></label>' +
+      '<div class="auth-row">' +
+        '<button class="auth-primary" type="button" data-cloud-action="login"' + (busy ? " disabled" : "") + '>' +
+          (cloud.authBusy ? "PLEASE WAIT…" : "LOG IN") + '</button>' +
+        '<button class="auth-secondary" type="button" data-cloud-action="signup"' + (busy ? " disabled" : "") + '>' +
+          "CREATE ACCOUNT</button>" +
+      "</div>" +
+      '<div class="auth-divider">OR</div>' +
+      '<button class="google-btn" type="button" data-cloud-action="signin"' + (busy ? " disabled" : "") + ">" +
+        GOOGLE_G + (cloud.signingIn ? "Opening Google sign-in…" : "Sign in with Google") + "</button>" +
+      '<p class="auth-note' + (cloud.authMsgWarn ? " warn" : "") + '">' +
+        escapeHtml(cloud.authMsg ||
+          "Make a username + password, or use Google. Friends can add you by your username. " +
+          "Playing as a guest works too!") + "</p>";
+  }
   function renderAuth() {
     var html;
     if (cloud.user) {
@@ -4331,11 +5046,11 @@
       var avatar = photo
         ? '<img class="player-photo" src="' + escapeHtml(photo) + '" alt="" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">'
         : '<span class="player-avatar-fallback" aria-hidden="true">' + escapeHtml(name.charAt(0).toUpperCase()) + "</span>";
-      var sub = cloud.userBest === null
+      var sub = (cloud.username ? "@" + cloud.username + " · " : "") + (cloud.userBest === null
         ? "Signed in — your scores save to the leaderboard"
         : cloud.userBest > 0
           ? "Leaderboard best: " + fmt(cloud.userBest)
-          : "No leaderboard score yet — go fly!";
+          : "No leaderboard score yet — go fly!");
       html =
         '<div class="player-row">' + avatar +
           '<div class="player-meta">' +
@@ -4344,29 +5059,32 @@
           "</div>" +
           '<button class="signout-btn" type="button" data-cloud-action="signout">SIGN OUT</button>' +
         "</div>";
+      if (!cloud.username) {
+        html += '<div class="claim-row">' +
+          '<label class="auth-field">CHOOSE A USERNAME (SO FRIENDS CAN ADD YOU)' +
+            '<input class="auth-input" data-auth-field="claim" type="text" maxlength="16" ' +
+            'autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. jamil7"></label>' +
+          '<button class="claim-btn" type="button" data-cloud-action="claim"' +
+            (cloud.authBusy ? " disabled" : "") + '>CLAIM</button></div>';
+      }
       if (cloud.authMsg) {
         html += '<p class="auth-note' + (cloud.authMsgWarn ? " warn" : "") + '">' + escapeHtml(cloud.authMsg) + "</p>";
       }
     } else if (cloud.offline) {
       html =
-        '<button class="google-btn" type="button" disabled>' + GOOGLE_G + "Sign in with Google</button>" +
-        '<p class="auth-note warn">The leaderboard is offline right now — you can still play! ' +
-        "Check your connection and reload to sign in.</p>";
+        '<div class="account-title">👤 PLAYER ACCOUNT</div>' +
+        '<p class="auth-note warn">Accounts and the leaderboard are offline right now — you can still play! ' +
+        "Check your connection and reload to log in.</p>";
     } else if (!cloud.ready) {
       html =
-        '<button class="google-btn" type="button" disabled>' + GOOGLE_G + "Connecting to Google&hellip;</button>" +
-        '<p class="auth-note">Loading sign-in and the global leaderboard&hellip;</p>';
+        '<div class="account-title">👤 PLAYER ACCOUNT</div>' +
+        '<p class="auth-note">Connecting to accounts and the global leaderboard…</p>';
     } else {
-      html =
-        '<button class="google-btn" type="button" data-cloud-action="signin"' +
-          (cloud.signingIn ? " disabled" : "") + ">" + GOOGLE_G +
-          (cloud.signingIn ? "Opening Google sign-in&hellip;" : "Sign in with Google") +
-        "</button>" +
-        '<p class="auth-note' + (cloud.authMsgWarn ? " warn" : "") + '">' +
-          escapeHtml(cloud.authMsg ||
-            "Sign in to save your best score and climb the global leaderboard. Playing without signing in works too!") +
-        "</p>";
+      html = accountFormHtml();
     }
+    /* Skip identical re-renders so typing in the form is never wiped. */
+    if (html === cloud.lastAuthHtml) return;
+    cloud.lastAuthHtml = html;
     for (var i = 0; i < authBoxes.length; i++) {
       if (authBoxes[i]) authBoxes[i].innerHTML = html;
     }
@@ -4436,6 +5154,411 @@
       (withRetry ? '<button class="retry-btn" type="button" data-cloud-action="retry-save">RETRY</button>' : "");
   }
 
+
+  /* ================================================================
+     Username + password accounts and friends.
+     Firebase Auth holds the password (never stored by this page);
+     the login email is synthetic: username@players.jamilgames.local
+     Firestore: usernames/{usernameLower} = {uid, username, bestScore}
+                profiles/{uid} = {username, friends, friendUsernames}
+     ================================================================ */
+  function setFriendsMsg(text, kind) {
+    cloud.friendsMsg = text || "";
+    cloud.friendsMsgKind = kind || "";
+    var el = document.getElementById("friendsMsg");
+    if (el) {
+      el.textContent = cloud.friendsMsg;
+      el.className = "friends-msg" + (kind ? " " + kind : "");
+    }
+  }
+  function isFriend(usernameLower) {
+    for (var i = 0; i < cloud.friends.length; i++) {
+      if (cloud.friends[i].usernameLower === usernameLower) return true;
+    }
+    return false;
+  }
+  function renderFriends() {
+    var myBox = document.getElementById("myUsernameBox");
+    var listEl = document.getElementById("friendsList");
+    var boardEl = document.getElementById("friendsBoard");
+    var resultEl = document.getElementById("friendResult");
+    if (!listEl || !boardEl || !resultEl) return;
+    if (myBox) {
+      if (cloud.user && cloud.username) {
+        myBox.innerHTML = '<div class="friend-row me">' + avatarHtml(cloud.username, true) +
+          '<div class="friend-meta"><div class="friend-name">@' + escapeHtml(cloud.username) + '</div>' +
+          '<div class="friend-sub">Your username — tell your friends to search this!</div></div></div>';
+      } else if (cloud.user) {
+        myBox.innerHTML = '<p class="friends-msg warn">Choose a username in the account box on the menu ' +
+          'so friends can find and add you.</p>';
+      } else {
+        myBox.innerHTML = '<p class="friends-msg">Log in with a username + password (or Google) ' +
+          'on the menu to add friends. You can still search for players below!</p>';
+      }
+    }
+    /* search result card — pops up when a player is found */
+    var r = cloud.searchResult;
+    if (r) {
+      var btn;
+      if (cloud.user && r.uid === cloud.user.uid) {
+        btn = '<button class="add-friend-btn" type="button" disabled>THAT\'S YOU! 😎</button>';
+      } else if (isFriend(r.usernameLower)) {
+        btn = '<button class="add-friend-btn" type="button" disabled>✓ FRIENDS</button>';
+      } else if (!cloud.user) {
+        btn = '<button class="add-friend-btn" type="button" data-cloud-action="add-friend">LOG IN TO ADD</button>';
+      } else {
+        btn = '<button class="add-friend-btn" type="button" data-cloud-action="add-friend">➕ ADD FRIEND</button>';
+      }
+      resultEl.innerHTML = '<div class="friend-card' + (cloud.searchPop ? " pop" : "") + '">' +
+        avatarHtml(r.username, false) +
+        '<div class="friend-meta"><div class="friend-name">@' + escapeHtml(r.username) + '</div>' +
+        '<div class="friend-sub">🏆 Best score: ' + fmt(r.bestScore || 0) + '</div></div>' + btn + "</div>";
+      cloud.searchPop = false;
+    } else {
+      resultEl.innerHTML = "";
+    }
+    setFriendsMsg(cloud.friendsMsg, cloud.friendsMsgKind);
+    /* friends list */
+    if (!cloud.user) {
+      listEl.innerHTML = '<p class="friends-msg">Your friends will appear here after you log in.</p>';
+    } else if (!cloud.friends.length) {
+      listEl.innerHTML = '<p class="friends-msg">No friends yet — search a username above and add your first friend! 👆</p>';
+    } else {
+      var html = "";
+      for (var i = 0; i < cloud.friends.length; i++) {
+        var f = cloud.friends[i];
+        html += '<div class="friend-row">' + avatarHtml(f.username, true) +
+          '<div class="friend-meta"><div class="friend-name">@' + escapeHtml(f.username) + '</div>' +
+          '<div class="friend-sub">🏆 Best: ' + fmt(f.bestScore || 0) + '</div></div>' +
+          '<button class="remove-friend-btn" type="button" data-cloud-action="remove-friend" ' +
+          'data-username="' + escapeHtml(f.usernameLower) + '" data-uid="' + escapeHtml(f.uid || "") +
+          '">REMOVE</button></div>';
+      }
+      listEl.innerHTML = html;
+    }
+    /* friends leaderboard: me + friends by best score */
+    var rows = cloud.friends.slice();
+    if (cloud.user && cloud.username) {
+      rows.push({ username: cloud.username, usernameLower: cloud.usernameLower,
+        bestScore: cloud.userBest || 0, me: true });
+    }
+    rows.sort(function (a, b) { return (b.bestScore || 0) - (a.bestScore || 0); });
+    if (!rows.length) {
+      boardEl.innerHTML = '<p class="friends-msg">Add friends and race them for the top spot here!</p>';
+    } else {
+      var bhtml = "";
+      for (var k = 0; k < rows.length; k++) {
+        var row = rows[k];
+        bhtml += '<div class="friend-row' + (row.me ? " me" : "") + '">' +
+          '<span class="rank-badge' + (k < 3 ? " r" + (k + 1) : "") + '">' + (k + 1) + "</span>" +
+          avatarHtml(row.username, true) +
+          '<div class="friend-meta"><div class="friend-name">@' + escapeHtml(row.username) +
+          (row.me ? " (YOU)" : "") + '</div></div>' +
+          '<span class="board-score">' + fmt(row.bestScore || 0) + "</span></div>";
+      }
+      boardEl.innerHTML = bhtml;
+    }
+  }
+  function loadFriends() {
+    if (!cloud.db || !cloud.user) { cloud.friends = []; renderFriends(); return Promise.resolve(); }
+    var uid = cloud.user.uid;
+    return cloud.db.collection("profiles").doc(uid).get().then(function (snap) {
+      if (!cloud.user || cloud.user.uid !== uid) return null;
+      var data = snap.exists ? (snap.data() || {}) : {};
+      var lowers = data.friendUsernames || [];
+      if (!lowers.length && data.friends && data.friends.length && typeof data.friends[0] === "string" &&
+          data.friends[0].indexOf("@") < 0 && data.friends[0].length <= 16) {
+        lowers = data.friends;
+      }
+      var jobs = lowers.map(function (lower) {
+        return cloud.db.collection("usernames").doc(lower).get().then(function (s2) {
+          if (!s2.exists) return null;
+          var d = s2.data() || {};
+          return { uid: d.uid || "", username: d.username || lower,
+            usernameLower: lower, bestScore: Math.floor(Number(d.bestScore) || 0) };
+        }).catch(function () { return null; });
+      });
+      return Promise.all(jobs).then(function (friends) {
+        if (!cloud.user || cloud.user.uid !== uid) return;
+        cloud.friends = friends.filter(function (f) { return !!f; });
+        renderFriends();
+      });
+    }).catch(function (err) {
+      if (isPermError(err)) setFriendsMsg(ACTIVATING_MSG, "warn");
+      renderFriends();
+    });
+  }
+  function syncBestToProfile() {
+    if (!cloud.db || !cloud.user || !cloud.usernameLower || !(cloud.userBest > 0)) return;
+    var stamp = window.firebase.firestore.FieldValue.serverTimestamp();
+    cloud.db.collection("usernames").doc(cloud.usernameLower).set({
+      uid: cloud.user.uid, username: cloud.username,
+      bestScore: cloud.userBest, updatedAt: stamp
+    }, { merge: true }).catch(function () { /* rules may still be activating */ });
+    cloud.db.collection("profiles").doc(cloud.user.uid).set({
+      username: cloud.username, usernameLower: cloud.usernameLower,
+      bestScore: cloud.userBest, updatedAt: stamp
+    }, { merge: true }).catch(function () { /* ignore */ });
+  }
+  /* Create/refresh usernames/{lower} + profiles/{uid} in one
+     transaction so a username can only ever belong to one player. */
+  function claimUsernameDocs(username) {
+    var lower = username.toLowerCase();
+    var uid = cloud.user.uid;
+    var userRef = cloud.db.collection("usernames").doc(lower);
+    var profileRef = cloud.db.collection("profiles").doc(uid);
+    return cloud.db.runTransaction(function (tx) {
+      return tx.get(userRef).then(function (snap) {
+        if (snap.exists && snap.data().uid !== uid) {
+          var err = new Error("taken"); err.code = "username/taken"; throw err;
+        }
+        return tx.get(profileRef).then(function (pSnap) {
+          var prev = pSnap.exists ? (pSnap.data() || {}) : {};
+          var stamp = window.firebase.firestore.FieldValue.serverTimestamp();
+          tx.set(userRef, {
+            uid: uid, username: username,
+            bestScore: Math.max(Math.floor(Number(prev.bestScore) || 0), cloud.userBest || 0),
+            updatedAt: stamp
+          }, { merge: true });
+          tx.set(profileRef, {
+            username: username, usernameLower: lower,
+            friends: prev.friends || [], friendUsernames: prev.friendUsernames || [],
+            bestScore: Math.max(Math.floor(Number(prev.bestScore) || 0), cloud.userBest || 0),
+            updatedAt: stamp
+          }, { merge: true });
+        });
+      });
+    }).then(function () {
+      cloud.username = username;
+      cloud.usernameLower = lower;
+      renderAuth(); renderFriends();
+      syncBestToProfile();
+    });
+  }
+  function ensureProfile(user) {
+    if (!cloud.db || !user) return;
+    var uid = user.uid;
+    cloud.db.collection("profiles").doc(uid).get().then(function (snap) {
+      if (!cloud.user || cloud.user.uid !== uid) return null;
+      var data = snap.exists ? (snap.data() || {}) : null;
+      if (data && data.username) {
+        cloud.username = data.username;
+        cloud.usernameLower = data.usernameLower || String(data.username).toLowerCase();
+        renderAuth();
+        return loadFriends();
+      }
+      if (isUsernameAccount(user)) {
+        var lower = String(user.email).split("@")[0];
+        var display = user.displayName || lower;
+        cloud.username = display; cloud.usernameLower = lower;
+        renderAuth();
+        return claimUsernameDocs(display).then(function () { return loadFriends(); })
+          .catch(function (err) {
+            if (isPermError(err)) setFriendsMsg(ACTIVATING_MSG, "warn");
+            renderFriends();
+          });
+      }
+      cloud.username = null; cloud.usernameLower = null;
+      renderAuth();
+      return loadFriends();
+    }).catch(function (err) {
+      if (isUsernameAccount(user)) {
+        cloud.username = user.displayName || String(user.email).split("@")[0];
+        cloud.usernameLower = String(user.email).split("@")[0];
+      }
+      if (isPermError(err)) setFriendsMsg(ACTIVATING_MSG, "warn");
+      renderAuth(); renderFriends();
+    });
+  }
+  function searchFriend(raw) {
+    var username = String(raw || "").trim();
+    if (!username) { setFriendsMsg("Type a player's username first!", "warn"); return; }
+    if (!USERNAME_RE.test(username)) {
+      cloud.searchResult = null; renderFriends();
+      setFriendsMsg("Usernames are 3–16 letters, numbers or _ — check the spelling and try again.", "warn");
+      return;
+    }
+    if (!cloud.db) { setFriendsMsg(ACTIVATING_MSG, "warn"); return; }
+    var lower = username.toLowerCase();
+    setFriendsMsg("Searching for @" + username + "…");
+    cloud.db.collection("usernames").doc(lower).get().then(function (snap) {
+      if (!snap.exists) {
+        cloud.searchResult = null; renderFriends();
+        setFriendsMsg("No player called @" + username + " yet — check the spelling, " +
+          "or ask them to create their account first!", "warn");
+        return;
+      }
+      var d = snap.data() || {};
+      cloud.searchResult = {
+        uid: d.uid || "", username: d.username || username, usernameLower: lower,
+        bestScore: Math.floor(Number(d.bestScore) || 0)
+      };
+      cloud.searchPop = true;
+      setFriendsMsg("");
+      renderFriends();
+    }).catch(function (err) {
+      cloud.searchResult = null; renderFriends();
+      setFriendsMsg(isPermError(err) ? ACTIVATING_MSG
+        : "Couldn't search right now — check your connection and try again.", "warn");
+    });
+  }
+  function addFriend() {
+    var r = cloud.searchResult;
+    if (!r) return;
+    if (!cloud.user) {
+      setFriendsMsg("Log in first (menu → PLAYER ACCOUNT), then tap Add Friend again!", "warn");
+      return;
+    }
+    if (!cloud.username) {
+      setFriendsMsg("Choose your own username first (menu account box), then add friends!", "warn");
+      return;
+    }
+    if (isFriend(r.usernameLower)) { setFriendsMsg("@" + r.username + " is already your friend! ✓", "good"); return; }
+    var FV = window.firebase.firestore.FieldValue;
+    cloud.db.collection("profiles").doc(cloud.user.uid).set({
+      username: cloud.username, usernameLower: cloud.usernameLower,
+      friends: FV.arrayUnion(r.uid),
+      friendUsernames: FV.arrayUnion(r.usernameLower),
+      updatedAt: FV.serverTimestamp()
+    }, { merge: true }).then(function () {
+      cloud.friends.push(r);
+      setFriendsMsg("🎉 @" + r.username + " added to your friends!", "good");
+      renderFriends();
+      loadFriends();
+    }).catch(function (err) {
+      setFriendsMsg(isPermError(err) ? ACTIVATING_MSG
+        : "Couldn't add that friend — check your connection and try again.", "warn");
+    });
+  }
+  function removeFriend(lower, uid) {
+    if (!cloud.user || !lower) return;
+    var FV = window.firebase.firestore.FieldValue;
+    cloud.db.collection("profiles").doc(cloud.user.uid).set({
+      friends: FV.arrayRemove(uid),
+      friendUsernames: FV.arrayRemove(lower),
+      updatedAt: FV.serverTimestamp()
+    }, { merge: true }).then(function () {
+      cloud.friends = cloud.friends.filter(function (f) { return f.usernameLower !== lower; });
+      setFriendsMsg("Removed @" + lower + " from your friends.");
+      renderFriends();
+    }).catch(function (err) {
+      setFriendsMsg(isPermError(err) ? ACTIVATING_MSG
+        : "Couldn't remove that friend — try again.", "warn");
+    });
+  }
+  function authFieldValue(box, field) {
+    var el = box ? box.querySelector('[data-auth-field="' + field + '"]') : null;
+    return el ? el.value : "";
+  }
+  function usernameAuthError(err, mode) {
+    var code = (err && err.code) || "";
+    if (code === "auth/operation-not-allowed") {
+      return "Username accounts aren't switched on yet — Google sign-in and guest play still work!";
+    }
+    if (code === "auth/email-already-in-use" || code === "username/taken") {
+      return "That username is already taken — try another one, or log in if it's yours!";
+    }
+    if (code === "auth/weak-password") return "Password is too short — use at least 6 characters.";
+    if (code === "auth/user-not-found" || code === "auth/wrong-password" ||
+        code === "auth/invalid-credential" || code === "auth/invalid-login-credentials") {
+      return mode === "login"
+        ? "Wrong username or password — check them, or tap CREATE ACCOUNT if you're new!"
+        : "That didn't work — please try again.";
+    }
+    if (code === "auth/network-request-failed") return "No connection right now — you can still play as a guest!";
+    if (code === "auth/too-many-requests") return "Too many tries — wait a minute and try again.";
+    if (isPermError(err)) return ACTIVATING_MSG;
+    return "That didn't work that time — please try again. You can keep playing either way!";
+  }
+  function usernameAuth(mode, box) {
+    if (!cloud.ready || !cloud.auth || cloud.authBusy) return;
+    var username = String(authFieldValue(box, "username") || "").trim();
+    var password = String(authFieldValue(box, "password") || "");
+    var passEl = box ? box.querySelector('[data-auth-field="password"]') : null;
+    if (passEl) passEl.value = ""; /* password lives only in Firebase Auth */
+    if (!USERNAME_RE.test(username)) {
+      cloud.authMsg = "Username must be 3–16 letters, numbers or _ (no spaces).";
+      cloud.authMsgWarn = true; renderAuth(); return;
+    }
+    if (password.length < 6) {
+      cloud.authMsg = "Password must be at least 6 characters.";
+      cloud.authMsgWarn = true; renderAuth(); return;
+    }
+    var lower = username.toLowerCase();
+    cloud.authBusy = true;
+    cloud.authMsg = mode === "signup" ? "Creating your account…" : "Logging you in…";
+    cloud.authMsgWarn = false;
+    renderAuth();
+    var email = syntheticEmail(lower);
+    var job;
+    if (mode === "signup") {
+      job = cloud.db.collection("usernames").doc(lower).get()
+        .then(function (snap) {
+          if (snap.exists) { var e = new Error("taken"); e.code = "username/taken"; throw e; }
+        })
+        .catch(function (err) {
+          if (err && err.code === "username/taken") throw err;
+          /* rules still activating: create the account anyway,
+             the profile docs are retried on every login */
+        })
+        .then(function () {
+          return cloud.auth.createUserWithEmailAndPassword(email, password);
+        })
+        .then(function (cred) {
+          return cred.user.updateProfile({ displayName: username })
+            .catch(function () { /* display name is cosmetic */ })
+            .then(function () {
+              cloud.username = username; cloud.usernameLower = lower;
+              return claimUsernameDocs(username).catch(function (err) {
+                if (err && err.code === "username/taken") {
+                  return cred.user.delete().catch(function () { return cloud.auth.signOut(); })
+                    .then(function () { throw err; });
+                }
+                if (isPermError(err)) setFriendsMsg(ACTIVATING_MSG, "warn");
+              });
+            });
+        })
+        .then(function () {
+          cloud.authMsg = "🎉 Welcome, @" + username + "! Friends can now add you by this username.";
+          cloud.authMsgWarn = false;
+        });
+    } else {
+      job = cloud.auth.signInWithEmailAndPassword(email, password).then(function () {
+        cloud.authMsg = "Welcome back, @" + username + "! 👋";
+        cloud.authMsgWarn = false;
+      });
+    }
+    job.catch(function (err) {
+      cloud.authMsg = usernameAuthError(err, mode);
+      cloud.authMsgWarn = true;
+    }).then(function () {
+      cloud.authBusy = false;
+      renderAuth(); renderFriends();
+    });
+  }
+  function claimFromBox(box) {
+    if (!cloud.user || cloud.authBusy) return;
+    var username = String(authFieldValue(box, "claim") || "").trim();
+    if (!USERNAME_RE.test(username)) {
+      cloud.authMsg = "Username must be 3–16 letters, numbers or _ (no spaces).";
+      cloud.authMsgWarn = true; renderAuth(); return;
+    }
+    cloud.authBusy = true;
+    cloud.authMsg = "Claiming @" + username + "…"; cloud.authMsgWarn = false;
+    renderAuth();
+    claimUsernameDocs(username).then(function () {
+      cloud.authMsg = "🎉 You're @" + username + " — friends can add you by this username!";
+      cloud.authMsgWarn = false;
+      loadFriends();
+    }).catch(function (err) {
+      cloud.authMsg = usernameAuthError(err, "signup");
+      cloud.authMsgWarn = true;
+    }).then(function () {
+      cloud.authBusy = false;
+      renderAuth(); renderFriends();
+    });
+  }
+
   /* ---------------- score saving ---------------- */
   function fetchOwnBest(user) {
     if (!cloud.db || !user) return Promise.resolve(null);
@@ -4445,7 +5568,7 @@
         if (cloud.userBest > 0 && window.VoidRunnerGame) {
           window.VoidRunnerGame.noteCloudBest(cloud.userBest);
         }
-        renderAuth(); renderBoard();
+        renderAuth(); renderBoard(); syncBestToProfile(); renderFriends();
       }
       return cloud.userBest;
     }).catch(function () { return null; });
@@ -4479,7 +5602,7 @@
         setSaveStatus(previousBest > 0
           ? "★ New leaderboard best saved: " + fmt(final) + "!"
           : "★ You're on the global leaderboard with " + fmt(final) + "!", "success");
-        renderAuth(); renderBoard();
+        renderAuth(); renderBoard(); syncBestToProfile(); renderFriends();
       });
     }).catch(function () {
       setSaveStatus("Couldn't save your score — check your connection.", "error", true);
@@ -4501,7 +5624,7 @@
     } else if (cloud.user) {
       doSave();
     } else {
-      setSaveStatus("Sign in with Google to save this " + fmt(final) + " to the global leaderboard!", "prompt");
+      setSaveStatus("Log in with a username or Google to save this " + fmt(final) + " to the global leaderboard!", "prompt");
     }
   }
 
@@ -4563,6 +5686,8 @@
   function signOut() {
     if (!cloud.auth) return;
     cloud.pendingScore = null;
+    cloud.username = null; cloud.usernameLower = null;
+    cloud.friends = []; cloud.searchResult = null;
     cloud.auth.signOut().catch(function () { /* already signed out */ });
   }
 
@@ -4573,10 +5698,51 @@
     }
     if (!el || el === document || !el.getAttribute) return;
     var action = el.getAttribute("data-cloud-action");
+    var box = el.closest ? el.closest(".auth-box") : null;
     if (action === "signin") signIn();
     else if (action === "signout") signOut();
     else if (action === "retry-save") doSave();
+    else if (action === "login") usernameAuth("login", box);
+    else if (action === "signup") usernameAuth("signup", box);
+    else if (action === "claim") claimFromBox(box);
+    else if (action === "add-friend") addFriend();
+    else if (action === "remove-friend") {
+      removeFriend(el.getAttribute("data-username"), el.getAttribute("data-uid"));
+    }
   });
+
+  /* Friend search: the pilot card pops up as you type the username. */
+  var searchDebounce = null;
+  document.addEventListener("input", function (e) {
+    if (!e.target || e.target.id !== "friendSearchInput") return;
+    var value = e.target.value.trim();
+    clearTimeout(searchDebounce);
+    if (value.length < 3) {
+      if (cloud.searchResult) { cloud.searchResult = null; renderFriends(); }
+      return;
+    }
+    searchDebounce = setTimeout(function () { searchFriend(value); }, 450);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" || !e.target) return;
+    if (e.target.id === "friendSearchInput") {
+      e.preventDefault();
+      clearTimeout(searchDebounce);
+      searchFriend(e.target.value);
+    } else if (e.target.getAttribute && e.target.getAttribute("data-auth-field")) {
+      e.preventDefault();
+      var box = e.target.closest ? e.target.closest(".auth-box") : null;
+      if (e.target.getAttribute("data-auth-field") === "claim") claimFromBox(box);
+      else usernameAuth("login", box);
+    }
+  });
+  var friendSearchBtn = document.getElementById("friendSearchBtn");
+  if (friendSearchBtn) {
+    friendSearchBtn.addEventListener("click", function () {
+      var input = document.getElementById("friendSearchInput");
+      searchFriend(input ? input.value : "");
+    });
+  }
 
   /* Phone-only jump buttons scroll the overlay down to the panel. */
   function wireJump(btnId, sideId) {
@@ -4628,14 +5794,19 @@
     cloud.auth.onAuthStateChanged(function (user) {
       var changed = (cloud.user && cloud.user.uid) !== (user && user.uid);
       cloud.user = user || null;
-      if (changed) cloud.userBest = null;
+      if (changed) {
+        cloud.userBest = null;
+        cloud.username = null; cloud.usernameLower = null;
+        cloud.friends = [];
+      }
       if (cloud.user) {
-        cloud.authMsg = ""; cloud.authMsgWarn = false;
+        if (!cloud.authBusy) { cloud.authMsg = ""; cloud.authMsgWarn = false; }
+        ensureProfile(cloud.user);
         fetchOwnBest(cloud.user).then(function () {
           if (cloud.pendingScore !== null) doSave();
         });
       }
-      renderAuth(); renderBoard();
+      renderAuth(); renderBoard(); renderFriends();
     });
 
     /* Live global Top 10. Public read per the Firestore rules, so
@@ -4677,10 +5848,14 @@
 
   /* Exposed before init so a game over is captured even while
      Firebase is still loading; the score saves once sign-in lands. */
-  window.VoidRunnerCloud = { onGameOver: onGameOver };
+  window.VoidRunnerCloud = {
+    onGameOver: onGameOver,
+    onFriendsOpen: function () { renderFriends(); if (cloud.user) loadFriends(); }
+  };
 
   renderAuth();
   renderBoard();
+  renderFriends();
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
   } else {
