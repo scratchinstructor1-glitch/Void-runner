@@ -575,6 +575,128 @@
     .auth-box, .board { padding: 12px 13px; }
   }
 
+
+  /* ---------- menu action buttons, badges, panels ---------- */
+  @media (max-width:560px){
+    .brand { display:none; }
+    .hud { margin-left:0; width:100%; justify-content:space-between; }
+    .hud .stat { flex:1 1 0; }
+  }
+  #badgeBtn { color:#fde68a; font-size:19px; text-shadow:0 0 12px rgba(245,158,11,.8); }
+  .menu-actions {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px;
+    width:min(460px,100%); margin-top:14px;
+  }
+  .menu-actions .action-btn.wide { grid-column:1/-1; }
+  .action-btn {
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    min-height:54px; padding:11px 12px; border-radius:15px;
+    font-family:"Orbitron",sans-serif; font-weight:800; font-size:13.5px; letter-spacing:.09em;
+    color:#eaf7ff; text-shadow:0 2px 8px rgba(0,0,0,.75);
+    background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
+    border:1px solid rgba(255,255,255,.34);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 24px rgba(0,0,0,.4);
+    backdrop-filter:blur(7px);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .action-btn:hover { transform:translateY(-2px); }
+  .action-btn:active { transform:scale(.96); }
+  .action-btn .ic { font-size:20px; line-height:1; filter:drop-shadow(0 0 8px rgba(255,255,255,.45)); }
+  .action-btn .sub { display:block; font-family:"Rajdhani",sans-serif; font-size:12.5px; font-weight:700; letter-spacing:.03em; color:#bfe3ff; }
+  .action-btn.gold { background:linear-gradient(165deg,rgba(245,158,11,.5),rgba(120,53,15,.45)); border-color:rgba(253,230,138,.8); box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 24px rgba(245,158,11,.35),0 10px 24px rgba(0,0,0,.4); }
+  .action-btn.pink { background:linear-gradient(165deg,rgba(236,72,153,.45),rgba(80,7,36,.45)); border-color:rgba(249,168,212,.75); }
+  .action-btn.cyan { background:linear-gradient(165deg,rgba(34,211,238,.4),rgba(8,47,73,.5)); border-color:rgba(103,232,249,.75); }
+  .action-btn.violet { background:linear-gradient(165deg,rgba(167,139,250,.45),rgba(46,16,101,.5)); border-color:rgba(196,181,253,.75); }
+  .action-btn.green { background:linear-gradient(165deg,rgba(52,211,153,.4),rgba(6,78,59,.5)); border-color:rgba(110,231,183,.7); }
+  .skin-picker.highlight { animation:shopPulse 1.2s ease; border-radius:18px; }
+  @keyframes shopPulse {
+    0%,100% { box-shadow:0 0 0 0 rgba(253,230,138,0); }
+    30% { box-shadow:0 0 0 3px rgba(253,230,138,.9),0 0 34px rgba(245,158,11,.65); }
+  }
+  /* badge unlock pop-up */
+  #badgeToast {
+    position:absolute; top:58px; left:50%; z-index:8; pointer-events:none;
+    display:flex; align-items:center; gap:12px; max-width:94%;
+    padding:10px 20px 10px 12px; border-radius:18px;
+    background:linear-gradient(165deg,rgba(69,26,3,.92),rgba(24,10,52,.94));
+    border:2px solid rgba(253,230,138,.9);
+    box-shadow:0 0 34px rgba(245,158,11,.55),0 16px 38px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35);
+    backdrop-filter:blur(8px);
+    opacity:0; transform:translate(-50%,-18px) scale(.9);
+    transition:opacity .28s ease, transform .28s cubic-bezier(.2,1.6,.4,1);
+  }
+  #badgeToast.show { opacity:1; transform:translate(-50%,0) scale(1); }
+  #badgeToast .medal {
+    width:48px; height:48px; flex:0 0 auto; border-radius:50%; display:grid; place-items:center;
+    font-size:24px; color:#451a03;
+    background:radial-gradient(circle at 35% 28%,#fffbeb,#fde68a 45%,#f59e0b 78%,#b45309);
+    border:2px solid #fef3c7; box-shadow:inset 0 0 0 3px rgba(146,64,14,.4),0 0 20px rgba(245,158,11,.8);
+  }
+  #badgeToast .bt-small { font-size:10.5px; font-weight:800; letter-spacing:.26em; color:#fcd34d; white-space:nowrap; }
+  #badgeToast .bt-name { font-family:"Orbitron",sans-serif; font-weight:900; font-size:16px; letter-spacing:.06em; color:#fff; white-space:nowrap; }
+  #badgeToast .bt-reward { font-size:14px; font-weight:700; color:#a5f3fc; white-space:nowrap; }
+  @media (max-width:560px){ #badgeToast{top:50px;padding:8px 14px 8px 10px} #badgeToast .medal{width:40px;height:40px;font-size:20px} #badgeToast .bt-name{font-size:14px} }
+  /* badge + how-to panels */
+  .overlay.panel {
+    z-index:7; justify-content:flex-start; padding-top:22px;
+    background:radial-gradient(85% 70% at 50% 30%,rgba(20,16,64,.72),rgba(2,3,18,.92) 80%);
+    backdrop-filter:blur(7px) saturate(1.25);
+  }
+  .overlay h2.panel-title { font-size:clamp(30px,7.5vw,50px); }
+  .panel-progress {
+    margin:10px 0 2px; font-family:"Orbitron",sans-serif; font-weight:800; letter-spacing:.1em;
+    font-size:clamp(13px,3.4vw,16px); color:#fde68a; text-shadow:0 0 16px rgba(245,158,11,.6),0 2px 10px rgba(0,0,0,.9);
+  }
+  .badge-grid {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(152px,1fr)); gap:10px;
+    width:min(880px,100%); margin:16px 0 6px; text-align:left;
+  }
+  @media (max-width:560px){ .badge-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} }
+  .badge-card {
+    border-radius:16px; padding:13px 12px 11px; position:relative; overflow:hidden;
+    background:linear-gradient(165deg,rgba(255,255,255,.11),rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.22);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 24px rgba(0,0,0,.4);
+  }
+  .badge-card.unlocked {
+    background:linear-gradient(165deg,rgba(245,158,11,.34),rgba(69,26,3,.42) 70%,rgba(24,10,52,.5));
+    border-color:rgba(253,230,138,.85);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 22px rgba(245,158,11,.32),0 10px 24px rgba(0,0,0,.4);
+  }
+  .badge-card .medal {
+    width:52px; height:52px; border-radius:50%; display:grid; place-items:center;
+    font-size:26px; margin-bottom:8px; color:#0f172a;
+    background:radial-gradient(circle at 35% 28%,#ffffff,var(--c1,#fde68a) 48%,var(--c2,#f59e0b));
+    border:2px solid rgba(255,255,255,.85);
+    box-shadow:inset 0 0 0 3px rgba(0,0,0,.18),0 8px 18px rgba(0,0,0,.45),0 0 18px var(--glow,rgba(245,158,11,.55));
+  }
+  .badge-card.locked .medal { filter:grayscale(1) brightness(.62); box-shadow:inset 0 0 0 3px rgba(0,0,0,.25),0 8px 18px rgba(0,0,0,.45); }
+  .badge-card .b-name { font-family:"Orbitron",sans-serif; font-weight:800; font-size:13.5px; letter-spacing:.04em; color:#fff; line-height:1.25; }
+  .badge-card.locked .b-name { color:#c7d8ea; }
+  .badge-card .b-goal { font-size:13.5px; font-weight:600; color:#b9d6ee; line-height:1.35; margin-top:3px; min-height:36px; }
+  .badge-card .b-foot { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:7px; font-size:12.5px; font-weight:800; letter-spacing:.05em; }
+  .badge-card .b-reward { color:#fde68a; }
+  .badge-card .b-state { color:#6ee7b7; }
+  .badge-card.locked .b-state { color:#8fb8d8; }
+  .badge-card .b-bar { height:6px; border-radius:999px; background:rgba(255,255,255,.14); margin-top:8px; overflow:hidden; }
+  .badge-card .b-bar i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#f59e0b,#fde68a); }
+  .how-list {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px;
+    width:min(820px,100%); margin:16px 0 6px; text-align:left;
+  }
+  .how-card {
+    border-radius:16px; padding:13px 15px;
+    background:linear-gradient(165deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.24);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 24px rgba(0,0,0,.4);
+    font-size:15.5px; font-weight:600; color:#dff3ff; line-height:1.45;
+  }
+  .how-card .h-ic { font-size:24px; display:block; margin-bottom:5px; filter:drop-shadow(0 0 9px rgba(103,232,249,.6)); }
+  .how-card b { color:#fde68a; }
+  .panel .big-btn { margin-bottom:14px; }
+  .panel .back-top { margin-top:2px; align-self:flex-start; }
+  @media (min-width:920px){ .menu-actions{grid-template-columns:repeat(3,minmax(0,1fr));width:min(560px,100%)} .pause-actions{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
   footer {
     flex: 0 0 auto; text-align: center; padding: 9px 14px 12px;
     font-size: 14px; font-weight: 600; color: #6f97b8; letter-spacing: .04em;
@@ -600,6 +722,7 @@
       <div class="stat"><span class="label">SCORE</span><span class="value" id="scoreVal">0</span></div>
       <div class="stat coins" title="Coins you have banked — spend them on ships in the shop"><span class="label">COINS</span><span class="value"><span class="coin-ic" aria-hidden="true"></span><span id="coinVal">0</span></span></div>
       <div class="stat"><span class="label">BEST</span><span class="value" id="bestVal">0</span></div>
+      <button class="icon-btn" id="badgeBtn" type="button" aria-label="Achievements and badges" title="Badges (B)">&#9733;</button>
       <button class="icon-btn" id="pauseBtn" type="button" aria-label="Pause game" title="Pause (P)">&#10073;&#10073;</button>
       <button class="icon-btn" id="soundBtn" type="button" aria-label="Mute sound" title="Sound on/off"></button>
     </div>
@@ -615,6 +738,7 @@
     <div id="combo" aria-hidden="true"></div>
     <div id="banner" aria-hidden="true"></div>
     <div id="toast" aria-hidden="true"></div>
+    <div id="badgeToast" aria-live="polite"><span class="medal" id="badgeToastIcon">&#9733;</span><span><span class="bt-small">BADGE UNLOCKED!</span><br><span class="bt-name" id="badgeToastName"></span><br><span class="bt-reward" id="badgeToastReward"></span></span></div>
     <div id="chips" aria-hidden="true"></div>
     <button id="dashBtn" type="button" aria-label="Dash">DASH</button>
 
@@ -630,8 +754,10 @@
           <span><b>Space / DASH</b> to smash through</span>
           <span><b>Combo &times;12</b> = FEVER mode</span>
           <span><b>Score &divide; 10</b> = coins for new ships</span>
+          <span><b>Earn badges</b> for bonus coins</span>
+          <span><b>Screen tilts</b> as you turn</span>
         </div>
-        <div class="skin-picker">
+        <div class="skin-picker" id="skinPicker">
           <div class="skin-title">&#9733; SHIP SHOP &#9733;</div>
           <div><span class="coin-balance"><span class="coin-ic" aria-hidden="true"></span><span id="shopCoins">0</span>&nbsp;COINS</span></div>
           <p class="earn-note">Higher score = more coins! Score &divide; 10, +50 per dreadnought, +25 for a FEVER combo.</p>
@@ -644,7 +770,14 @@
           </div>
         </div>
         <button class="big-btn" id="startBtn" type="button">&#9654;&nbsp; LAUNCH</button>
-        <button class="ghost-btn board-jump" id="menuBoardBtn" type="button">GOOGLE LOGIN &amp; LEADERBOARD &#8595;</button>
+        <div class="menu-actions">
+          <button class="action-btn gold" id="menuBadgesBtn" type="button"><span class="ic" aria-hidden="true">&#127942;</span><span>BADGES<span class="sub" id="menuBadgeCount">0 / 17 unlocked</span></span></button>
+          <button class="action-btn pink" id="menuShopBtn" type="button"><span class="ic" aria-hidden="true">&#128640;</span><span>SHIP SHOP<span class="sub">spend your coins</span></span></button>
+          <button class="action-btn cyan" id="menuBoardBtn" type="button"><span class="ic" aria-hidden="true">&#9819;</span><span>LEADERBOARD<span class="sub">Google login &amp; top 10</span></span></button>
+          <button class="action-btn violet" id="menuHowBtn" type="button"><span class="ic" aria-hidden="true">?</span><span>HOW TO PLAY<span class="sub">controls &amp; tips</span></span></button>
+          <button class="action-btn green" id="menuSoundBtn" type="button"><span class="ic" aria-hidden="true">&#128266;</span><span>SOUND<span class="sub sound-label">ON</span></span></button>
+          <button class="action-btn" id="menuTiltBtn" type="button"><span class="ic" aria-hidden="true">&#127916;</span><span>SCREEN TILT<span class="sub tilt-label">ON</span></span></button>
+        </div>
       </div>
       <aside class="menu-side" id="menuSide">
         <div class="auth-box" id="menuAuth" aria-live="polite"></div>
@@ -664,8 +797,14 @@
       <h2>DRIFTING</h2>
       <p class="lede">Take a breath. The dreadnought will wait.</p>
       <button class="big-btn" id="resumeBtn" type="button">&#9654;&nbsp; RESUME</button>
-      <button class="ghost-btn" id="restartFromPauseBtn" type="button">RESTART RUN</button>
-      <button class="ghost-btn" id="menuFromPauseBtn" type="button">&#9733; SHIP SHOP</button>
+      <div class="menu-actions pause-actions">
+        <button class="action-btn gold" id="pauseBadgesBtn" type="button"><span class="ic" aria-hidden="true">&#127942;</span><span>BADGES</span></button>
+        <button class="action-btn violet" id="pauseHowBtn" type="button"><span class="ic" aria-hidden="true">?</span><span>HOW TO PLAY</span></button>
+        <button class="action-btn green" id="pauseSoundBtn" type="button"><span class="ic" aria-hidden="true">&#128266;</span><span>SOUND <span class="sound-label">ON</span></span></button>
+        <button class="action-btn" id="pauseTiltBtn" type="button"><span class="ic" aria-hidden="true">&#127916;</span><span>TILT <span class="tilt-label">ON</span></span></button>
+        <button class="action-btn pink" id="restartFromPauseBtn" type="button"><span class="ic" aria-hidden="true">&#8635;</span><span>RESTART RUN</span></button>
+        <button class="action-btn cyan" id="menuFromPauseBtn" type="button"><span class="ic" aria-hidden="true">&#9733;</span><span>SHIP SHOP</span></button>
+      </div>
     </section>
 
     <section class="overlay split" id="overScreen" hidden>
@@ -682,8 +821,12 @@
         </div>
         <p class="save-status" id="saveStatus" aria-live="polite" hidden></p>
         <button class="big-btn" id="againBtn" type="button">&#8635;&nbsp; FLY AGAIN</button>
-        <button class="ghost-btn" id="menuFromOverBtn" type="button">&#9733; SHIP SHOP</button>
-        <button class="ghost-btn board-jump" id="overBoardBtn" type="button">VIEW LEADERBOARD &#8595;</button>
+        <div class="menu-actions">
+          <button class="action-btn gold" id="overBadgesBtn" type="button"><span class="ic" aria-hidden="true">&#127942;</span><span>BADGES<span class="sub" id="overBadgeCount"></span></span></button>
+          <button class="action-btn pink" id="menuFromOverBtn" type="button"><span class="ic" aria-hidden="true">&#128640;</span><span>SHIP SHOP</span></button>
+          <button class="action-btn cyan" id="overBoardBtn" type="button"><span class="ic" aria-hidden="true">&#9819;</span><span>LEADERBOARD</span></button>
+          <button class="action-btn violet" id="overHowBtn" type="button"><span class="ic" aria-hidden="true">?</span><span>HOW TO PLAY</span></button>
+        </div>
       </div>
       <aside class="menu-side" id="overSide">
         <div class="auth-box" id="overAuth" aria-live="polite"></div>
@@ -697,9 +840,40 @@
         </div>
       </aside>
     </section>
+
+    <section class="overlay panel" id="badgeScreen" hidden aria-label="Achievements and badges">
+      <button class="ghost-btn back-top panel-back" type="button">&#8592; BACK</button>
+      <p class="kicker">ACHIEVEMENTS</p>
+      <h2 class="panel-title">BADGE <span class="pink">VAULT</span></h2>
+      <p class="panel-progress" id="badgeProgress"></p>
+      <p class="lede">Do cool things, earn badges, get bonus coins. Locked badges show what to do next!</p>
+      <div class="badge-grid" id="badgeGrid"></div>
+      <button class="big-btn" id="badgeBackBtn" type="button">&#8592;&nbsp; BACK</button>
+    </section>
+
+    <section class="overlay panel" id="howScreen" hidden aria-label="How to play">
+      <button class="ghost-btn back-top panel-back" type="button">&#8592; BACK</button>
+      <p class="kicker">PILOT MANUAL</p>
+      <h2 class="panel-title">HOW TO <span class="pink">PLAY</span></h2>
+      <div class="how-list">
+        <div class="how-card"><span class="h-ic" aria-hidden="true">&#128377;</span><b>Steer</b> with drag, mouse, arrow keys or WASD. Your blasters fire by themselves!</div>
+        <div class="how-card"><span class="h-ic" aria-hidden="true">&#9889;</span><b>Dash</b> with Space, Shift, double-tap or the DASH button to smash straight through rocks and drones.</div>
+        <div class="how-card"><span class="h-ic" aria-hidden="true">&#127916;</span><b>Screen tilt:</b> the whole view leans and rolls as you turn, dash and fight the boss — like a camera. It never steers for you; your controls still fly the ship.</div>
+        <div class="how-card"><span class="h-ic" aria-hidden="true">&#128293;</span>Chain orbs, gems, near misses and kills into a <b>combo</b>. Reach <b>&times;12 for FEVER mode</b> — double points and a rainbow trail!</div>
+        <div class="how-card"><span class="h-ic" aria-hidden="true">&#129689;</span>Every run pays <b>coins = score &divide; 10</b>, plus bonuses. Spend coins in the <b>Ship Shop</b> on new ships.</div>
+        <div class="how-card"><span class="h-ic" aria-hidden="true">&#127942;</span>Earn <b>badges</b> for big scores, boss kills, gems and more. Every badge pays bonus coins!</div>
+        <div class="how-card"><span class="h-ic" aria-hidden="true">&#128126;</span>Every 3 levels the <b>Void Dreadnought</b> arrives. Dodge the pink plasma, keep blasting, grab the loot it drops.</div>
+        <div class="how-card"><span class="h-ic" aria-hidden="true">&#9000;</span>Keys: <b>P</b> pause &middot; <b>M</b> sound &middot; <b>B</b> badges &middot; <b>H</b> help &middot; <b>Space</b> dash / launch.</div>
+      </div>
+      <div class="menu-actions">
+        <button class="action-btn" id="howTiltBtn" type="button"><span class="ic" aria-hidden="true">&#127916;</span><span>SCREEN TILT <span class="tilt-label">ON</span></span></button>
+        <button class="action-btn green" id="howSoundBtn" type="button"><span class="ic" aria-hidden="true">&#128266;</span><span>SOUND <span class="sound-label">ON</span></span></button>
+      </div>
+      <button class="big-btn" id="howBackBtn" type="button">&#8592;&nbsp; BACK</button>
+    </section>
   </div>
 
-  <footer>Steer with <b>drag, mouse, arrows or WASD</b> &middot; blasters auto-fire &middot; <b>Space</b> dashes &middot; beware the <b>dreadnought</b> every 3 levels</footer>
+  <footer>Steer with <b>drag, mouse, arrows or WASD</b> &middot; <b>Space</b> dashes &middot; screen <b>tilts as you turn</b> &middot; earn <b>badges</b> &middot; beware the <b>dreadnought</b></footer>
 </div>
 
 <script>
@@ -724,6 +898,11 @@
   var startScreen = document.getElementById("startScreen");
   var pauseScreen = document.getElementById("pauseScreen");
   var overScreen = document.getElementById("overScreen");
+  var badgeScreen = document.getElementById("badgeScreen");
+  var howScreen = document.getElementById("howScreen");
+  var badgeGrid = document.getElementById("badgeGrid");
+  var badgeProgress = document.getElementById("badgeProgress");
+  var badgeToast = document.getElementById("badgeToast");
   var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var W = 0, H = 0, DPR = 1;
@@ -831,6 +1010,158 @@
     var bossBonus = bossKills * 50;
     var comboBonus = bestCombo >= 12 ? 25 : (bestCombo >= 6 ? 10 : 0);
     return { base: base, bossBonus: bossBonus, comboBonus: comboBonus, total: base + bossBonus + comboBonus };
+  }
+
+
+  /* ================================================================
+     Achievements / badges. Unlocking one pays bonus coins.
+     Badges + lifetime stats are saved on this device.
+     ================================================================ */
+  var BADGES = [
+    { id:"firstFlight", icon:"\u25B6", name:"First Flight", goal:"Launch your first run", reward:25, c1:"#a5f3fc", c2:"#0891b2", glow:"rgba(34,211,238,.55)" },
+    { id:"score1k", icon:"\u2605", name:"Star Pilot", goal:"Score 1,000 in one run", reward:50, c1:"#fde68a", c2:"#d97706", glow:"rgba(245,158,11,.55)", prog:function(){return [Math.max(best,Math.floor(score)),1000];} },
+    { id:"score5k", icon:"\u2726", name:"Galaxy Ace", goal:"Score 5,000 in one run", reward:150, c1:"#fbcfe8", c2:"#db2777", glow:"rgba(244,114,182,.55)", prog:function(){return [Math.max(best,Math.floor(score)),5000];} },
+    { id:"score10k", icon:"\u221E", name:"Infinity Legend", goal:"Score 10,000 in one run", reward:400, c1:"#e9d5ff", c2:"#7c3aed", glow:"rgba(167,139,250,.6)", prog:function(){return [Math.max(best,Math.floor(score)),10000];} },
+    { id:"combo6", icon:"\u26A1", name:"Combo Star", goal:"Reach a \u00D76 combo", reward:40, c1:"#fef08a", c2:"#ca8a04", glow:"rgba(250,204,21,.55)", prog:function(){return [bestCombo,6];} },
+    { id:"fever12", icon:"\uD83D\uDD25", name:"Fever Master", goal:"Reach \u00D712 and trigger FEVER mode", reward:100, c1:"#fdba74", c2:"#ea580c", glow:"rgba(249,115,22,.6)", prog:function(){return [bestCombo,12];} },
+    { id:"combo15", icon:"\uD83D\uDC51", name:"Combo Legend", goal:"Reach a \u00D715 combo", reward:150, c1:"#fde68a", c2:"#b45309", glow:"rgba(245,158,11,.6)", prog:function(){return [bestCombo,15];} },
+    { id:"bossSlayer", icon:"\uD83D\uDC80", name:"Boss Slayer", goal:"Defeat the Void Dreadnought", reward:150, c1:"#fda4af", c2:"#be123c", glow:"rgba(244,63,94,.6)", prog:function(){return [stats.boss,1];} },
+    { id:"gem10", icon:"\uD83D\uDC8E", name:"Gem Hunter", goal:"Collect 10 rainbow gems (lifetime)", reward:100, c1:"#f0abfc", c2:"#a21caf", glow:"rgba(232,121,249,.55)", prog:function(){return [stats.gems,10];} },
+    { id:"near25", icon:"\uD83C\uDF2A", name:"Near-Miss Master", goal:"Pull off 25 near misses (lifetime)", reward:100, c1:"#bae6fd", c2:"#0284c7", glow:"rgba(56,189,248,.55)", prog:function(){return [stats.near,25];} },
+    { id:"level5", icon:"\uD83E\uDE90", name:"Deep Space", goal:"Reach level 5 in one run", reward:75, c1:"#a7f3d0", c2:"#059669", glow:"rgba(52,211,153,.55)", prog:function(){return [level,5];} },
+    { id:"level10", icon:"\uD83C\uDF0C", name:"Void Voyager", goal:"Reach level 10 in one run", reward:200, c1:"#c7d2fe", c2:"#4f46e5", glow:"rgba(129,140,248,.6)", prog:function(){return [level,10];} },
+    { id:"survivor60", icon:"\u23F1", name:"Survivor", goal:"Survive 60 seconds in one run", reward:60, c1:"#99f6e4", c2:"#0d9488", glow:"rgba(45,212,191,.55)", prog:function(){return [Math.floor(elapsed),60];} },
+    { id:"shredder100", icon:"\uD83D\uDCA5", name:"Asteroid Shredder", goal:"Blast 100 enemies (lifetime)", reward:100, c1:"#fecaca", c2:"#dc2626", glow:"rgba(248,113,113,.55)", prog:function(){return [stats.kills,100];} },
+    { id:"orb100", icon:"\uD83D\uDD2E", name:"Orb Collector", goal:"Collect 100 orbs (lifetime)", reward:75, c1:"#a5f3fc", c2:"#0e7490", glow:"rgba(34,211,238,.55)", prog:function(){return [stats.orbs,100];} },
+    { id:"firstShip", icon:"\uD83D\uDE80", name:"New Ride", goal:"Buy your first ship in the shop", reward:50, c1:"#fbcfe8", c2:"#c026d3", glow:"rgba(217,70,239,.55)" },
+    { id:"fullFleet", icon:"\uD83C\uDFC6", name:"Full Fleet", goal:"Own every ship in the shop", reward:300, c1:"#fef3c7", c2:"#d97706", glow:"rgba(251,191,36,.65)" }
+  ];
+  var badges = {};   // id -> unlock timestamp
+  var stats = { runs:0, kills:0, orbs:0, gems:0, near:0, boss:0 };
+  (function loadBadges() {
+    try {
+      var b = JSON.parse(window.localStorage.getItem("voidRunnerBadges") || "{}");
+      if (b && typeof b === "object") badges = b;
+      var st = JSON.parse(window.localStorage.getItem("voidRunnerStats") || "{}");
+      if (st && typeof st === "object") {
+        for (var k in stats) { var v = parseInt(st[k], 10); if (isFinite(v) && v > 0) stats[k] = v; }
+      }
+    } catch (err) { /* session-only badges */ }
+  })();
+  function saveBadges() {
+    try {
+      window.localStorage.setItem("voidRunnerBadges", JSON.stringify(badges));
+      window.localStorage.setItem("voidRunnerStats", JSON.stringify(stats));
+    } catch (err) { /* session-only */ }
+  }
+  function badgeCount() {
+    var n = 0;
+    for (var i = 0; i < BADGES.length; i++) if (badges[BADGES[i].id]) n++;
+    return n;
+  }
+  var badgeQueue = [], badgeToastTimer = null;
+  function showNextBadgeToast() {
+    if (!badgeQueue.length) { badgeToast.classList.remove("show"); return; }
+    var b = badgeQueue.shift();
+    document.getElementById("badgeToastIcon").textContent = b.icon;
+    document.getElementById("badgeToastName").textContent = b.name;
+    document.getElementById("badgeToastReward").textContent = "+" + fmtNum(b.reward) + " bonus coins!";
+    badgeToast.classList.add("show");
+    clearTimeout(badgeToastTimer);
+    badgeToastTimer = setTimeout(showNextBadgeToast, 3000);
+  }
+  function awardBadge(id, silent) {
+    if (badges[id]) return false;
+    var b = null;
+    for (var i = 0; i < BADGES.length; i++) if (BADGES[i].id === id) b = BADGES[i];
+    if (!b) return false;
+    badges[id] = Date.now();
+    coins += b.reward;
+    saveBadges(); saveWallet();
+    updateCoinsUI();
+    if (typeof skinBtns !== "undefined" && skinBtns) updateShop();
+    renderBadges();
+    if (!silent) {
+      badgeQueue.push(b);
+      if (!badgeToast.classList.contains("show")) showNextBadgeToast();
+      tone(1046, 0.16, "triangle", 0.11);
+      setTimeout(function () { tone(1318, 0.16, "triangle", 0.11); }, 95);
+      setTimeout(function () { tone(1760, 0.3, "triangle", 0.12); }, 190);
+      if (navigator.vibrate) navigator.vibrate([35, 40, 60]);
+    }
+    return true;
+  }
+  function checkScoreBadges(finalScore, silent) {
+    var sNow = typeof finalScore === "number" ? finalScore : Math.floor(score);
+    if (sNow >= 1000) awardBadge("score1k", silent);
+    if (sNow >= 5000) awardBadge("score5k", silent);
+    if (sNow >= 10000) awardBadge("score10k", silent);
+  }
+  function checkShopBadges(silent) {
+    var owned = 0;
+    for (var i = 0; i < ownedSkins.length; i++) if (ownedSkins[i]) owned++;
+    if (owned >= 2) awardBadge("firstShip", silent);
+    if (owned >= SKINS.length) awardBadge("fullFleet", silent);
+  }
+  function renderBadges() {
+    var n = badgeCount();
+    var label = n + " / " + BADGES.length + " unlocked";
+    var mc = document.getElementById("menuBadgeCount");
+    if (mc) mc.textContent = label;
+    var oc = document.getElementById("overBadgeCount");
+    if (oc) oc.textContent = label;
+    var bb = document.getElementById("badgeBtn");
+    if (bb) bb.title = "Badges (B) \u2014 " + label;
+    if (badgeProgress) {
+      var earned = 0;
+      for (var e = 0; e < BADGES.length; e++) if (badges[BADGES[e].id]) earned += BADGES[e].reward;
+      badgeProgress.textContent = "\u2605 " + n + "/" + BADGES.length + " BADGES \u00B7 +" + fmtNum(earned) + " BONUS COINS \u2605";
+    }
+    if (!badgeGrid) return;
+    var html = "";
+    for (var i = 0; i < BADGES.length; i++) {
+      var b = BADGES[i], got = !!badges[b.id];
+      var bar = "";
+      if (!got && b.prog) {
+        try {
+          var pr = b.prog();
+          var pct = pr[1] > 0 ? Math.max(0, Math.min(100, pr[0] / pr[1] * 100)) : 0;
+          bar = '<div class="b-bar"><i style="width:' + pct.toFixed(0) + '%"></i></div>';
+        } catch (err) { bar = ""; }
+      }
+      html += '<div class="badge-card ' + (got ? "unlocked" : "locked") + '">' +
+        '<div class="medal" style="--c1:' + b.c1 + ';--c2:' + b.c2 + ';--glow:' + b.glow + '">' + (got ? b.icon : "\uD83D\uDD12") + '</div>' +
+        '<div class="b-name">' + b.name + '</div>' +
+        '<div class="b-goal">' + b.goal + '</div>' + bar +
+        '<div class="b-foot"><span class="b-reward">+' + fmtNum(b.reward) + ' coins</span>' +
+        '<span class="b-state">' + (got ? "\u2713 UNLOCKED" : "LOCKED") + '</span></div></div>';
+    }
+    badgeGrid.innerHTML = html;
+  }
+  /* panels (badges / how-to) open over menu, pause or game-over */
+  var openPanelEl = null, panelReturn = null;
+  function openPanel(panel) {
+    if (openPanelEl === panel) return;
+    if (!openPanelEl) {
+      panelReturn = !pauseScreen.hidden ? pauseScreen : (!overScreen.hidden ? overScreen : startScreen);
+    }
+    startScreen.hidden = true; pauseScreen.hidden = true; overScreen.hidden = true;
+    badgeScreen.hidden = true; howScreen.hidden = true;
+    panel.hidden = false; panel.scrollTop = 0;
+    openPanelEl = panel;
+    if (panel === badgeScreen) renderBadges();
+    ensureAudio(); tone(880, 0.1, "triangle", 0.08, 1175);
+  }
+  function closePanel() {
+    if (!openPanelEl) return;
+    openPanelEl.hidden = true; openPanelEl = null;
+    if (panelReturn) panelReturn.hidden = false;
+    panelReturn = null;
+    tone(1175, 0.1, "triangle", 0.08, 880);
+  }
+  function hidePanels() {
+    badgeScreen.hidden = true; howScreen.hidden = true;
+    openPanelEl = null; panelReturn = null;
   }
 
   /* ================================================================
@@ -1233,6 +1564,11 @@
   var hearts = 3, MAX_HEARTS = 3;
   var fever = 0;
   var shake = 0, flash = 0;
+  /* Screen tilt: a camera roll that leans with the ship's turns,
+     kicks on dash / boss / hits. Purely visual -- it never steers. */
+  var camRoll = 0, camZoom = 1.03, tiltKick = 0;
+  var tiltEnabled = true;
+  try { tiltEnabled = window.localStorage.getItem("voidRunnerTilt") !== "0"; } catch (err) { /* default on */ }
   var spawnRock = 0, spawnOrb = 0, spawnPower = 6, spawnDrone = 8, spawnComet = 12, spawnGem = 10;
   var ambientTimer = 0;
   var fireTimer = 0.3, ghostTimer = 0;
@@ -1297,6 +1633,9 @@
     music.mode = "game";
     document.body.classList.add("playing");
     startScreen.hidden = true; pauseScreen.hidden = true; overScreen.hidden = true;
+    hidePanels();
+    stats.runs++; saveBadges();
+    awardBadge("firstFlight");
     showBanner("LEVEL 1");
     showToast(ZONES[0].name);
     sfx.level();
@@ -1313,6 +1652,7 @@
     ship.x = W / 2; ship.y = H * 0.74; ship.vx = 0; ship.vy = 0;
     ship.angle = -Math.PI / 2; ship.bank = 0; ship.trail = [];
     combo = 0; fever = 0; hideCombo(); updateChips();
+    hidePanels();
     startScreen.hidden = false; pauseScreen.hidden = true; overScreen.hidden = true;
     startScreen.scrollTop = 0;
     updateCoinsUI(); updateShop();
@@ -1332,6 +1672,7 @@
     music.mode = "game";
     document.body.classList.add("playing");
     pauseScreen.hidden = true;
+    hidePanels();
   }
 
   function rankFor(final) {
@@ -1372,6 +1713,8 @@
     }
     document.getElementById("finalStats").innerHTML = html;
     document.getElementById("newBest").hidden = !isBest;
+    checkScoreBadges(final);
+    saveBadges();
     /* Pay out the run's coins and show the breakdown. */
     var payout = coinsForRun(final);
     if (!coinsAwarded) {
@@ -1420,6 +1763,7 @@
     noteCloudBest: function (n) {
       n = Math.floor(Number(n) || 0);
       if (n > best) { best = n; bestVal.textContent = String(best); }
+      checkScoreBadges(n, true);
     }
   };
 
@@ -1511,6 +1855,7 @@
   function addScore(points, x, y, label, color) {
     var pts = points * scoreMult();
     score += pts;
+    checkScoreBadges();
     if (x !== undefined) addFloater(x, y, label || ("+" + pts), color || "#a5f3fc");
     updateHud(false);
     return pts;
@@ -1524,9 +1869,10 @@
       sfx.fever();
       shockwave(ship.x, ship.y, "244,114,182", 170);
       burst(ship.x, ship.y, 40, ["#f87171", "#fbbf24", "#a3e635", "#22d3ee", "#a78bfa", "#f472b6"], 340, 0.8, 4);
-      unlock("fever", "FEVER MODE UNLOCKED");
+      awardBadge("fever12");
     }
-    if (combo >= 15) unlock("combo15", "COMBO MASTER ×15");
+    if (combo >= 6) awardBadge("combo6");
+    if (combo >= 15) awardBadge("combo15");
     showCombo();
     return combo;
   }
@@ -1652,6 +1998,7 @@
     showToast("VOID DREADNOUGHT APPROACHING");
     sfx.alarm();
     shake = Math.max(shake, 8);
+    tiltKick = 0.05;
   }
 
   /* ================================================================
@@ -1660,7 +2007,8 @@
   function destroyRock(rock, byDash) {
     if (rock.dead) return;
     rock.dead = true;
-    kills++;
+    kills++; stats.kills++; saveBadges();
+    if (stats.kills >= 100) awardBadge("shredder100");
     burst(rock.x, rock.y, byDash ? 34 : 24, ["#fda4af", "#f472b6", "#fde68a", "#ffffff"], 330, 0.75, 4.5);
     debris(rock.x, rock.y, Math.round(rock.r / 5), rock.palette.mid);
     shockwave(rock.x, rock.y, rock.palette.edge, rock.r * 2.6);
@@ -1691,7 +2039,8 @@
   function destroyDrone(drone) {
     if (drone.dead) return;
     drone.dead = true;
-    kills++;
+    kills++; stats.kills++; saveBadges();
+    if (stats.kills >= 100) awardBadge("shredder100");
     burst(drone.x, drone.y, 38, ["#f87171", "#fbbf24", "#f472b6", "#ffffff"], 360, 0.85, 4.5);
     debris(drone.x, drone.y, 7, "#64748b");
     shockwave(drone.x, drone.y, "248,113,113", 110);
@@ -1704,7 +2053,8 @@
   function destroyComet(comet) {
     if (comet.dead) return;
     comet.dead = true;
-    kills++;
+    kills++; stats.kills++; saveBadges();
+    if (stats.kills >= 100) awardBadge("shredder100");
     burst(comet.x, comet.y, 44, ["#a5f3fc", "#ffffff", "#fde68a", "#67e8f9"], 420, 0.9, 4.5);
     shockwave(comet.x, comet.y, "165,243,252", 140);
     bumpCombo();
@@ -1722,7 +2072,8 @@
       boss = null;
       bossBar.hidden = true;
       bossKills++;
-      kills++;
+      kills++; stats.kills++; stats.boss++; saveBadges();
+      tiltKick = -0.065;
       plasma = [];
       burst(bx, by, 130, ["#f87171", "#fbbf24", "#f472b6", "#a78bfa", "#ffffff"], 520, 1.4, 5.5);
       debris(bx, by, 22, "#475569");
@@ -1731,7 +2082,7 @@
       shake = 22; flash = 0.8;
       addScore(750, bx, by, "DREADNOUGHT +" + 750 * scoreMult(), "#fde68a");
       showBanner("DREADNOUGHT DOWN!");
-      unlock("boss", "BOSS SLAYER");
+      awardBadge("bossSlayer");
       sfx.bossDown();
       if (navigator.vibrate) navigator.vibrate([60, 40, 90]);
       spawnPowerFn("heart", bx - 70, by + 30);
@@ -1758,7 +2109,8 @@
     }
     for (i = 0; i < comets.length; i++) if (!comets[i].dead) { comets[i].dead = true; cleared++; }
     plasma = [];
-    kills += cleared;
+    kills += cleared; stats.kills += cleared; saveBadges();
+    if (stats.kills >= 100) awardBadge("shredder100");
     if (cleared > 0) addScore(cleared * 15, ship.x, ship.y - 44, "BOMB ×" + cleared + " +" + cleared * 15 * scoreMult(), "#e9d5ff");
     if (boss) damageBoss(25);
     sfx.boomBig();
@@ -1792,6 +2144,7 @@
       return true;
     }
     ship.invuln = 2.2;
+    tiltKick = clamp((ship.x - fromX) * 0.00045, -0.06, 0.06) || 0.05;
     shake = Math.max(shake, 16); flash = Math.max(flash, 0.65);
     burst(ship.x, ship.y, 56, ["#fb7185", "#f59e0b", "#ffffff"], 400, 0.95, 5);
     debris(ship.x, ship.y, 8, "#94a3b8");
@@ -1815,6 +2168,7 @@
     var dx = ship.vx, dy = ship.vy, m = Math.hypot(dx, dy);
     if (m < 30) { dx = Math.cos(ship.angle); dy = Math.sin(ship.angle); m = 1; }
     ship.vx += (dx / m) * 620; ship.vy += (dy / m) * 620;
+    tiltKick = clamp(-(dx / m) * 0.075, -0.075, 0.075);
     burst(ship.x, ship.y, 16, ["#67e8f9", "#a5f3fc", "#ffffff"], 240, 0.4, 3.5);
     sfx.dash();
     if (navigator.vibrate) navigator.vibrate(12);
@@ -1893,6 +2247,34 @@
     }
   }
 
+
+  /* Screen tilt camera: roll leans against the ship's bank so the
+     world feels like it swings around you; dash/boss/hits add a
+     kick that springs back. Visual only -- steering is untouched. */
+  function updateCamera(dtRaw, now) {
+    var target = 0, zoomTarget = 1;
+    if (tiltEnabled && !reducedMotion) {
+      zoomTarget = 1.03;
+      if (state === "playing") {
+        target = clamp(-ship.bank * 0.22 - ship.vx * 0.00006, -0.14, 0.14) + tiltKick;
+        if (boss) target += Math.sin(boss.t * 0.55) * 0.02;
+        if (fever > 0) target += Math.sin(now / 190) * 0.009;
+        if (ship.dashTime > 0) zoomTarget += 0.04;
+        if (fever > 0) zoomTarget += 0.016;
+        if (boss) zoomTarget += 0.012;
+      } else if (state === "menu") {
+        target = Math.sin(now / 2600) * 0.015;
+      } else if (state === "over") {
+        target = Math.sin(now / 3200) * 0.01;
+      }
+    }
+    var k = Math.min(1, dtRaw * (state === "playing" ? 7.5 : 3.2));
+    camRoll += (target - camRoll) * k;
+    camZoom += (zoomTarget - camZoom) * Math.min(1, dtRaw * 5);
+    tiltKick *= Math.pow(0.015, dtRaw);
+    if (Math.abs(tiltKick) < 0.0008) tiltKick = 0;
+  }
+
   function update(dtRaw, now) {
     var starSpeed = state === "playing" ? (60 + level * 22 + (fever > 0 ? 90 : 0)) : 24;
     var i, st, du, me;
@@ -1925,6 +2307,7 @@
       if (me.life <= 0) meteors.splice(i, 1);
     }
     updateParticles(dtRaw);
+    updateCamera(dtRaw, now);
     if (shake > 0) shake = Math.max(0, shake - dtRaw * 52);
     if (flash > 0) flash = Math.max(0, flash - dtRaw * 2.6);
 
@@ -1970,7 +2353,7 @@
     var timeScale = fx.slow > 0 ? 0.45 : 1;
     var dt = dtRaw * timeScale;
     elapsed += dtRaw;
-    if (elapsed >= 60) unlock("survivor", "SURVIVOR — 60 SECONDS");
+    if (elapsed >= 60) awardBadge("survivor60");
     if (elapsed >= 120) unlock("survivor2", "VOID VETERAN — 2 MINUTES");
 
     levelTimer += dtRaw;
@@ -1980,7 +2363,8 @@
       renderBackground();
       burst(ship.x, ship.y, 30, ["#67e8f9", "#f472b6", "#fde68a"], 280, 0.75, 4);
       sfx.level();
-      if (level === 5) unlock("level5", "LEVEL 5 REACHED");
+      if (level >= 5) awardBadge("level5");
+      if (level >= 10) awardBadge("level10");
       if (level % 3 === 0 && !boss) {
         spawnBoss();
       } else {
@@ -1989,6 +2373,7 @@
       }
     }
     score += dtRaw * 4 * scoreMult();
+    checkScoreBadges();
     updateHud(false);
 
     if (comboTimer > 0 && fever <= 0) {
@@ -2198,6 +2583,8 @@
       var nearDist = hitDist + 34;
       if (!r2.nearCounted && dSq < nearDist * nearDist && r2.y > ship.y - 6) {
         r2.nearCounted = true;
+        stats.near++; saveBadges();
+        if (stats.near >= 25) awardBadge("near25");
         bumpCombo();
         addScore(10 + Math.min(combo, 10) * 4, ship.x, ship.y - 30,
           "NEAR MISS +" + (10 + Math.min(combo, 10) * 4) * scoreMult(), "#fde68a");
@@ -2287,7 +2674,8 @@
       var od = orb.r + ship.r + 6;
       if (dist2(orb.x, orb.y, ship.x, ship.y) < od * od) {
         orb.dead = true;
-        orbsCollected++;
+        orbsCollected++; stats.orbs++; saveBadges();
+        if (stats.orbs >= 100) awardBadge("orb100");
         bumpCombo();
         addScore(20 + Math.min(combo, 10) * 3, orb.x, orb.y - 16, null, "#a5f3fc");
         burst(orb.x, orb.y, 20, ["#67e8f9", "#a5f3fc", "#fde68a", "#ffffff"], 250, 0.6, 3.6);
@@ -2317,7 +2705,8 @@
       var gd = gm.r + ship.r + 8;
       if (dist2(gm.x, gm.y, ship.x, ship.y) < gd * gd) {
         gm.dead = true;
-        gemsCollected++;
+        gemsCollected++; stats.gems++; saveBadges();
+        if (stats.gems >= 10) awardBadge("gem10");
         bumpCombo(); bumpCombo();
         addScore(150, gm.x, gm.y - 20, "GEM +" + 150 * scoreMult(), "#f0abfc");
         burst(gm.x, gm.y, 42, ["#f87171", "#fbbf24", "#a3e635", "#22d3ee", "#a78bfa", "#f472b6"], 360, 0.9, 4.2);
@@ -3243,7 +3632,18 @@
      ================================================================ */
   function draw(now) {
     ctx.clearRect(0, 0, W, H);
-    if (bgCanvas.width) ctx.drawImage(bgCanvas, 0, 0, W, H);
+    /* camera tilt: rotate + slightly zoom the whole world */
+    ctx.save();
+    var pivotX = ship.placed ? ship.x : W / 2;
+    var pivotY = ship.placed ? ship.y : H / 2;
+    ctx.translate(pivotX, pivotY);
+    ctx.rotate(camRoll);
+    ctx.scale(camZoom, camZoom);
+    ctx.translate(-pivotX, -pivotY);
+    if (bgCanvas.width) {
+      var bgM = Math.max(W, H) * 0.18;
+      ctx.drawImage(bgCanvas, -bgM, -bgM, W + bgM * 2, H + bgM * 2);
+    }
 
     ctx.save();
     if (shake > 0 && !reducedMotion) ctx.translate(rand(-shake, shake) * 0.5, rand(-shake, shake) * 0.5);
@@ -3442,6 +3842,7 @@
     }
     ctx.globalAlpha = 1;
     ctx.restore();
+    ctx.restore(); /* end camera tilt */
 
     /* colour grade */
     var vig = ctx.createRadialGradient(W / 2, H * 0.46, Math.min(W, H) * 0.42, W / 2, H * 0.52, Math.max(W, H) * 0.78);
@@ -3535,6 +3936,20 @@
     ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down"
   };
   window.addEventListener("keydown", function (e) {
+    if (openPanelEl) {
+      if (e.code === "Escape" || e.code === "KeyB" || e.code === "KeyH") { e.preventDefault(); closePanel(); }
+      return;
+    }
+    if (e.code === "KeyB") {
+      if (state === "playing") pauseGame();
+      openPanel(badgeScreen);
+      return;
+    }
+    if (e.code === "KeyH") {
+      if (state === "playing") pauseGame();
+      openPanel(howScreen);
+      return;
+    }
     if (KEYMAP[e.code]) { keys[KEYMAP[e.code]] = true; if (state === "playing") e.preventDefault(); }
     else if (e.code === "Space" || e.code === "ShiftLeft" || e.code === "ShiftRight") {
       e.preventDefault();
@@ -3575,6 +3990,50 @@
     if (state === "playing") pauseGame();
     else if (state === "paused") resumeGame();
   });
+
+
+  /* menu / panel buttons */
+  function on(id, fn) { var el = document.getElementById(id); if (el) el.addEventListener("click", fn); }
+  on("badgeBtn", function () {
+    if (openPanelEl) { closePanel(); return; }
+    if (state === "playing") pauseGame();
+    openPanel(badgeScreen);
+  });
+  var backBtns = document.querySelectorAll(".panel-back");
+  for (var bbi = 0; bbi < backBtns.length; bbi++) backBtns[bbi].addEventListener("click", closePanel);
+  on("menuBadgesBtn", function () { openPanel(badgeScreen); });
+  on("pauseBadgesBtn", function () { openPanel(badgeScreen); });
+  on("overBadgesBtn", function () { openPanel(badgeScreen); });
+  on("menuHowBtn", function () { openPanel(howScreen); });
+  on("pauseHowBtn", function () { openPanel(howScreen); });
+  on("overHowBtn", function () { openPanel(howScreen); });
+  on("badgeBackBtn", closePanel);
+  on("howBackBtn", closePanel);
+  on("menuShopBtn", function () {
+    ensureAudio(); startMusic(); tone(740, 0.12, "triangle", 0.1, 1108);
+    var picker = document.getElementById("skinPicker");
+    if (picker) {
+      picker.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+      picker.classList.remove("highlight"); void picker.offsetWidth; picker.classList.add("highlight");
+    }
+  });
+  function updateTiltLabels() {
+    var labels = document.querySelectorAll(".tilt-label");
+    for (var i = 0; i < labels.length; i++) labels[i].textContent = tiltEnabled ? "ON" : "OFF";
+  }
+  function toggleTilt() {
+    tiltEnabled = !tiltEnabled;
+    try { window.localStorage.setItem("voidRunnerTilt", tiltEnabled ? "1" : "0"); } catch (err) { /* session only */ }
+    updateTiltLabels();
+    ensureAudio(); startMusic();
+    tone(tiltEnabled ? 880 : 520, 0.14, "triangle", 0.1, tiltEnabled ? 1320 : 390);
+    if (tiltEnabled) tiltKick = 0.06;
+    showToast(tiltEnabled ? "SCREEN TILT ON" : "SCREEN TILT OFF");
+  }
+  on("menuTiltBtn", toggleTilt);
+  on("pauseTiltBtn", toggleTilt);
+  on("howTiltBtn", toggleTilt);
+  updateTiltLabels();
 
   /* ship shop: tap an owned ship to equip it, tap a locked ship
      to buy it with coins (and equip it straight away). */
@@ -3623,6 +4082,7 @@
           coins -= price;
           ownedSkins[idx] = true;
           equipSkin(idx, true);
+          checkShopBadges();
         } else {
           ensureAudio(); startMusic();
           sfx.denied();
@@ -3644,10 +4104,15 @@
     muted = !muted;
     soundBtn.innerHTML = muted ? SVG_SOUND_OFF : SVG_SOUND_ON;
     soundBtn.setAttribute("aria-label", muted ? "Unmute sound" : "Mute sound");
+    var sl = document.querySelectorAll(".sound-label");
+    for (var i = 0; i < sl.length; i++) sl[i].textContent = muted ? "OFF" : "ON";
     if (masterGain) masterGain.gain.value = muted ? 0 : 0.9;
     if (!muted) { ensureAudio(); startMusic(); tone(880, 0.12, "sine", 0.1); }
   }
   soundBtn.addEventListener("click", toggleSound);
+  on("menuSoundBtn", toggleSound);
+  on("pauseSoundBtn", toggleSound);
+  on("howSoundBtn", toggleSound);
 
   window.addEventListener("resize", resize);
   resize();
@@ -3655,6 +4120,8 @@
   updateHearts();
   updateCoinsUI();
   updateShop();
+  renderBadges();
+  checkShopBadges(true);
   requestAnimationFrame(frame);
 })();
 </script>

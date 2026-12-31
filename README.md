@@ -33,3 +33,11 @@ Pages from the `main` branch of this repository.
 
 Replace `index.html` with a new version of the game file and commit to `main`.
 GitHub Pages republishes automatically within a few minutes.
+
+## Coins, shop, badges & screen tilt
+
+Earn coins from your score each run and spend them in the ship shop on new
+skins. Unlock achievement badges for milestones like first flight, big
+combos, boss kills and FEVER mode. Extra on-screen buttons and an optional
+screen-tilt effect (the view tilts as you steer — steering stays on
+drag/keys/buttons) round out the cockpit.
