@@ -814,6 +814,112 @@
   .remove-friend-btn:active{transform:scale(.95)}
   @media (prefers-reduced-motion: reduce){ .friend-card.pop{animation:none} }
 
+  /* ---------- multiplayer rooms ---------- */
+  .mp-wrap{width:min(640px,100%);text-align:left}
+  .mp-card{
+    border-radius:18px;padding:16px;margin-top:14px;
+    background:linear-gradient(165deg,rgba(16,24,64,.85),rgba(6,10,38,.8) 60%,rgba(24,8,52,.85));
+    border:1px solid rgba(125,211,252,.45);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 18px 44px rgba(0,0,0,.5);
+    backdrop-filter:blur(10px);
+  }
+  .mp-card h3{margin:0 0 8px;font-family:"Orbitron",sans-serif;font-weight:900;letter-spacing:.16em;font-size:15px;color:#a5f3fc;text-shadow:0 0 14px rgba(34,211,238,.65)}
+  .mp-note{font-size:15px;font-weight:600;color:#c7e6ff;line-height:1.45;margin:6px 0}
+  .mp-note b{color:#fde68a}
+  .mp-code{
+    font-family:"Orbitron",sans-serif;font-weight:900;letter-spacing:.34em;text-align:center;
+    font-size:clamp(38px,11vw,56px);line-height:1.1;color:#fff;padding:10px 6px 6px 16px;
+    text-shadow:0 0 28px rgba(34,211,238,.85),0 0 60px rgba(167,139,250,.5);
+  }
+  .mp-code-label{text-align:center;font-size:12px;font-weight:800;letter-spacing:.3em;color:#8fd8f7}
+  .mp-big-btn{
+    display:block;width:100%;border:0;border-radius:15px;padding:15px 18px;min-height:54px;margin-top:10px;
+    font-family:"Orbitron",sans-serif;font-weight:900;font-size:15px;letter-spacing:.1em;color:#03131f;
+    background:linear-gradient(180deg,#bbf7d0,#34d399 60%,#059669);
+    box-shadow:0 12px 32px rgba(52,211,153,.45),inset 0 1px 0 #fff;transition:transform .12s ease,opacity .12s ease;
+  }
+  .mp-big-btn:active:not(:disabled){transform:scale(.97)}
+  .mp-big-btn:disabled{opacity:.5;cursor:wait}
+  .mp-big-btn.cyan{background:linear-gradient(180deg,#cffafe,#22d3ee 60%,#0284c7);box-shadow:0 12px 32px rgba(34,211,238,.45),inset 0 1px 0 #fff}
+  .mp-big-btn.gold{background:linear-gradient(180deg,#fef3c7,#f59e0b);box-shadow:0 12px 32px rgba(245,158,11,.45),inset 0 1px 0 #fff}
+  .mp-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:end}
+  .mp-row .auth-field{margin-bottom:0}
+  .mp-code-input{text-transform:uppercase;letter-spacing:.3em;font-family:"Orbitron",sans-serif;font-size:20px;text-align:center}
+  .mp-toggle{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:12px;
+    padding:12px 14px;border-radius:14px;color:#eaf7ff;
+    background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.3);font-size:15.5px;font-weight:700;line-height:1.35;
+  }
+  .mp-toggle .pill{
+    flex:0 0 auto;width:56px;height:30px;border-radius:999px;position:relative;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);transition:background .15s ease;
+  }
+  .mp-toggle .pill::after{
+    content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;
+    background:#e2e8f0;box-shadow:0 2px 8px rgba(0,0,0,.5);transition:left .15s ease,background .15s ease;
+  }
+  .mp-toggle[aria-checked="true"] .pill{background:linear-gradient(90deg,#059669,#34d399)}
+  .mp-toggle[aria-checked="true"] .pill::after{left:29px;background:#fff}
+  .mp-toggle:disabled{opacity:.65;cursor:default}
+  .mp-tag{
+    flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.12em;padding:3px 9px;border-radius:999px;
+    background:rgba(125,211,252,.18);border:1px solid rgba(125,211,252,.5);color:#a5f3fc;white-space:nowrap;
+  }
+  .mp-tag.host{background:linear-gradient(180deg,#fef3c7,#f59e0b);color:#451a03;border-color:#fde68a}
+  .mp-tag.bot{background:rgba(167,139,250,.25);border-color:rgba(196,181,253,.7);color:#ddd6fe}
+  .mp-tag.you{background:linear-gradient(180deg,#a5f3fc,#22d3ee);color:#03131f;border-color:#cffafe}
+  .friend-row.stale{opacity:.45}
+  .mp-invite-btn{
+    flex:0 0 auto;border:0;border-radius:999px;padding:10px 16px;min-height:44px;
+    font-family:"Orbitron",sans-serif;font-weight:900;font-size:12px;letter-spacing:.07em;color:#052e16;
+    background:linear-gradient(180deg,#bbf7d0,#34d399 60%,#059669);
+    box-shadow:0 8px 22px rgba(52,211,153,.45),inset 0 1px 0 #fff;
+  }
+  .mp-invite-btn:active:not(:disabled){transform:scale(.95)}
+  .mp-invite-btn:disabled{opacity:.55;cursor:default;background:linear-gradient(180deg,#e2e8f0,#94a3b8);color:#1e293b;box-shadow:none}
+  .mp-leave-btn{
+    display:block;width:100%;margin-top:14px;border-radius:14px;padding:12px 18px;min-height:48px;
+    background:rgba(244,63,94,.14);border:1px solid rgba(253,164,175,.65);color:#fecdd3;
+    font-family:"Orbitron",sans-serif;font-weight:800;font-size:13px;letter-spacing:.12em;
+  }
+  .mp-leave-btn:active{transform:scale(.97)}
+  .mp-results{
+    margin-top:14px;padding:13px 16px 9px;border-radius:16px;width:min(480px,100%);text-align:left;
+    background:linear-gradient(165deg,rgba(16,24,64,.88),rgba(24,8,52,.88));
+    border:1px solid rgba(103,232,249,.65);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 30px rgba(34,211,238,.3),0 14px 34px rgba(0,0,0,.45);
+    backdrop-filter:blur(8px);
+  }
+  .mp-results[hidden]{display:none}
+  .mp-results .mp-res-title{
+    font-family:"Orbitron",sans-serif;font-weight:900;letter-spacing:.18em;font-size:14px;
+    color:#fde68a;text-align:center;margin-bottom:9px;text-shadow:0 0 16px rgba(245,158,11,.65);
+  }
+  #inviteToast{
+    position:absolute;top:58px;left:50%;transform:translate(-50%,-16px);z-index:9;
+    display:flex;align-items:center;gap:12px;max-width:94%;padding:10px 12px 10px 18px;border-radius:18px;
+    background:linear-gradient(165deg,rgba(6,60,44,.94),rgba(10,16,64,.95));
+    border:2px solid rgba(110,231,183,.9);
+    box-shadow:0 0 34px rgba(52,211,153,.5),0 16px 38px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.3);
+    backdrop-filter:blur(8px);opacity:0;pointer-events:none;
+    transition:opacity .28s ease,transform .28s cubic-bezier(.2,1.6,.4,1);
+  }
+  #inviteToast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  #inviteToast .inv-text{font-size:15px;font-weight:700;color:#ecfdf5;line-height:1.35}
+  #inviteToast .inv-text b{color:#6ee7b7}
+  #inviteToast .inv-join{
+    flex:0 0 auto;border:0;border-radius:999px;padding:11px 18px;min-height:46px;
+    font-family:"Orbitron",sans-serif;font-weight:900;font-size:13px;letter-spacing:.08em;color:#052e16;
+    background:linear-gradient(180deg,#bbf7d0,#34d399 60%,#059669);box-shadow:0 8px 22px rgba(52,211,153,.5),inset 0 1px 0 #fff;
+  }
+  #inviteToast .inv-x{
+    flex:0 0 auto;width:40px;height:40px;min-height:40px;border-radius:50%;padding:0;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.4);color:#e8f6ff;font-size:15px;
+  }
+  @media (max-width:560px){ #inviteToast{top:50px;padding:8px 10px 8px 14px} #inviteToast .inv-text{font-size:13.5px} }
+  @media (prefers-reduced-motion: reduce){ #inviteToast{transition:none} }
+
   footer {
     flex: 0 0 auto; text-align: center; padding: 9px 14px 12px;
     font-size: 14px; font-weight: 600; color: #6f97b8; letter-spacing: .04em;
@@ -858,6 +964,7 @@
     <div id="badgeToast" aria-live="polite"><span class="medal" id="badgeToastIcon">&#9733;</span><span><span class="bt-small">BADGE UNLOCKED!</span><br><span class="bt-name" id="badgeToastName"></span><br><span class="bt-reward" id="badgeToastReward"></span></span></div>
     <div id="objectiveHud" hidden></div>
     <div id="raceHud" hidden></div>
+    <div id="inviteToast" role="alert"></div>
     <div id="chips" aria-hidden="true"></div>
     <button id="dashBtn" type="button" aria-label="Dash">DASH</button>
 
@@ -866,7 +973,7 @@
         <p class="kicker">SURPRISE, JAMIL</p>
         <h2>VOID<br><span class="pink">RUNNER</span></h2>
         <div class="infinity-badge">&#8734; INFINITY EDITION &#8734;</div>
-        <p class="lede">Blasters armed, hunter drones incoming, and a dreadnought waiting in the dark. Fly the Story Campaign, race your best ghost, warp between sectors, add friends by username — and survive the boss.</p>
+        <p class="lede">Blasters armed, hunter drones incoming, and a dreadnought waiting in the dark. Race your friends live in multiplayer rooms, fly the Story Campaign, warp between sectors — and survive the boss.</p>
         <div class="how">
           <span><b>Drag anywhere</b> to steer — lift to stop</span>
           <span><b>Blasters</b> fire by themselves</span>
@@ -890,6 +997,7 @@
         </div>
         <button class="big-btn" id="startBtn" type="button">&#9654;&nbsp; LAUNCH</button>
         <div class="menu-actions">
+          <button class="action-btn green wide" id="menuMpBtn" type="button"><span class="ic" aria-hidden="true">&#127760;</span><span>MULTIPLAYER<span class="sub">play live with friends &middot; rooms of 6 racers &middot; bots fill empty spots</span></span></button>
           <button class="action-btn violet wide" id="menuStoryBtn" type="button"><span class="ic" aria-hidden="true">&#128214;</span><span>STORY CAMPAIGN<span class="sub" id="menuStoryProgress">3 chapters &middot; 9 missions &middot; earn stars</span></span></button>
           <button class="action-btn pink" id="menuGhostBtn" type="button"><span class="ic" aria-hidden="true">&#128123;</span><span>GHOST RACE<span class="sub">75s vs 3 AI rivals + your best ghost</span></span></button>
           <button class="action-btn green" id="menuFriendsBtn" type="button"><span class="ic" aria-hidden="true">&#128101;</span><span>FRIENDS<span class="sub">add players by username</span></span></button>
@@ -941,6 +1049,7 @@
           <div class="coin-break" id="coinBreak"></div>
           <div class="coin-hint" id="coinHint"></div>
         </div>
+        <div class="mp-results" id="mpResults" hidden></div>
         <p class="save-status" id="saveStatus" aria-live="polite" hidden></p>
         <button class="big-btn" id="againBtn" type="button">&#8635;&nbsp; FLY AGAIN</button>
         <div class="menu-actions">
@@ -948,6 +1057,7 @@
           <button class="action-btn pink" id="menuFromOverBtn" type="button"><span class="ic" aria-hidden="true">&#128640;</span><span>SHIP SHOP</span></button>
           <button class="action-btn cyan" id="overBoardBtn" type="button"><span class="ic" aria-hidden="true">&#9819;</span><span>LEADERBOARD</span></button>
           <button class="action-btn violet" id="overHowBtn" type="button"><span class="ic" aria-hidden="true">?</span><span>HOW TO PLAY</span></button>
+          <button class="action-btn green" id="overMpBtn" type="button"><span class="ic" aria-hidden="true">&#127760;</span><span>MULTIPLAYER</span></button>
           <button class="action-btn green" id="overFriendsBtn" type="button"><span class="ic" aria-hidden="true">&#128101;</span><span>FRIENDS</span></button>
           <button class="action-btn" id="overStoryBtn" type="button"><span class="ic" aria-hidden="true">&#128214;</span><span>STORY</span></button>
         </div>
@@ -1005,8 +1115,18 @@
         <div id="friendsList"></div>
         <div class="friends-section">&#127942; FRIENDS LEADERBOARD</div>
         <div id="friendsBoard"></div>
+        <button class="mp-big-btn" id="friendsMpBtn" type="button">&#127760; PLAY MULTIPLAYER WITH FRIENDS</button>
       </div>
       <button class="big-btn" id="friendsBackBtn" type="button">&#8592;&nbsp; BACK</button>
+    </section>
+
+    <section class="overlay panel" id="mpScreen" hidden aria-label="Multiplayer rooms">
+      <button class="ghost-btn back-top panel-back" type="button">&#8592; BACK</button>
+      <p class="kicker">PLAY TOGETHER ONLINE</p>
+      <h2 class="panel-title">MULTI<span class="pink">PLAYER</span></h2>
+      <p class="lede">Create a room, share the 4-letter code, and race your friends live — you'll see their ships flying beside you! Rooms hold <b>6 racers</b>; friendly <b>BOT</b> ships fill any empty spots.</p>
+      <div class="mp-wrap" id="mpBody" aria-live="polite"></div>
+      <button class="big-btn" id="mpBackBtn" type="button">&#8592;&nbsp; BACK</button>
     </section>
 
     <section class="overlay panel" id="howScreen" hidden aria-label="How to play">
@@ -1024,7 +1144,8 @@
         <div class="how-card"><span class="h-ic" aria-hidden="true">&#128214;</span><b>Story Campaign:</b> 9 missions in 3 chapters. Complete the objective at the top of the screen to win stars and bonus coins. Finish with full hearts for 3 stars!</div>
         <div class="how-card"><span class="h-ic" aria-hidden="true">&#128123;</span><b>Ghost Race:</b> 75 seconds to out-score 3 AI rivals — and the ghost of your own best run flies beside you. Beat it to set a new ghost!</div>
         <div class="how-card"><span class="h-ic" aria-hidden="true">&#127744;</span><b>Warp gates:</b> fly through a glowing ring to warp to a new sector of the galaxy for +150 points and a clear sky.</div>
-        <div class="how-card"><span class="h-ic" aria-hidden="true">&#128101;</span><b>Friends:</b> make a username + password account (or use Google), then type a friend's username in FRIENDS and tap Add Friend when their card pops up.</div>
+        <div class="how-card"><span class="h-ic" aria-hidden="true">&#127760;</span><b>Multiplayer:</b> tap MULTIPLAYER, create a room and share the 4-letter code — or type a friend's code to join theirs. Up to 6 racers fly together live, BOT ships fill empty spots, and the highest score wins!</div>
+        <div class="how-card"><span class="h-ic" aria-hidden="true">&#128101;</span><b>Friends:</b> make a username + password account (or use Google), then type a friend's username in FRIENDS and tap Add Friend when their card pops up. Invite them to your room from the multiplayer lobby!</div>
         <div class="how-card"><span class="h-ic" aria-hidden="true">&#9000;</span>Keys: <b>P</b> pause &middot; <b>M</b> sound &middot; <b>B</b> badges &middot; <b>H</b> help &middot; <b>Space</b> dash / launch.</div>
       </div>
       <div class="menu-actions">
@@ -1064,6 +1185,7 @@
   var howScreen = document.getElementById("howScreen");
   var storyScreen = document.getElementById("storyScreen");
   var friendsScreen = document.getElementById("friendsScreen");
+  var mpScreen = document.getElementById("mpScreen");
   var objectiveHud = document.getElementById("objectiveHud");
   var raceHud = document.getElementById("raceHud");
   var badgeGrid = document.getElementById("badgeGrid");
@@ -1318,13 +1440,16 @@
     }
     startScreen.hidden = true; pauseScreen.hidden = true; overScreen.hidden = true;
     badgeScreen.hidden = true; howScreen.hidden = true;
-    storyScreen.hidden = true; friendsScreen.hidden = true;
+    storyScreen.hidden = true; friendsScreen.hidden = true; mpScreen.hidden = true;
     panel.hidden = false; panel.scrollTop = 0;
     openPanelEl = panel;
     if (panel === badgeScreen) renderBadges();
     if (panel === storyScreen) renderStory();
     if (panel === friendsScreen && window.VoidRunnerCloud && window.VoidRunnerCloud.onFriendsOpen) {
       try { window.VoidRunnerCloud.onFriendsOpen(); } catch (err) { /* friends are a bonus */ }
+    }
+    if (panel === mpScreen && window.VoidRunnerCloud && window.VoidRunnerCloud.onMultiplayerOpen) {
+      try { window.VoidRunnerCloud.onMultiplayerOpen(); } catch (err) { /* multiplayer is a bonus */ }
     }
     ensureAudio(); tone(880, 0.1, "triangle", 0.08, 1175);
   }
@@ -1337,7 +1462,7 @@
   }
   function hidePanels() {
     badgeScreen.hidden = true; howScreen.hidden = true;
-    storyScreen.hidden = true; friendsScreen.hidden = true;
+    storyScreen.hidden = true; friendsScreen.hidden = true; mpScreen.hidden = true;
     openPanelEl = null; panelReturn = null;
   }
 
@@ -1920,23 +2045,38 @@
     } else if (gameMode === "ghost") {
       objectiveHud.textContent = "👻 GHOST RACE  ·  " + Math.max(0, Math.ceil(raceTime)) + "s left" +
         (bestGhost ? "  ·  best ghost " + fmtNum(bestGhost.score) : "");
+    } else if (gameMode === "multi") {
+      objectiveHud.textContent = "🌐 ROOM " + mpRoomCode + "  ·  " + mpRacerCount() +
+        " RACERS  ·  HIGHEST SCORE WINS!";
     }
   }
   function updateRaceHud() {
     if (!raceHud) return;
-    if (state !== "playing" || gameMode !== "ghost") { raceHud.hidden = true; return; }
-    raceHud.hidden = false;
-    var rows = [{ name: "YOU", score: Math.floor(score), me: true }];
-    for (var i = 0; i < rivals.length; i++) {
-      rows.push({ name: rivals[i].name, score: Math.floor(rivals[i].score), me: false });
+    if (state !== "playing" || (gameMode !== "ghost" && gameMode !== "multi")) {
+      raceHud.hidden = true; return;
     }
-    rows.sort(function (a, b) { return b.score - a.score; });
-    var html = '<div class="race-title">🏁 STANDINGS</div>';
+    raceHud.hidden = false;
+    var rows;
+    if (gameMode === "multi") {
+      rows = mpStandingsRows();
+    } else {
+      rows = [{ name: "YOU", score: Math.floor(score), me: true }];
+      for (var i = 0; i < rivals.length; i++) {
+        rows.push({ name: rivals[i].name, score: Math.floor(rivals[i].score), me: false });
+      }
+      rows.sort(function (a, b) { return b.score - a.score; });
+    }
+    var html = '<div class="race-title">🏁 ' + (gameMode === "multi" ? "LIVE STANDINGS" : "STANDINGS") + '</div>';
     for (var r = 0; r < rows.length; r++) {
+      var mark = rows[r].alive === false ? " 💥" : (rows[r].stale ? " 💤" : "");
       html += '<div class="race-row' + (rows[r].me ? " me" : "") + '"><span>' + (r + 1) + ". " +
-        rows[r].name + '</span><span class="race-score">' + fmtNum(rows[r].score) + '</span></div>';
+        escapeHudName(rows[r].name) + mark + '</span><span class="race-score">' + fmtNum(rows[r].score) + '</span></div>';
     }
     raceHud.innerHTML = html;
+  }
+  function escapeHudName(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
   function spawnGate() {
     gates.push({ x: rand(80, Math.max(81, W - 80)), y: -80, r: 48,
@@ -2124,6 +2264,126 @@
       ctx.restore();
     }
   }
+  /* ================================================================
+     Multiplayer: real players synced through Firestore by the cloud
+     layer (rooms of up to 6 racers). Remote ships arrive as
+     normalised positions and are interpolated here. Empty spots are
+     filled with BOT ships: bots are simulated deterministically from
+     the room seed + race start time, so every player's screen shows
+     the same bots with the same scores — no extra server writes.
+     ================================================================ */
+  var MP_MAX_RACERS = 6;
+  var mpActive = false;
+  var mpRoomCode = "";
+  var mpRemote = {};      // uid -> remote player render state
+  var mpBots = [];
+  var mpStartedAtMs = 0;  // wall-clock race start (bots run on this)
+  var BOT_NAMES = ["ZIPPY", "COSMO", "PIXEL", "TURBO", "ORBIT", "COMET", "ROCKET", "STARLA", "NEBULA", "QUASAR"];
+  var BOT_COLORS = ["#f472b6", "#a3e635", "#fbbf24", "#38bdf8", "#c084fc", "#fb7185", "#2dd4bf", "#facc15"];
+  function mpSeedHash(str) {
+    var h = 2166136261;
+    str = String(str || "void");
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function mpRng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function buildBots(count, seedText) {
+    var rng = mpRng(mpSeedHash(seedText));
+    var names = BOT_NAMES.slice();
+    for (var s = names.length - 1; s > 0; s--) {
+      var j = Math.floor(rng() * (s + 1));
+      var tmp = names[s]; names[s] = names[j]; names[j] = tmp;
+    }
+    var bots = [];
+    for (var i = 0; i < count; i++) {
+      var bursts = [], t = 0;
+      for (var b = 0; b < 500; b++) {
+        t += 5 + rng() * 6;
+        bursts.push([t, Math.round(30 + rng() * 65)]);
+      }
+      bots.push({
+        name: names[i % names.length],
+        color: BOT_COLORS[Math.floor(rng() * BOT_COLORS.length)],
+        lane: count <= 1 ? 0.5 : 0.15 + 0.7 * (i / (count - 1)),
+        rate: 11 + rng() * 7.5,
+        phase: rng() * Math.PI * 2,
+        wobble: 0.7 + rng() * 0.55,
+        bursts: bursts
+      });
+    }
+    return bots;
+  }
+  function mpBotTime() {
+    if (mpStartedAtMs > 0) return Math.max(0, (Date.now() - mpStartedAtMs) / 1000);
+    return elapsed;
+  }
+  function botScoreAt(bot, t) {
+    var s = bot.rate * t;
+    for (var i = 0; i < bot.bursts.length; i++) {
+      if (bot.bursts[i][0] > t) break;
+      s += bot.bursts[i][1];
+    }
+    return Math.floor(s);
+  }
+  function botPoseAt(bot, t) {
+    return {
+      x: clamp(bot.lane + Math.sin(t * bot.wobble + bot.phase) * 0.10, 0.06, 0.94),
+      y: clamp(0.36 + Math.sin(t * bot.wobble * 0.63 + bot.phase * 1.7) * 0.18, 0.10, 0.80),
+      angle: -Math.PI / 2 + Math.sin(t * bot.wobble + bot.phase) * 0.28,
+      bank: Math.cos(t * bot.wobble + bot.phase) * 0.45
+    };
+  }
+  function mpBotStandings() {
+    var t = mpBotTime(), rows = [];
+    for (var i = 0; i < mpBots.length; i++) {
+      rows.push({ name: mpBots[i].name, score: botScoreAt(mpBots[i], t), bot: true, color: mpBots[i].color });
+    }
+    return rows;
+  }
+  function mpRacerCount() {
+    var n = 1 + mpBots.length;
+    for (var uid in mpRemote) if (Object.prototype.hasOwnProperty.call(mpRemote, uid)) n++;
+    return n;
+  }
+  function mpStandingsRows() {
+    var rows = [{ name: "YOU", score: Math.floor(score), me: true, alive: state === "playing" || state === "paused" }];
+    for (var uid in mpRemote) {
+      if (!Object.prototype.hasOwnProperty.call(mpRemote, uid)) continue;
+      var p = mpRemote[uid];
+      rows.push({ name: p.name, score: Math.floor(p.score) || 0, me: false, alive: !!p.alive, stale: !!p.stale });
+    }
+    var bots = mpBotStandings();
+    for (var i = 0; i < bots.length; i++) {
+      rows.push({ name: "🤖 " + bots[i].name + " · BOT", score: bots[i].score, me: false, alive: true, bot: true });
+    }
+    rows.sort(function (a, b) { return b.score - a.score; });
+    return rows;
+  }
+  function drawMultiplayerShips(now) {
+    var uid, p;
+    for (uid in mpRemote) {
+      if (!Object.prototype.hasOwnProperty.call(mpRemote, uid)) continue;
+      p = mpRemote[uid];
+      if (!p.alive) continue; /* finished ships have exploded / landed */
+      var alpha = p.stale ? 0.35 : 0.95;
+      drawRivalShip(p.rx * W, p.ry * H, p.rangle, p.bank, p.color, alpha,
+        p.name + " " + fmtNum(p.score) + (p.stale ? " 💤" : ""));
+    }
+    var t = mpBotTime();
+    for (var i = 0; i < mpBots.length; i++) {
+      var pose = botPoseAt(mpBots[i], t);
+      drawRivalShip(pose.x * W, pose.y * H, pose.angle, pose.bank, mpBots[i].color, 0.92,
+        "🤖 " + mpBots[i].name + " · BOT " + fmtNum(botScoreAt(mpBots[i], t)));
+    }
+  }
   function drawLandmarks(now) {
     for (var i = 0; i < landmarks.length; i++) {
       var lm = landmarks[i];
@@ -2235,12 +2495,22 @@
     } else if (gameMode === "ghost") {
       showBanner("GHOST RACE!");
       showToast(bestGhost ? "BEAT YOUR BEST GHOST: " + fmtNum(bestGhost.score) : "OUT-SCORE THE 3 RIVALS IN 75s!");
+    } else if (gameMode === "multi") {
+      showBanner("MULTIPLAYER!");
+      showToast("🌐 ROOM " + mpRoomCode + " — " + mpRacerCount() + " RACERS, HIGHEST SCORE WINS!");
     } else {
       showBanner("LEVEL 1");
       showToast(ZONES[zoneIndex].name);
     }
     updateObjectiveHud(); updateRaceHud();
     sfx.level();
+    /* Let the cloud layer know a run started, so leaving a room
+       lobby to play solo cleans up your room presence. */
+    try {
+      if (window.VoidRunnerCloud && window.VoidRunnerCloud.onGameStart) {
+        window.VoidRunnerCloud.onGameStart(gameMode);
+      }
+    } catch (err) { /* multiplayer is a bonus, never break the game */ }
   }
 
   function goMenu() {
@@ -2317,6 +2587,16 @@
       kicker = racePlace === 1 ? "🏆 GHOST RACE CHAMPION!" : "GHOST RACE FINISHED";
       rankText = "YOU FINISHED " + ["1ST", "2ND", "3RD", "4TH"][racePlace - 1] +
         (bestGhost && final > bestGhost.score ? " · NEW BEST GHOST!" : "");
+    } else if (gameMode === "multi") {
+      var mpRows = mpStandingsRows();
+      var mpPlace = 1;
+      for (var mpi = 0; mpi < mpRows.length; mpi++) {
+        if (mpRows[mpi].me) { mpPlace = mpi + 1; break; }
+      }
+      kicker = mpPlace === 1 ? "🏆 YOU'RE WINNING THE ROOM!" : "🌐 MULTIPLAYER — SHIP DOWN";
+      rankText = "ROOM " + mpRoomCode + " · YOU'RE " +
+        (["1ST", "2ND", "3RD", "4TH", "5TH", "6TH"][mpPlace - 1] || mpPlace + "TH") +
+        " OF " + mpRows.length + " — WATCH THE LIVE RESULTS!";
     } else {
       kicker = final >= 2200 ? "LEGENDARY RUN" : final >= 1000 ? "GREAT FLYING" : final >= 400 ? "SHIP DOWN" : "THE VOID WINS… THIS TIME";
       rankText = rankFor(final);
@@ -2327,10 +2607,15 @@
     if (againBtn) {
       againBtn.innerHTML = gameMode === "story"
         ? (success && currentMission < MISSIONS.length - 1 ? "▶&nbsp; NEXT MISSION" : "↻&nbsp; RETRY MISSION")
-        : gameMode === "ghost" ? "↻&nbsp; RACE AGAIN" : "↻&nbsp; FLY AGAIN";
+        : gameMode === "ghost" ? "↻&nbsp; RACE AGAIN"
+        : gameMode === "multi" ? "🌐&nbsp; MULTIPLAYER LOBBY" : "↻&nbsp; FLY AGAIN";
     }
     if (objectiveHud) objectiveHud.hidden = true;
     if (raceHud) raceHud.hidden = true;
+    if (gameMode !== "multi") {
+      var mpResEl = document.getElementById("mpResults");
+      if (mpResEl) { mpResEl.hidden = true; mpResEl.innerHTML = ""; }
+    }
     /* save this run as the best-run ghost if it beats the old one */
     if (final > 0 && ghostRecord.length > 20 && (!bestGhost || final > bestGhost.score)) {
       bestGhost = { score: final, pts: ghostRecord };
@@ -2406,7 +2691,75 @@
       n = Math.floor(Number(n) || 0);
       if (n > best) { best = n; bestVal.textContent = String(best); }
       checkScoreBadges(n, true);
-    }
+    },
+    /* ---- multiplayer bridge used by the cloud layer ---- */
+    getState: function () {
+      return {
+        state: state, mode: gameMode, score: Math.floor(score),
+        x: W > 0 ? clamp(ship.x / W, 0, 1) : 0.5,
+        y: H > 0 ? clamp(ship.y / H, 0, 1) : 0.72,
+        angle: ship.angle, bank: ship.bank, hearts: hearts,
+        elapsed: elapsed, skin: skinIndex
+      };
+    },
+    startMultiplayer: function (info) {
+      info = info || {};
+      mpRoomCode = String(info.code || "");
+      mpStartedAtMs = Number(info.startedAtMs) || Date.now();
+      var botCount = clamp(Math.floor(Number(info.botCount) || 0), 0, MP_MAX_RACERS - 1);
+      mpBots = buildBots(botCount, String(info.seed || mpRoomCode));
+      mpActive = true;
+      var res = document.getElementById("mpResults");
+      if (res) { res.hidden = true; res.innerHTML = ""; }
+      startGame("multi");
+    },
+    setRemotePlayers: function (list) {
+      var seen = {};
+      list = list || [];
+      for (var i = 0; i < list.length; i++) {
+        var p = list[i];
+        if (!p || !p.uid) continue;
+        seen[p.uid] = true;
+        var cur = mpRemote[p.uid];
+        var tx = clamp(Number(p.x), 0, 1), ty = clamp(Number(p.y), 0, 1);
+        if (!isFinite(tx)) tx = 0.5;
+        if (!isFinite(ty)) ty = 0.5;
+        var skinIdx = clamp(Math.floor(Number(p.skin) || 0), 0, SKINS.length - 1);
+        if (!cur) {
+          cur = mpRemote[p.uid] = { rx: tx, ry: ty, rangle: Number(p.angle) || -Math.PI / 2 };
+        }
+        cur.name = String(p.name || "Pilot").slice(0, 24);
+        cur.score = Math.floor(Number(p.score) || 0);
+        cur.alive = !!p.alive;
+        cur.stale = !!p.stale;
+        cur.tx = tx; cur.ty = ty;
+        cur.angle = isFinite(Number(p.angle)) ? Number(p.angle) : -Math.PI / 2;
+        cur.bank = clamp(Number(p.bank) || 0, -1, 1);
+        cur.color = SKINS[skinIdx].bullet;
+      }
+      for (var uid in mpRemote) {
+        if (Object.prototype.hasOwnProperty.call(mpRemote, uid) && !seen[uid]) delete mpRemote[uid];
+      }
+      if (mpActive && state === "playing") { updateRaceHud(); updateObjectiveHud(); }
+    },
+    getBotStandings: function () { return mpBotStandings(); },
+    endMultiplayer: function () {
+      mpActive = false;
+      mpRemote = {};
+      if (raceHud) raceHud.hidden = true;
+      if (objectiveHud && gameMode === "multi") objectiveHud.hidden = true;
+    },
+    openMultiplayer: function () {
+      if (state === "playing") pauseGame();
+      openPanel(mpScreen);
+    },
+    setMultiplayerStart: function (ms) {
+      ms = Number(ms) || 0;
+      if (ms > 0) mpStartedAtMs = ms;
+    },
+    goMenu: function () { goMenu(); },
+    toast: function (text) { showToast(text); },
+    banner: function (text) { showBanner(text); }
   };
 
   /* ---------------- HUD helpers ---------------- */
@@ -2966,6 +3319,21 @@
     }
     if (shake > 0) shake = Math.max(0, shake - dtRaw * 52);
     if (flash > 0) flash = Math.max(0, flash - dtRaw * 2.6);
+
+    /* smooth remote multiplayer ships toward their last synced spot */
+    if (mpActive) {
+      var mpK = smoothK(9, dtRaw);
+      for (var mpUid in mpRemote) {
+        if (!Object.prototype.hasOwnProperty.call(mpRemote, mpUid)) continue;
+        var mpP = mpRemote[mpUid];
+        mpP.rx += (mpP.tx - mpP.rx) * mpK;
+        mpP.ry += (mpP.ty - mpP.ry) * mpK;
+        var mpDa = mpP.angle - mpP.rangle;
+        while (mpDa > Math.PI) mpDa -= Math.PI * 2;
+        while (mpDa < -Math.PI) mpDa += Math.PI * 2;
+        mpP.rangle += mpDa * mpK;
+      }
+    }
 
     /* ambient drift behind menu / game-over screens */
     if (state === "menu" || state === "over") {
@@ -4473,6 +4841,10 @@
         if (gp) drawRivalShip(gp[0] * W, gp[1] * H, gp[2], 0, "#e2e8f0", 0.38, "YOUR BEST GHOST");
       }
     }
+    /* multiplayer: friends' real ships + BOT ships beside you */
+    if (mpActive && (state === "playing" || state === "paused")) {
+      drawMultiplayerShips(now);
+    }
     if (state !== "over") {
       var bob = state === "menu" && !reducedMotion ? Math.sin(now / 620) * 7 : 0;
       drawShip(now, bob);
@@ -4761,12 +5133,16 @@
       startGame("story", lastRunSuccess && currentMission < MISSIONS.length - 1
         ? currentMission + 1 : currentMission);
     } else if (gameMode === "ghost") startGame("ghost");
+    else if (gameMode === "multi") openPanel(mpScreen);
     else startGame("endless");
   }
   document.getElementById("startBtn").addEventListener("click", function () { startGame("endless"); });
   document.getElementById("againBtn").addEventListener("click", flyAgain);
   document.getElementById("resumeBtn").addEventListener("click", resumeGame);
-  document.getElementById("restartFromPauseBtn").addEventListener("click", startGame);
+  document.getElementById("restartFromPauseBtn").addEventListener("click", function () {
+    if (gameMode === "multi") openPanel(mpScreen);
+    else startGame();
+  });
   document.getElementById("menuFromPauseBtn").addEventListener("click", goMenu);
   document.getElementById("menuFromOverBtn").addEventListener("click", goMenu);
   document.getElementById("pauseBtn").addEventListener("click", function () {
@@ -4789,6 +5165,10 @@
   on("overStoryBtn", function () { openPanel(storyScreen); });
   on("menuFriendsBtn", function () { openPanel(friendsScreen); });
   on("overFriendsBtn", function () { openPanel(friendsScreen); });
+  on("menuMpBtn", function () { openPanel(mpScreen); });
+  on("overMpBtn", function () { openPanel(mpScreen); });
+  on("friendsMpBtn", function () { openPanel(mpScreen); });
+  on("mpBackBtn", closePanel);
   on("menuGhostBtn", function () { startGame("ghost"); });
   on("storyBackBtn", closePanel);
   on("friendsBackBtn", closePanel);
@@ -5088,6 +5468,7 @@
     for (var i = 0; i < authBoxes.length; i++) {
       if (authBoxes[i]) authBoxes[i].innerHTML = html;
     }
+    renderMultiplayer();
   }
 
   function renderBoard() {
@@ -5258,6 +5639,7 @@
       }
       boardEl.innerHTML = bhtml;
     }
+    renderMultiplayer();
   }
   function loadFriends() {
     if (!cloud.db || !cloud.user) { cloud.friends = []; renderFriends(); return Promise.resolve(); }
@@ -5559,6 +5941,857 @@
     });
   }
 
+  /* ================================================================
+     Multiplayer rooms (real online play together).
+     Firestore schema:
+       rooms/void_{CODE} = { game:"void", code, hostUid, hostName,
+         status:"lobby|playing|finished", botsEnabled, botCount,
+         round, createdAt, createdAtMs, startedAt, startedAtMs }
+       rooms/void_{CODE}/players/{uid} = { username, score, x, y,
+         angle, bank, skin, alive, joinedAtMs, updatedAtMs }
+       invites/{friendUid} = { game:"void", code, fromUid, fromName,
+         createdAtMs, status:"pending" }
+     Rooms hold up to 6 racers. If the host leaves bots on, BOT ships
+     fill the empty spots so the race always has 6 racers (bots are
+     simulated identically on every screen by the game layer).
+     ================================================================ */
+  var MP_MAX_RACERS = 6;
+  var MP_PUBLIC_URL = "https://scratchinstructor1-glitch.github.io/Void-runner/";
+  var MP_ACTIVATING_MSG = "Multiplayer rooms are activating on the server — " +
+    "try again in a little while. Solo, Story and Ghost Race still work!";
+  var mp = {
+    roomId: null, code: "", hostUid: "", hostName: "", status: "",
+    round: 1, botsEnabled: true, botCount: 0, startedAtMs: 0,
+    players: [], unsubRoom: null, unsubPlayers: null,
+    busy: false, msg: "", msgKind: "", copied: false,
+    startedRound: -1, finalizedRound: -1, finishAttemptRound: -1, endedRound: -1,
+    lastSyncAt: 0, lastBeatAt: 0, syncWarned: false,
+    pendingInvite: null, inviteUnsub: null, dismissedInvite: "",
+    pendingJoinCode: "", invitedUids: {}, lastRenderSig: "", tickCount: 0
+  };
+  (function parseRoomParam() {
+    try {
+      var params = new URLSearchParams(window.location.search || "");
+      var code = String(params.get("room") || "").trim().toUpperCase();
+      if (/^[A-Z0-9]{4}$/.test(code)) mp.pendingJoinCode = code;
+    } catch (err) { /* no room link */ }
+  })();
+  function mpMyName() {
+    return cloud.username || playerName(cloud.user);
+  }
+  function mpIsHost() {
+    return !!(cloud.user && mp.hostUid && cloud.user.uid === mp.hostUid);
+  }
+  function mpRoomRef() { return cloud.db.collection("rooms").doc(mp.roomId); }
+  function mpPlayersRef() { return mpRoomRef().collection("players"); }
+  function setMpMsg(text, kind) {
+    mp.msg = text || "";
+    mp.msgKind = kind || "";
+    renderMultiplayer();
+  }
+  function mpErrorText(err, fallback) {
+    if (isPermError(err)) return MP_ACTIVATING_MSG;
+    if (err && err.code === "unavailable") return "No connection right now — check your internet and try again.";
+    return fallback;
+  }
+  function mpGameState() {
+    try {
+      if (window.VoidRunnerGame && window.VoidRunnerGame.getState) {
+        return window.VoidRunnerGame.getState();
+      }
+    } catch (err) { /* game layer not ready */ }
+    return { state: "menu", mode: "endless", score: 0, x: 0.5, y: 0.72, angle: -Math.PI / 2, bank: 0, skin: 0 };
+  }
+  function mpFreshWindowMs() { return mp.status === "playing" ? 20000 : 30000; }
+  function mpIsStale(p, now) {
+    return !p.updatedAtMs || (now - p.updatedAtMs) > mpFreshWindowMs();
+  }
+  function mpFreshPlayers(now) {
+    now = now || Date.now();
+    return mp.players.filter(function (p) { return !mpIsStale(p, now); });
+  }
+  function writeMyPlayer(extra) {
+    if (!cloud.db || !cloud.user || !mp.roomId) return Promise.resolve();
+    var g = mpGameState();
+    var data = {
+      username: mpMyName(),
+      score: Math.max(0, Math.floor(Number(g.score) || 0)),
+      x: Math.round((Number(g.x) || 0.5) * 1000) / 1000,
+      y: Math.round((Number(g.y) || 0.72) * 1000) / 1000,
+      angle: Math.round((Number(g.angle) || 0) * 100) / 100,
+      bank: Math.round((Number(g.bank) || 0) * 100) / 100,
+      skin: Math.floor(Number(g.skin) || 0),
+      updatedAtMs: Date.now()
+    };
+    if (extra) {
+      for (var k in extra) {
+        if (Object.prototype.hasOwnProperty.call(extra, k)) data[k] = extra[k];
+      }
+    }
+    return mpPlayersRef().doc(cloud.user.uid).set(data, { merge: true });
+  }
+  function pushRemotePlayers() {
+    if (!window.VoidRunnerGame || !window.VoidRunnerGame.setRemotePlayers) return;
+    var now = Date.now(), list = [];
+    for (var i = 0; i < mp.players.length; i++) {
+      var p = mp.players[i];
+      if (cloud.user && p.uid === cloud.user.uid) continue;
+      if (!p.alive && !(p.score > 0) && (now - (p.updatedAtMs || 0)) > 30000) continue;
+      list.push({
+        uid: p.uid, name: p.username || "Pilot", score: p.score || 0,
+        x: p.x, y: p.y, angle: p.angle, bank: p.bank, skin: p.skin,
+        alive: !!p.alive,
+        stale: mp.status === "playing" && (now - (p.updatedAtMs || 0)) > 12000
+      });
+    }
+    try { window.VoidRunnerGame.setRemotePlayers(list); } catch (err) { /* ignore */ }
+  }
+  function mpResultRows() {
+    var now = Date.now(), rows = [];
+    for (var i = 0; i < mp.players.length; i++) {
+      var p = mp.players[i];
+      if (!p.alive && !(p.score > 0) && (now - (p.updatedAtMs || 0)) > 30000 &&
+          !(cloud.user && p.uid === cloud.user.uid)) continue;
+      rows.push({
+        name: p.username || "Pilot", score: Math.floor(Number(p.score) || 0),
+        me: !!(cloud.user && p.uid === cloud.user.uid),
+        alive: !!p.alive, bot: false,
+        stale: mp.status === "playing" && (now - (p.updatedAtMs || 0)) > 12000
+      });
+    }
+    if ((mp.status === "playing" || mp.status === "finished") &&
+        window.VoidRunnerGame && window.VoidRunnerGame.getBotStandings) {
+      try {
+        var bots = window.VoidRunnerGame.getBotStandings() || [];
+        for (var b = 0; b < bots.length; b++) {
+          rows.push({ name: "🤖 " + bots[b].name + " · BOT", score: bots[b].score,
+            me: false, alive: mp.status === "playing", bot: true, stale: false });
+        }
+      } catch (err) { /* bots are a bonus */ }
+    }
+    rows.sort(function (a, b2) { return b2.score - a.score; });
+    return rows;
+  }
+  function renderMpResults() {
+    var el = document.getElementById("mpResults");
+    if (!el) return;
+    if (!mp.roomId || (mp.status !== "playing" && mp.status !== "finished")) {
+      el.hidden = true; el.innerHTML = "";
+      return;
+    }
+    var rows = mpResultRows();
+    var finished = mp.status === "finished";
+    var html = '<div class="mp-res-title">🌐 ROOM ' + escapeHtml(mp.code) +
+      (finished ? " — FINAL RESULTS" : " — LIVE RESULTS") + "</div>";
+    if (finished && rows.length) {
+      html += '<p class="friends-msg good" style="margin:0 0 8px">🏆 ' +
+        escapeHtml(rows[0].me ? "YOU WIN!" : rows[0].name + " WINS!") + "</p>";
+    }
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      html += '<div class="friend-row' + (r.me ? " me" : "") + (r.stale ? " stale" : "") + '">' +
+        '<span class="rank-badge' + (i < 3 ? " r" + (i + 1) : "") + '">' + (i + 1) + "</span>" +
+        '<div class="friend-meta"><div class="friend-name">' + escapeHtml(r.name) +
+        (r.me ? " (YOU)" : "") + '</div><div class="friend-sub">' +
+        (r.bot ? "BOT racer" : r.alive ? "Still flying…" : r.stale ? "Disconnected 💤" : "Finished 💥") +
+        '</div></div><span class="board-score">' + fmt(r.score) + "</span></div>";
+    }
+    if (!finished) {
+      html += '<p class="friends-msg">Results update live while your friends keep flying!</p>';
+    }
+    el.innerHTML = html;
+    el.hidden = false;
+  }
+  function checkAllFinished() {
+    if (mp.status !== "playing" || !mp.players.length) return;
+    if (mp.finishAttemptRound === mp.round) return;
+    var now = Date.now();
+    for (var i = 0; i < mp.players.length; i++) {
+      var p = mp.players[i];
+      if (p.alive && (now - (p.updatedAtMs || 0)) <= 20000) return; /* someone still racing */
+    }
+    mp.finishAttemptRound = mp.round;
+    mpRoomRef().update({ status: "finished" }).catch(function () {
+      /* another racer (or the host) will mark it finished; don't retry-spam */
+    });
+  }
+  function cleanupMpLocal() {
+    if (mp.unsubRoom) { try { mp.unsubRoom(); } catch (err) { /* ignore */ } }
+    if (mp.unsubPlayers) { try { mp.unsubPlayers(); } catch (err) { /* ignore */ } }
+    mp.unsubRoom = null; mp.unsubPlayers = null;
+    mp.roomId = null; mp.code = ""; mp.hostUid = ""; mp.hostName = "";
+    mp.status = ""; mp.players = []; mp.botCount = 0; mp.startedAtMs = 0;
+    mp.startedRound = -1; mp.finalizedRound = -1;
+    mp.finishAttemptRound = -1; mp.endedRound = -1;
+    mp.invitedUids = {}; mp.copied = false; mp.syncWarned = false;
+    if (window.VoidRunnerGame && window.VoidRunnerGame.endMultiplayer) {
+      try { window.VoidRunnerGame.endMultiplayer(); } catch (err) { /* ignore */ }
+    }
+    renderMpResults();
+  }
+  function leaveRoom(announce) {
+    if (!mp.roomId || !cloud.db || !cloud.user) { cleanupMpLocal(); renderMultiplayer(); return; }
+    var roomRef = mpRoomRef();
+    var myRef = mpPlayersRef().doc(cloud.user.uid);
+    var wasStatus = mp.status;
+    var wasHost = mpIsHost();
+    var others = mpFreshPlayers().filter(function (p) {
+      return !cloud.user || p.uid !== cloud.user.uid;
+    });
+    var g = mpGameState();
+    var jobs = [];
+    if (wasStatus === "playing") {
+      /* keep the doc so final results still show this racer */
+      var finalData = { alive: false, updatedAtMs: Date.now() };
+      if (g.mode === "multi") {
+        finalData.score = Math.max(0, Math.floor(Number(g.score) || 0));
+      }
+      jobs.push(myRef.set(finalData, { merge: true }).catch(function () { /* ignore */ }));
+    } else {
+      jobs.push(myRef.delete().catch(function () { /* ignore */ }));
+    }
+    if (wasHost && others.length) {
+      jobs.push(roomRef.update({
+        hostUid: others[0].uid, hostName: others[0].username || "Pilot"
+      }).catch(function () { /* ignore */ }));
+    } else if (wasHost && !others.length) {
+      if (wasStatus === "playing") {
+        jobs.push(roomRef.update({ status: "finished" }).catch(function () { /* ignore */ }));
+      } else {
+        jobs.push(roomRef.delete().catch(function () { /* ignore */ }));
+      }
+    }
+    cleanupMpLocal();
+    if (announce) setMpMsg("You left the room. Create or join another one any time!", "good");
+    else renderMultiplayer();
+    Promise.all(jobs).catch(function () { /* leaving is best-effort */ });
+  }
+  function subscribeRoom() {
+    if (mp.unsubRoom) { try { mp.unsubRoom(); } catch (err) { /* ignore */ } }
+    if (mp.unsubPlayers) { try { mp.unsubPlayers(); } catch (err) { /* ignore */ } }
+    mp.unsubRoom = mpRoomRef().onSnapshot(function (snap) {
+      if (!mp.roomId) return;
+      if (!snap.exists) {
+        cleanupMpLocal();
+        setMpMsg("That room was closed by the host. Create a new one!", "warn");
+        return;
+      }
+      var d = snap.data() || {};
+      mp.code = String(d.code || mp.code);
+      mp.hostUid = String(d.hostUid || "");
+      mp.hostName = String(d.hostName || "");
+      mp.botsEnabled = d.botsEnabled !== false;
+      mp.botCount = Math.max(0, Math.floor(Number(d.botCount) || 0));
+      mp.round = Math.max(1, Math.floor(Number(d.round) || 1));
+      var startedMs = Math.floor(Number(d.startedAtMs) || 0);
+      if (!startedMs && d.startedAt && d.startedAt.toMillis) {
+        try { startedMs = d.startedAt.toMillis(); } catch (err) { startedMs = 0; }
+      }
+      if (startedMs) mp.startedAtMs = startedMs;
+      var prevStatus = mp.status;
+      mp.status = String(d.status || "lobby");
+      if (mp.status === "playing" && mp.startedRound !== mp.round) {
+        mp.startedRound = mp.round;
+        mp.finalizedRound = -1;
+        mp.endedRound = -1;
+        mp.syncWarned = false;
+        writeMyPlayer({ alive: true, score: 0, x: 0.5, y: 0.72 }).catch(function () { /* sync retries */ });
+        if (window.VoidRunnerGame && window.VoidRunnerGame.startMultiplayer) {
+          try {
+            window.VoidRunnerGame.startMultiplayer({
+              code: mp.code, botCount: mp.botCount,
+              seed: mp.code + "-" + mp.round,
+              startedAtMs: mp.startedAtMs || Date.now()
+            });
+          } catch (err) { /* ignore */ }
+        }
+        setMpMsg("🏁 Race started — good luck, pilot!", "good");
+      } else if (mp.status === "playing" && mp.startedAtMs &&
+                 window.VoidRunnerGame && window.VoidRunnerGame.setMultiplayerStart) {
+        try { window.VoidRunnerGame.setMultiplayerStart(mp.startedAtMs); } catch (err) { /* ignore */ }
+      }
+      if (mp.status === "lobby" && prevStatus !== "lobby" && mp.startedRound !== -1) {
+        /* host sent everyone back to the lobby for a rematch */
+        mp.startedRound = -1;
+        mp.finalizedRound = -1;
+        mp.finishAttemptRound = -1;
+        mp.endedRound = -1;
+        writeMyPlayer({ alive: false, score: 0 }).catch(function () { /* ignore */ });
+        if (window.VoidRunnerGame && window.VoidRunnerGame.endMultiplayer) {
+          try { window.VoidRunnerGame.endMultiplayer(); } catch (err) { /* ignore */ }
+        }
+        setMpMsg("🔄 Back in the lobby — host can start a rematch!", "good");
+      }
+      if (mp.status === "finished" && mp.endedRound !== mp.round) {
+        mp.endedRound = mp.round;
+        if (window.VoidRunnerGame && window.VoidRunnerGame.endMultiplayer) {
+          try { window.VoidRunnerGame.endMultiplayer(); } catch (err) { /* ignore */ }
+        }
+      }
+      pushRemotePlayers();
+      renderMultiplayer();
+      renderMpResults();
+    }, function (err) {
+      setMpMsg(mpErrorText(err, "Lost connection to the room — check your internet."), "warn");
+    });
+    mp.unsubPlayers = mpPlayersRef().onSnapshot(function (snap) {
+      if (!mp.roomId) return;
+      var rows = [];
+      snap.forEach(function (doc) {
+        var d = doc.data() || {};
+        rows.push({
+          uid: doc.id, username: String(d.username || "Pilot").slice(0, 40),
+          score: Math.floor(Number(d.score) || 0),
+          x: Number(d.x), y: Number(d.y), angle: Number(d.angle),
+          bank: Number(d.bank), skin: Math.floor(Number(d.skin) || 0),
+          alive: !!d.alive, updatedAtMs: Math.floor(Number(d.updatedAtMs) || 0),
+          joinedAtMs: Math.floor(Number(d.joinedAtMs) || 0)
+        });
+      });
+      rows.sort(function (a, b) { return (a.joinedAtMs || 0) - (b.joinedAtMs || 0); });
+      mp.players = rows;
+      pushRemotePlayers();
+      checkAllFinished();
+      renderMultiplayer();
+      renderMpResults();
+    }, function (err) {
+      setMpMsg(mpErrorText(err, "Lost connection to the racers — check your internet."), "warn");
+    });
+  }
+  function enterRoom(code) {
+    mp.roomId = "void_" + code;
+    mp.code = code;
+    mp.status = ""; mp.hostUid = ""; mp.hostName = "";
+    mp.players = []; mp.botCount = 0; mp.startedAtMs = 0;
+    mp.startedRound = -1;
+    mp.finalizedRound = -1;
+    mp.finishAttemptRound = -1;
+    mp.endedRound = -1;
+    mp.invitedUids = {};
+    subscribeRoom();
+    renderMultiplayer();
+  }
+  function requireMpLogin() {
+    if (cloud.offline) {
+      setMpMsg("Multiplayer is offline right now — check your connection and reload. Solo play still works!", "warn");
+      return false;
+    }
+    if (!cloud.ready || !cloud.db) {
+      setMpMsg("Connecting to multiplayer… try again in a second!", "warn");
+      return false;
+    }
+    if (!cloud.user) {
+      setMpMsg("Log in first (menu → PLAYER ACCOUNT) with a username + password or Google, then come back to play together!", "warn");
+      return false;
+    }
+    return true;
+  }
+  function createRoom() {
+    if (mp.busy || !requireMpLogin()) return;
+    if (mp.roomId) { setMpMsg("You're already in room " + mp.code + "!", "warn"); return; }
+    mp.busy = true;
+    setMpMsg("Creating your room…");
+    var letters = "ABCDEFGHJKMNPQRSTUVWXYZ";
+    function tryCode(attempt) {
+      var code = "";
+      for (var i = 0; i < 4; i++) code += letters.charAt(Math.floor(Math.random() * letters.length));
+      var ref = cloud.db.collection("rooms").doc("void_" + code);
+      return ref.get().then(function (snap) {
+        if (snap.exists && attempt < 8) return tryCode(attempt + 1);
+        if (snap.exists) throw new Error("busy");
+        var stamp = window.firebase.firestore.FieldValue.serverTimestamp();
+        return ref.set({
+          game: "void", code: code,
+          hostUid: cloud.user.uid, hostName: mpMyName(),
+          status: "lobby", botsEnabled: true, botCount: 0, round: 1,
+          createdAt: stamp, createdAtMs: Date.now(),
+          startedAt: null, startedAtMs: 0
+        }).then(function () {
+          mp.roomId = "void_" + code;
+          return writeMyPlayer({ alive: false, score: 0, joinedAtMs: Date.now() });
+        }).then(function () {
+          mp.busy = false;
+          enterRoom(code);
+          setMpMsg("🎉 Room " + code + " created! Share the code or invite friends below, then tap START RACE.", "good");
+        });
+      });
+    }
+    tryCode(0).catch(function (err) {
+      mp.busy = false;
+      mp.roomId = null;
+      setMpMsg(mpErrorText(err, "Couldn't create a room — check your connection and try again."), "warn");
+    });
+  }
+  function joinRoom(rawCode) {
+    if (mp.busy || !requireMpLogin()) return;
+    var code = String(rawCode || "").trim().toUpperCase();
+    if (!/^[A-Z0-9]{4}$/.test(code)) {
+      setMpMsg("Room codes are 4 letters — check the code and try again!", "warn");
+      return;
+    }
+    if (mp.roomId === "void_" + code) {
+      setMpMsg("You're already in room " + code + "!", "warn");
+      return;
+    }
+    mp.busy = true;
+    setMpMsg("Joining room " + code + "…");
+    var ref = cloud.db.collection("rooms").doc("void_" + code);
+    ref.get().then(function (snap) {
+      if (!snap.exists) {
+        var e = new Error("not-found"); e.code = "room/not-found"; throw e;
+      }
+      var d = snap.data() || {};
+      if (d.game && d.game !== "void") {
+        var e2 = new Error("wrong-game"); e2.code = "room/wrong-game"; throw e2;
+      }
+      return ref.collection("players").get().then(function (psnap) {
+        var now = Date.now(), fresh = 0, alreadyIn = false;
+        psnap.forEach(function (doc) {
+          var pd = doc.data() || {};
+          if (doc.id === cloud.user.uid) alreadyIn = true;
+          if (now - (Math.floor(Number(pd.updatedAtMs) || 0)) <= 30000) fresh++;
+        });
+        if (!alreadyIn && fresh >= MP_MAX_RACERS) {
+          var e3 = new Error("full"); e3.code = "room/full"; throw e3;
+        }
+        if (mp.roomId) leaveRoom(false);
+        mp.roomId = "void_" + code;
+        var joiningRace = d.status === "playing";
+        return writeMyPlayer({
+          alive: joiningRace, score: 0, joinedAtMs: Date.now()
+        }).then(function () {
+          mp.busy = false;
+          mp.pendingJoinCode = "";
+          enterRoom(code);
+          setMpMsg(joiningRace
+            ? "🏁 You joined room " + code + " mid-race — go go go!"
+            : "🎉 You're in room " + code + "! Wait for the host to start the race.", "good");
+        });
+      });
+    }).catch(function (err) {
+      mp.busy = false;
+      if (!mp.roomId || mp.roomId === "void_" + code) mp.roomId = null;
+      var text;
+      if (err && err.code === "room/not-found") {
+        text = "No room with code " + code + " — check the letters, or ask your friend to create the room first!";
+      } else if (err && err.code === "room/full") {
+        text = "Room " + code + " is full (" + MP_MAX_RACERS + "/" + MP_MAX_RACERS + " racers) — try another room!";
+      } else if (err && err.code === "room/wrong-game") {
+        text = "That code is for a different game — ask for a Void Runner code!";
+      } else {
+        text = mpErrorText(err, "Couldn't join that room — check your connection and try again.");
+      }
+      setMpMsg(text, "warn");
+    });
+  }
+  function startRoomRace() {
+    if (mp.busy || !mp.roomId || !mpIsHost()) return;
+    if (mp.status !== "lobby" && mp.status !== "finished") return;
+    var fresh = mpFreshPlayers().length || 1;
+    var botCount = mp.botsEnabled ? Math.max(0, MP_MAX_RACERS - fresh) : 0;
+    mp.busy = true;
+    renderMultiplayer();
+    var update = {
+      status: "playing", botCount: botCount,
+      startedAt: window.firebase.firestore.FieldValue.serverTimestamp(),
+      startedAtMs: Date.now()
+    };
+    if (mp.status === "finished") update.round = mp.round + 1;
+    mpRoomRef().update(update).then(function () {
+      mp.busy = false;
+      renderMultiplayer();
+    }).catch(function (err) {
+      mp.busy = false;
+      setMpMsg(mpErrorText(err, "Couldn't start the race — try again."), "warn");
+    });
+  }
+  function rematchRoom() {
+    if (mp.busy || !mp.roomId || !mpIsHost() || mp.status !== "finished") return;
+    mp.busy = true;
+    renderMultiplayer();
+    mpRoomRef().update({
+      status: "lobby", round: mp.round + 1, botCount: 0,
+      startedAt: null, startedAtMs: 0
+    }).then(function () {
+      mp.busy = false;
+      renderMultiplayer();
+    }).catch(function (err) {
+      mp.busy = false;
+      setMpMsg(mpErrorText(err, "Couldn't reset the room — try again."), "warn");
+    });
+  }
+  function toggleBots() {
+    if (!mp.roomId || !mpIsHost() || mp.status !== "lobby") return;
+    var next = !mp.botsEnabled;
+    mp.botsEnabled = next;
+    renderMultiplayer();
+    mpRoomRef().update({ botsEnabled: next }).catch(function (err) {
+      mp.botsEnabled = !next;
+      setMpMsg(mpErrorText(err, "Couldn't change the bot setting — try again."), "warn");
+    });
+  }
+  function copyInvite() {
+    if (!mp.code) return;
+    var text = "🚀 Join my Void Runner multiplayer room! Code: " + mp.code + "\n" +
+      MP_PUBLIC_URL + "?room=" + mp.code;
+    function done() {
+      mp.copied = true;
+      setMpMsg("📋 Invite copied — paste it to your friends!", "good");
+      setTimeout(function () { mp.copied = false; renderMultiplayer(); }, 2500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        setMpMsg("Tell your friends the code: " + mp.code, "good");
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (err) { setMpMsg("Tell your friends the code: " + mp.code, "good"); }
+      document.body.removeChild(ta);
+    }
+  }
+  function sendInvite(uid, username) {
+    if (!mp.roomId || !uid) return;
+    if (cloud.user && uid === cloud.user.uid) {
+      setMpMsg("That's you! Invite a friend instead 😎", "warn");
+      return;
+    }
+    cloud.db.collection("invites").doc(uid).set({
+      game: "void", code: mp.code,
+      fromUid: cloud.user.uid, fromName: mpMyName(),
+      createdAtMs: Date.now(), status: "pending"
+    }).then(function () {
+      mp.invitedUids[uid] = true;
+      setMpMsg("✉️ Invite sent to @" + username + " — they'll see it when they open the game!", "good");
+    }).catch(function (err) {
+      setMpMsg(isPermError(err)
+        ? "Invites are activating on the server — for now, tell @" + username + " the room code: " + mp.code
+        : "Couldn't send that invite — tell them the room code: " + mp.code, "warn");
+    });
+  }
+  function inviteByUsername(raw) {
+    var username = String(raw || "").trim();
+    if (!mp.roomId) return;
+    if (!USERNAME_RE.test(username)) {
+      setMpMsg("Type your friend's exact username (3–16 letters, numbers or _).", "warn");
+      return;
+    }
+    setMpMsg("Finding @" + username + "…");
+    cloud.db.collection("usernames").doc(username.toLowerCase()).get().then(function (snap) {
+      if (!snap.exists || !(snap.data() || {}).uid) {
+        setMpMsg("No player called @" + username + " yet — check the spelling, or share the room code " + mp.code + "!", "warn");
+        return;
+      }
+      var d = snap.data() || {};
+      sendInvite(d.uid, d.username || username);
+    }).catch(function (err) {
+      setMpMsg(mpErrorText(err, "Couldn't find that player — share the room code " + mp.code + " instead!"), "warn");
+    });
+  }
+  function renderInviteToast() {
+    var el = document.getElementById("inviteToast");
+    if (!el) return;
+    var inv = mp.pendingInvite;
+    if (!inv || (mp.roomId && mp.code === inv.code)) {
+      el.className = "";
+      el.innerHTML = "";
+      return;
+    }
+    el.innerHTML = '<span class="inv-text">🌐 <b>' + escapeHtml(inv.fromName || "A friend") +
+      '</b> invited you to Void Runner room <b>' + escapeHtml(inv.code) + '</b>!</span>' +
+      '<button class="inv-join" type="button" data-mp-action="invite-join">JOIN</button>' +
+      '<button class="inv-x" type="button" data-mp-action="invite-dismiss" aria-label="Dismiss invite">✕</button>';
+    el.className = "show";
+  }
+  function dismissInvite(deleteDoc) {
+    if (mp.pendingInvite) {
+      mp.dismissedInvite = mp.pendingInvite.code + "@" + mp.pendingInvite.createdAtMs;
+    }
+    mp.pendingInvite = null;
+    renderInviteToast();
+    renderMultiplayer();
+    if (deleteDoc && cloud.db && cloud.user) {
+      cloud.db.collection("invites").doc(cloud.user.uid).delete()
+        .catch(function () { /* invite cleanup is best-effort */ });
+    }
+  }
+  function startInviteListener() {
+    stopInviteListener();
+    if (!cloud.db || !cloud.user) return;
+    var uid = cloud.user.uid;
+    mp.inviteUnsub = cloud.db.collection("invites").doc(uid).onSnapshot(function (snap) {
+      if (!cloud.user || cloud.user.uid !== uid) return;
+      if (!snap.exists) {
+        if (mp.pendingInvite) { mp.pendingInvite = null; renderInviteToast(); renderMultiplayer(); }
+        return;
+      }
+      var d = snap.data() || {};
+      var code = String(d.code || "").toUpperCase();
+      var created = Math.floor(Number(d.createdAtMs) || 0);
+      var fresh = created && (Date.now() - created) < 30 * 60 * 1000;
+      if (d.game !== "void" || !/^[A-Z0-9]{4}$/.test(code) || !fresh ||
+          mp.dismissedInvite === code + "@" + created ||
+          (d.fromUid && d.fromUid === uid)) {
+        return;
+      }
+      mp.pendingInvite = {
+        code: code, fromName: String(d.fromName || "A friend").slice(0, 40),
+        fromUid: d.fromUid || "", createdAtMs: created
+      };
+      renderInviteToast();
+      renderMultiplayer();
+    }, function () { /* invites are a bonus; room codes still work */ });
+  }
+  function stopInviteListener() {
+    if (mp.inviteUnsub) { try { mp.inviteUnsub(); } catch (err) { /* ignore */ } }
+    mp.inviteUnsub = null;
+    mp.pendingInvite = null;
+    renderInviteToast();
+  }
+  function mpPlayerRowHtml(p, now) {
+    var isMe = !!(cloud.user && p.uid === cloud.user.uid);
+    var stale = mpIsStale(p, now);
+    var tags = "";
+    if (p.uid === mp.hostUid) tags += '<span class="mp-tag host">👑 HOST</span>';
+    if (isMe) tags += '<span class="mp-tag you">YOU</span>';
+    var sub;
+    if (mp.status === "playing") sub = p.alive ? "🏁 Racing · " + fmt(p.score) + " pts" : "💥 Finished · " + fmt(p.score) + " pts";
+    else if (mp.status === "finished") sub = "🏆 " + fmt(p.score) + " pts";
+    else sub = stale ? "💤 Away" : "✅ In the lobby";
+    return '<div class="friend-row' + (isMe ? " me" : "") + (stale && !isMe ? " stale" : "") + '">' +
+      avatarHtml(p.username, true) +
+      '<div class="friend-meta"><div class="friend-name">' + escapeHtml(p.username) + "</div>" +
+      '<div class="friend-sub">' + sub + "</div></div>" + tags + "</div>";
+  }
+  function renderMultiplayer() {
+    var body = document.getElementById("mpBody");
+    if (!body) return;
+    var now = Date.now();
+    var fresh = mpFreshPlayers(now);
+    var sigParts = [
+      cloud.ready, cloud.offline, cloud.user ? cloud.user.uid : "",
+      cloud.username || "", mp.roomId || "", mp.status, mp.hostUid,
+      mp.botsEnabled, mp.botCount, mp.busy, mp.msg, mp.copied,
+      mp.pendingInvite ? mp.pendingInvite.code : "", mp.pendingJoinCode,
+      cloud.friends.map(function (f) { return f.uid; }).join(","),
+      Object.keys(mp.invitedUids).join(",")
+    ];
+    for (var i = 0; i < mp.players.length; i++) {
+      var p = mp.players[i];
+      sigParts.push(p.uid + ":" + p.username + ":" + p.score + ":" + (p.alive ? 1 : 0) +
+        ":" + (mpIsStale(p, now) ? 1 : 0));
+    }
+    if ((mp.status === "playing" || mp.status === "finished") &&
+        window.VoidRunnerGame && window.VoidRunnerGame.getBotStandings) {
+      try {
+        var botSig = window.VoidRunnerGame.getBotStandings() || [];
+        for (var bs = 0; bs < botSig.length; bs++) sigParts.push("bot:" + botSig[bs].score);
+      } catch (err) { /* ignore */ }
+    }
+    var sig = sigParts.join("|");
+    if (sig === mp.lastRenderSig) return;
+    mp.lastRenderSig = sig;
+    /* preserve anything being typed across live re-renders */
+    var joinEl = document.getElementById("mpJoinCode");
+    var inviteEl = document.getElementById("mpInviteName");
+    var joinVal = joinEl ? joinEl.value : (mp.pendingJoinCode || "");
+    var inviteVal = inviteEl ? inviteEl.value : "";
+    var focusId = document.activeElement && document.activeElement.id;
+    var html = "";
+    if (mp.msg) {
+      html += '<p class="friends-msg' + (mp.msgKind ? " " + mp.msgKind : "") + '">' +
+        escapeHtml(mp.msg) + "</p>";
+    }
+    if (cloud.offline) {
+      html += '<div class="mp-card"><h3>🌐 MULTIPLAYER OFFLINE</h3>' +
+        '<p class="mp-note">Accounts and multiplayer are offline right now — you can still play solo, Story and Ghost Race! Check your connection and reload to play together.</p></div>';
+    } else if (!cloud.ready) {
+      html += '<div class="mp-card"><h3>🌐 CONNECTING…</h3>' +
+        '<p class="mp-note">Connecting to multiplayer rooms…</p></div>';
+    } else if (!cloud.user) {
+      html += '<div class="mp-card"><h3>👤 LOG IN TO PLAY TOGETHER</h3>' +
+        '<p class="mp-note">Multiplayer needs your player account so friends can see your ship and username. ' +
+        'Make a <b>username + password</b> account or sign in with <b>Google</b> on the menu — it takes a few seconds!</p>' +
+        (mp.pendingJoinCode
+          ? '<p class="mp-note">You were invited to room <b>' + escapeHtml(mp.pendingJoinCode) +
+            '</b> — log in and you\'ll join it automatically! 🎉</p>'
+          : "") +
+        '<button class="mp-big-btn cyan" type="button" data-mp-action="goto-menu">GO TO MENU &amp; LOG IN</button></div>';
+    } else if (!mp.roomId) {
+      if (mp.pendingInvite) {
+        html += '<div class="mp-card"><h3>✉️ YOU\'RE INVITED!</h3>' +
+          '<p class="mp-note"><b>' + escapeHtml(mp.pendingInvite.fromName) +
+          '</b> invited you to room <b>' + escapeHtml(mp.pendingInvite.code) + '</b>.</p>' +
+          '<button class="mp-big-btn" type="button" data-mp-action="invite-join"' +
+          (mp.busy ? " disabled" : "") + '>🌐 JOIN ROOM ' + escapeHtml(mp.pendingInvite.code) + "</button></div>";
+      }
+      html += '<div class="mp-card"><h3>🚀 CREATE A ROOM</h3>' +
+        '<p class="mp-note">Start a room for up to <b>' + MP_MAX_RACERS + ' racers</b>. You\'ll get a 4-letter code to share — ' +
+        'friends join, you tap START, and everyone races live in the same sky. Empty spots fill with <b>🤖 BOT</b> ships so it\'s always a full race!</p>' +
+        '<button class="mp-big-btn" type="button" data-mp-action="create"' +
+        (mp.busy ? " disabled" : "") + '>' + (mp.busy ? "PLEASE WAIT…" : "🌐 CREATE ROOM") + "</button></div>";
+      html += '<div class="mp-card"><h3>🔑 JOIN A FRIEND\'S ROOM</h3>' +
+        '<p class="mp-note">Type the 4-letter code your friend shared:</p>' +
+        '<div class="mp-row"><label class="auth-field">ROOM CODE' +
+        '<input class="auth-input mp-code-input" id="mpJoinCode" type="text" maxlength="4" ' +
+        'autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD" value="' +
+        escapeHtml(joinVal) + '"></label>' +
+        '<button class="claim-btn" type="button" data-mp-action="join"' +
+        (mp.busy ? " disabled" : "") + '>JOIN</button></div></div>';
+    } else {
+      var isHost = mpIsHost();
+      var statusText = mp.status === "playing" ? "🏁 RACE IN PROGRESS"
+        : mp.status === "finished" ? "🏆 RACE FINISHED" : "⏳ WAITING IN LOBBY";
+      html += '<div class="mp-card"><div class="mp-code-label">ROOM CODE — SHARE IT!</div>' +
+        '<div class="mp-code">' + escapeHtml(mp.code) + "</div>" +
+        '<p class="mp-note" style="text-align:center">' + statusText + " · 👥 " +
+        fresh.length + "/" + MP_MAX_RACERS + " racers" +
+        (mp.status === "lobby" && mp.botsEnabled
+          ? " · 🤖 bots fill to " + MP_MAX_RACERS : "") + "</p>" +
+        '<button class="mp-big-btn cyan" type="button" data-mp-action="copy-invite">' +
+        (mp.copied ? "✓ INVITE COPIED!" : "📋 COPY INVITE LINK") + "</button></div>";
+      html += '<div class="mp-card"><h3>👥 RACERS</h3>';
+      var sorted = mp.players.slice();
+      if (mp.status === "playing" || mp.status === "finished") {
+        sorted.sort(function (a, b) { return b.score - a.score; });
+      }
+      for (var r = 0; r < sorted.length; r++) html += mpPlayerRowHtml(sorted[r], now);
+      if (mp.status === "lobby" && mp.botsEnabled) {
+        var botFill = Math.max(0, MP_MAX_RACERS - fresh.length);
+        for (var bf = 0; bf < botFill; bf++) {
+          html += '<div class="friend-row"><span class="friend-avatar sm" aria-hidden="true" ' +
+            'style="background:radial-gradient(circle at 35% 28%, #ddd6fe, #8b5cf6 55%, #4c1d95)">🤖</span>' +
+            '<div class="friend-meta"><div class="friend-name">BOT RACER</div>' +
+            '<div class="friend-sub">Fills an empty spot when the race starts</div></div>' +
+            '<span class="mp-tag bot">BOT</span></div>';
+        }
+      }
+      if (mp.status === "playing" || mp.status === "finished") {
+        var rows = mpResultRows();
+        for (var br = 0; br < rows.length; br++) {
+          if (!rows[br].bot) continue;
+          html += '<div class="friend-row"><span class="friend-avatar sm" aria-hidden="true" ' +
+            'style="background:radial-gradient(circle at 35% 28%, #ddd6fe, #8b5cf6 55%, #4c1d95)">🤖</span>' +
+            '<div class="friend-meta"><div class="friend-name">' + escapeHtml(rows[br].name) + "</div>" +
+            '<div class="friend-sub">' + (mp.status === "playing" ? "🏁 Racing" : "🏆 Finished") +
+            " · " + fmt(rows[br].score) + ' pts</div></div><span class="mp-tag bot">BOT</span></div>';
+        }
+      }
+      html += "</div>";
+      if (mp.status === "lobby") {
+        html += '<button class="mp-toggle" type="button" role="switch" aria-checked="' +
+          (mp.botsEnabled ? "true" : "false") + '" data-mp-action="toggle-bots"' +
+          (isHost ? "" : " disabled") + '><span class="pill" aria-hidden="true"></span>' +
+          "<span>🤖 <b>BOT racers fill empty spots</b> — always " + MP_MAX_RACERS + " racers" +
+          (isHost ? "" : " (host controls this)") + "</span></button>";
+        if (isHost) {
+          html += '<button class="mp-big-btn" type="button" data-mp-action="start"' +
+            (mp.busy ? " disabled" : "") + '>🏁 START RACE — ' +
+            (mp.botsEnabled ? MP_MAX_RACERS : Math.max(1, fresh.length)) + " RACERS</button>" +
+            '<p class="mp-note" style="text-align:center">Everyone in the lobby starts at the same time. Highest score wins!</p>';
+        } else {
+          html += '<p class="mp-note" style="text-align:center">⏳ Waiting for <b>' +
+            escapeHtml(mp.hostName || "the host") + "</b> to start the race…</p>";
+        }
+      } else if (mp.status === "playing") {
+        html += '<p class="mp-note" style="text-align:center">🏁 The race is on! Pause the game to peek at standings, or keep flying — highest score wins.</p>';
+      } else if (mp.status === "finished") {
+        var finalRows = mpResultRows();
+        if (finalRows.length) {
+          html += '<p class="friends-msg good">🏆 ' +
+            escapeHtml(finalRows[0].me ? "YOU WIN THE ROOM!" : finalRows[0].name + " WINS THE ROOM!") + "</p>";
+        }
+        if (isHost) {
+          html += '<button class="mp-big-btn gold" type="button" data-mp-action="rematch"' +
+            (mp.busy ? " disabled" : "") + '>🔄 REMATCH — BACK TO LOBBY</button>';
+        } else {
+          html += '<p class="mp-note" style="text-align:center">⏳ Waiting for <b>' +
+            escapeHtml(mp.hostName || "the host") + "</b> to set up a rematch…</p>";
+        }
+      }
+      /* invite friends into this room */
+      html += '<div class="mp-card"><h3>✉️ INVITE FRIENDS</h3>' +
+        '<div class="mp-row"><label class="auth-field">FRIEND\'S USERNAME' +
+        '<input class="auth-input" id="mpInviteName" type="text" maxlength="16" ' +
+        'autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. jamil7" value="' +
+        escapeHtml(inviteVal) + '"></label>' +
+        '<button class="claim-btn" type="button" data-mp-action="invite-username">INVITE</button></div>';
+      if (cloud.friends.length) {
+        html += '<div class="friends-section">👥 YOUR FRIENDS</div>';
+        for (var fi = 0; fi < cloud.friends.length; fi++) {
+          var fr = cloud.friends[fi];
+          var inRoom = mp.players.some(function (p) { return p.uid === fr.uid; });
+          var invited = !!mp.invitedUids[fr.uid];
+          html += '<div class="friend-row">' + avatarHtml(fr.username, true) +
+            '<div class="friend-meta"><div class="friend-name">@' + escapeHtml(fr.username) + "</div>" +
+            '<div class="friend-sub">🏆 Best: ' + fmt(fr.bestScore || 0) + "</div></div>" +
+            '<button class="mp-invite-btn" type="button" data-mp-action="invite-friend" data-uid="' +
+            escapeHtml(fr.uid || "") + '" data-username="' + escapeHtml(fr.username) + '"' +
+            (inRoom || invited || !fr.uid ? " disabled" : "") + ">" +
+            (inRoom ? "IN ROOM ✓" : invited ? "INVITED ✓" : "✉️ INVITE") + "</button></div>";
+        }
+      } else {
+        html += '<p class="mp-note">Add friends by username in the FRIENDS screen and they\'ll appear here for one-tap invites. Or just share the room code <b>' +
+          escapeHtml(mp.code) + "</b>!</p>";
+      }
+      html += "</div>";
+      html += '<button class="mp-leave-btn" type="button" data-mp-action="leave">🚪 LEAVE ROOM</button>';
+    }
+    body.innerHTML = html;
+    if (focusId === "mpJoinCode" || focusId === "mpInviteName") {
+      var again = document.getElementById(focusId);
+      if (again) {
+        again.focus();
+        try { again.setSelectionRange(again.value.length, again.value.length); } catch (err) { /* ignore */ }
+      }
+    }
+  }
+  /* Live sync: own ship position + score ~4-5 times a second while
+     racing, a slow heartbeat in the lobby so presence stays fresh. */
+  setInterval(function () {
+    mp.tickCount++;
+    if (mp.roomId && cloud.user && cloud.db) {
+      var now = Date.now();
+      var g = mpGameState();
+      if (mp.status === "playing" && mp.startedRound === mp.round) {
+        if (g.state === "playing") {
+          writeMyPlayer({ alive: true }).catch(function (err) {
+            if (!mp.syncWarned) {
+              mp.syncWarned = true;
+              setMpMsg(mpErrorText(err, "Multiplayer sync hiccup — your ship may pause on friends' screens."), "warn");
+              if (window.VoidRunnerGame && window.VoidRunnerGame.toast) {
+                try { window.VoidRunnerGame.toast("🌐 MULTIPLAYER SYNC HICCUP"); } catch (e2) { /* ignore */ }
+              }
+            }
+          });
+        } else if (g.state === "paused") {
+          if (now - mp.lastSyncAt > 2000) {
+            mp.lastSyncAt = now;
+            writeMyPlayer({ alive: true }).catch(function () { /* ignore */ });
+          }
+        } else if (mp.finalizedRound !== mp.round) {
+          mp.finalizedRound = mp.round;
+          writeMyPlayer({ alive: false }).catch(function () { /* ignore */ });
+        }
+      } else if (now - mp.lastBeatAt > 4000) {
+        mp.lastBeatAt = now;
+        writeMyPlayer({}).catch(function () { /* ignore */ });
+      }
+      checkAllFinished();
+    }
+    if (mp.tickCount % 9 === 0) renderMultiplayer(); /* stale + bot scores */
+  }, 220);
+  window.addEventListener("beforeunload", function () {
+    /* best-effort: stale timeouts clean up presence if this misses */
+    if (mp.roomId && cloud.db && cloud.user && mp.status !== "playing") {
+      try { mpPlayersRef().doc(cloud.user.uid).delete(); } catch (err) { /* ignore */ }
+    }
+  });
+
   /* ---------------- score saving ---------------- */
   function fetchOwnBest(user) {
     if (!cloud.db || !user) return Promise.resolve(null);
@@ -5613,6 +6846,12 @@
 
   function onGameOver(finalScore) {
     var final = Math.max(0, Math.min(10000000, Math.floor(Number(finalScore) || 0)));
+    /* multiplayer: mark this racer finished and show live room results */
+    if (mp.roomId && mp.status === "playing" && mp.startedRound === mp.round) {
+      mp.finalizedRound = mp.round;
+      writeMyPlayer({ alive: false, score: final }).catch(function () { /* sync retries */ });
+      renderMpResults();
+    }
     if (final <= 0) {
       cloud.pendingScore = null;
       setSaveStatus("Score some points on your next run to join the leaderboard!", "prompt");
@@ -5685,6 +6924,8 @@
   }
   function signOut() {
     if (!cloud.auth) return;
+    if (mp.roomId) leaveRoom(false);
+    stopInviteListener();
     cloud.pendingScore = null;
     cloud.username = null; cloud.usernameLower = null;
     cloud.friends = []; cloud.searchResult = null;
@@ -5692,6 +6933,43 @@
   }
 
   document.addEventListener("click", function (e) {
+    var mpEl = e.target;
+    while (mpEl && mpEl !== document && !(mpEl.getAttribute && mpEl.getAttribute("data-mp-action"))) {
+      mpEl = mpEl.parentNode;
+    }
+    if (mpEl && mpEl !== document && mpEl.getAttribute && mpEl.getAttribute("data-mp-action")) {
+      var mpAction = mpEl.getAttribute("data-mp-action");
+      if (mpAction === "create") createRoom();
+      else if (mpAction === "join") {
+        var joinInput = document.getElementById("mpJoinCode");
+        joinRoom(joinInput ? joinInput.value : "");
+      } else if (mpAction === "start") startRoomRace();
+      else if (mpAction === "rematch") rematchRoom();
+      else if (mpAction === "toggle-bots") toggleBots();
+      else if (mpAction === "copy-invite") copyInvite();
+      else if (mpAction === "leave") leaveRoom(true);
+      else if (mpAction === "invite-friend") {
+        sendInvite(mpEl.getAttribute("data-uid"), mpEl.getAttribute("data-username"));
+      } else if (mpAction === "invite-username") {
+        var inviteInput = document.getElementById("mpInviteName");
+        inviteByUsername(inviteInput ? inviteInput.value : "");
+      } else if (mpAction === "invite-join") {
+        if (mp.pendingInvite) {
+          var invCode = mp.pendingInvite.code;
+          dismissInvite(true);
+          if (window.VoidRunnerGame && window.VoidRunnerGame.openMultiplayer) {
+            try { window.VoidRunnerGame.openMultiplayer(); } catch (err) { /* ignore */ }
+          }
+          joinRoom(invCode);
+        }
+      } else if (mpAction === "invite-dismiss") dismissInvite(true);
+      else if (mpAction === "goto-menu") {
+        if (window.VoidRunnerGame && window.VoidRunnerGame.goMenu) {
+          try { window.VoidRunnerGame.goMenu(); } catch (err) { /* ignore */ }
+        }
+      }
+      return;
+    }
     var el = e.target;
     while (el && el !== document && !(el.getAttribute && el.getAttribute("data-cloud-action"))) {
       el = el.parentNode;
@@ -5729,6 +7007,12 @@
       e.preventDefault();
       clearTimeout(searchDebounce);
       searchFriend(e.target.value);
+    } else if (e.target.id === "mpJoinCode") {
+      e.preventDefault();
+      joinRoom(e.target.value);
+    } else if (e.target.id === "mpInviteName") {
+      e.preventDefault();
+      inviteByUsername(e.target.value);
     } else if (e.target.getAttribute && e.target.getAttribute("data-auth-field")) {
       e.preventDefault();
       var box = e.target.closest ? e.target.closest(".auth-box") : null;
@@ -5761,7 +7045,7 @@
     cloud.offline = true;
     cloud.ready = false;
     if (cloud.boardState === "loading") cloud.boardState = "offline";
-    renderAuth(); renderBoard();
+    renderAuth(); renderBoard(); renderMultiplayer();
   }
 
   function init() {
@@ -5798,6 +7082,9 @@
         cloud.userBest = null;
         cloud.username = null; cloud.usernameLower = null;
         cloud.friends = [];
+        if (mp.roomId) cleanupMpLocal();
+        stopInviteListener();
+        if (cloud.user) startInviteListener();
       }
       if (cloud.user) {
         if (!cloud.authBusy) { cloud.authMsg = ""; cloud.authMsgWarn = false; }
@@ -5805,8 +7092,17 @@
         fetchOwnBest(cloud.user).then(function () {
           if (cloud.pendingScore !== null) doSave();
         });
+        /* arrived from an invite link (?room=CODE): join automatically */
+        if (mp.pendingJoinCode && !mp.roomId) {
+          var joinCode = mp.pendingJoinCode;
+          setTimeout(function () {
+            if (cloud.user && !mp.roomId && mp.pendingJoinCode === joinCode) {
+              joinRoom(joinCode);
+            }
+          }, 600);
+        }
       }
-      renderAuth(); renderBoard(); renderFriends();
+      renderAuth(); renderBoard(); renderFriends(); renderMultiplayer();
     });
 
     /* Live global Top 10. Public read per the Firestore rules, so
@@ -5850,12 +7146,39 @@
      Firebase is still loading; the score saves once sign-in lands. */
   window.VoidRunnerCloud = {
     onGameOver: onGameOver,
-    onFriendsOpen: function () { renderFriends(); if (cloud.user) loadFriends(); }
+    onFriendsOpen: function () { renderFriends(); if (cloud.user) loadFriends(); },
+    onMultiplayerOpen: function () {
+      renderMultiplayer();
+      if (cloud.user) loadFriends();
+    },
+    onGameStart: function (mode) {
+      /* launching a solo/story/ghost run leaves any room lobby */
+      if (mode !== "multi" && mp.roomId) {
+        var code = mp.code;
+        leaveRoom(false);
+        setMpMsg("You left room " + code + " to play " +
+          (mode === "story" ? "Story" : mode === "ghost" ? "Ghost Race" : "solo") +
+          ". Create or join a room any time to play together!", "good");
+      }
+    }
   };
 
   renderAuth();
   renderBoard();
   renderFriends();
+  renderMultiplayer();
+  if (mp.pendingJoinCode && window.VoidRunnerGame && window.VoidRunnerGame.openMultiplayer) {
+    /* invite link: open the multiplayer panel with the code ready */
+    setTimeout(function () {
+      try {
+        if (mpGameState().state === "menu") window.VoidRunnerGame.openMultiplayer();
+      } catch (err) { /* ignore */ }
+      if (!cloud.user) {
+        setMpMsg("🎉 You were invited to room " + mp.pendingJoinCode +
+          "! Log in and you'll join automatically.", "good");
+      }
+    }, 350);
+  }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
   } else {
