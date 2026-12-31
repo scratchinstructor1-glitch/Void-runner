@@ -306,6 +306,83 @@
       0 0 0 3px rgba(255,255,255,.35), 0 0 24px rgba(255,255,255,.45), 0 10px 22px rgba(0,0,0,.5);
   }
 
+  /* coins + ship shop */
+  .coin-ic {
+    display: inline-block; width: 15px; height: 15px; border-radius: 50%;
+    vertical-align: -2px; margin-right: 5px; position: relative;
+    background: radial-gradient(circle at 35% 30%, #fffbeb, #fde68a 42%, #f59e0b 78%, #b45309);
+    border: 1px solid #fbbf24;
+    box-shadow: inset 0 0 0 2px rgba(146,64,14,.45), 0 0 9px rgba(245,158,11,.65);
+  }
+  .coin-ic::after {
+    content: "\2605"; position: absolute; inset: 0; display: grid; place-items: center;
+    font-size: 8px; color: #92400e; line-height: 1;
+  }
+  .coin-ic.sm { width: 12px; height: 12px; margin-right: 4px; vertical-align: -1px; }
+  .coin-ic.sm::after { font-size: 6.5px; }
+  .stat.coins { border-color: rgba(253,230,138,.55); }
+  .stat.coins .label { color: #fcd34d; }
+  .stat.coins .value { color: #fef3c7; text-shadow: 0 0 12px rgba(245,158,11,.7); }
+  .coin-balance {
+    display: inline-flex; align-items: center; gap: 2px; margin: 0 auto 10px;
+    font-family: "Orbitron", sans-serif; font-weight: 800; font-size: 15px; letter-spacing: .06em;
+    color: #fef3c7; padding: 6px 16px; border-radius: 999px;
+    background: linear-gradient(160deg, rgba(120,72,4,.55), rgba(30,18,4,.6));
+    border: 1px solid rgba(253,230,138,.65);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 0 22px rgba(245,158,11,.35);
+    text-shadow: 0 2px 8px rgba(0,0,0,.8);
+  }
+  .coin-balance .coin-ic { width: 18px; height: 18px; margin-right: 7px; }
+  .coin-balance .coin-ic::after { font-size: 10px; }
+  .skin-picker .earn-note {
+    font-size: 13px; font-weight: 600; color: #fde68a; margin: -2px 0 9px;
+    text-shadow: 0 2px 8px rgba(0,0,0,.9);
+  }
+  .skin-row { flex-wrap: wrap; }
+  .skin-btn .dot { position: relative; }
+  .skin-btn .status {
+    font-family: "Orbitron", sans-serif; font-size: 10.5px; font-weight: 800; letter-spacing: .06em;
+    padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    background: rgba(10,16,44,.72); border: 1px solid rgba(255,255,255,.3); color: #c7e6ff;
+  }
+  .skin-btn.locked .dot { filter: saturate(.3) brightness(.68); }
+  .skin-btn.locked .status { color: #fde68a; border-color: rgba(253,230,138,.55); }
+  .skin-btn.locked.can-afford .status {
+    background: linear-gradient(180deg, #fef3c7, #f59e0b); color: #451a03; border-color: #fde68a;
+    box-shadow: 0 0 16px rgba(245,158,11,.65);
+  }
+  .skin-btn.locked.can-afford .dot { filter: saturate(.75) brightness(.92); }
+  .skin-btn .lock-badge {
+    position: absolute; right: -5px; bottom: -5px; width: 19px; height: 19px; border-radius: 50%;
+    display: none; place-items: center; font-size: 10px; line-height: 1;
+    background: linear-gradient(160deg, #fef3c7, #f59e0b); color: #451a03;
+    border: 1.5px solid #fff7e0; box-shadow: 0 4px 10px rgba(0,0,0,.55);
+  }
+  .skin-btn.locked .lock-badge { display: grid; }
+  .skin-btn.selected .status { background: linear-gradient(180deg, #a5f3fc, #22d3ee); color: #03131f; border-color: #cffafe; }
+  .skin-btn.shake { animation: skinShake .4s ease; }
+  @keyframes skinShake {
+    0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); }
+    50% { transform: translateX(4px); } 75% { transform: translateX(-3px); }
+  }
+  .coin-recap {
+    margin-top: 14px; padding: 11px 22px 9px; border-radius: 16px; max-width: 520px;
+    background: linear-gradient(165deg, rgba(120,72,4,.5), rgba(24,14,2,.62) 65%, rgba(60,30,60,.45));
+    border: 1px solid rgba(253,230,138,.7);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 0 30px rgba(245,158,11,.35), 0 14px 34px rgba(0,0,0,.45);
+    backdrop-filter: blur(8px);
+  }
+  .coin-earned {
+    font-family: "Orbitron", sans-serif; font-weight: 900; letter-spacing: .1em;
+    font-size: clamp(22px, 6vw, 30px); color: #fde68a; line-height: 1.1;
+    text-shadow: 0 0 22px rgba(245,158,11,.8), 0 2px 10px rgba(0,0,0,.85);
+  }
+  .coin-earned .coin-ic { width: 24px; height: 24px; margin-right: 9px; vertical-align: -3px; }
+  .coin-earned .coin-ic::after { font-size: 13px; }
+  .coin-break { margin-top: 3px; font-size: 14.5px; font-weight: 600; color: #fde9c8; line-height: 1.4; }
+  .coin-hint { margin-top: 2px; font-size: 14.5px; font-weight: 700; color: #a5f3fc; line-height: 1.4; }
+  .coin-hint:empty { display: none; }
+
   .big-btn {
     position: relative; overflow: hidden;
     margin-top: 16px; border: 0; border-radius: 16px; padding: 16px 44px;
@@ -521,6 +598,7 @@
     </div>
     <div class="hud" aria-label="Game status">
       <div class="stat"><span class="label">SCORE</span><span class="value" id="scoreVal">0</span></div>
+      <div class="stat coins" title="Coins you have banked — spend them on ships in the shop"><span class="label">COINS</span><span class="value"><span class="coin-ic" aria-hidden="true"></span><span id="coinVal">0</span></span></div>
       <div class="stat"><span class="label">BEST</span><span class="value" id="bestVal">0</span></div>
       <button class="icon-btn" id="pauseBtn" type="button" aria-label="Pause game" title="Pause (P)">&#10073;&#10073;</button>
       <button class="icon-btn" id="soundBtn" type="button" aria-label="Mute sound" title="Sound on/off"></button>
@@ -551,14 +629,18 @@
           <span><b>Blasters</b> fire by themselves</span>
           <span><b>Space / DASH</b> to smash through</span>
           <span><b>Combo &times;12</b> = FEVER mode</span>
+          <span><b>Score &divide; 10</b> = coins for new ships</span>
         </div>
         <div class="skin-picker">
-          <div class="skin-title">CHOOSE YOUR SHIP</div>
+          <div class="skin-title">&#9733; SHIP SHOP &#9733;</div>
+          <div><span class="coin-balance"><span class="coin-ic" aria-hidden="true"></span><span id="shopCoins">0</span>&nbsp;COINS</span></div>
+          <p class="earn-note">Higher score = more coins! Score &divide; 10, +50 per dreadnought, +25 for a FEVER combo.</p>
           <div class="skin-row" id="skinRow">
-            <button class="skin-btn selected" type="button" data-skin="0" aria-label="Nova Cyan ship"><span class="dot" style="background: radial-gradient(circle at 35% 30%, #ecfeff, #22d3ee 55%, #155e75);"></span>NOVA</button>
-            <button class="skin-btn" type="button" data-skin="1" aria-label="Magenta Viper ship"><span class="dot" style="background: radial-gradient(circle at 35% 30%, #fdf2f8, #ec4899 55%, #831843);"></span>VIPER</button>
-            <button class="skin-btn" type="button" data-skin="2" aria-label="Solar Gold ship"><span class="dot" style="background: radial-gradient(circle at 35% 30%, #fffbeb, #f59e0b 55%, #92400e);"></span>SOLAR</button>
-            <button class="skin-btn" type="button" data-skin="3" aria-label="Venom Lime ship"><span class="dot" style="background: radial-gradient(circle at 35% 30%, #f7fee7, #84cc16 55%, #365314);"></span>VENOM</button>
+            <button class="skin-btn selected" type="button" data-skin="0" aria-label="Nova Cyan ship"><span class="dot" style="background: radial-gradient(circle at 35% 30%, #ecfeff, #22d3ee 55%, #155e75);"><span class="lock-badge" aria-hidden="true">&#128274;</span></span><span>NOVA</span><span class="status">FREE</span></button>
+            <button class="skin-btn" type="button" data-skin="1" aria-label="Magenta Viper ship"><span class="dot" style="background: radial-gradient(circle at 35% 30%, #fdf2f8, #ec4899 55%, #831843);"><span class="lock-badge" aria-hidden="true">&#128274;</span></span><span>VIPER</span><span class="status">100</span></button>
+            <button class="skin-btn" type="button" data-skin="3" aria-label="Venom Lime ship"><span class="dot" style="background: radial-gradient(circle at 35% 30%, #f7fee7, #84cc16 55%, #365314);"><span class="lock-badge" aria-hidden="true">&#128274;</span></span><span>VENOM</span><span class="status">250</span></button>
+            <button class="skin-btn" type="button" data-skin="2" aria-label="Solar Gold ship"><span class="dot" style="background: radial-gradient(circle at 35% 30%, #fffbeb, #f59e0b 55%, #92400e);"><span class="lock-badge" aria-hidden="true">&#128274;</span></span><span>SOLAR</span><span class="status">500</span></button>
+            <button class="skin-btn" type="button" data-skin="4" aria-label="Infinity Prism ship"><span class="dot" style="background: radial-gradient(circle at 35% 30%, #ffffff, #e879f9 38%, #818cf8 68%, #312e81);"><span class="lock-badge" aria-hidden="true">&#128274;</span></span><span>PRISM</span><span class="status">1,000</span></button>
           </div>
         </div>
         <button class="big-btn" id="startBtn" type="button">&#9654;&nbsp; LAUNCH</button>
@@ -583,7 +665,7 @@
       <p class="lede">Take a breath. The dreadnought will wait.</p>
       <button class="big-btn" id="resumeBtn" type="button">&#9654;&nbsp; RESUME</button>
       <button class="ghost-btn" id="restartFromPauseBtn" type="button">RESTART RUN</button>
-      <button class="ghost-btn" id="menuFromPauseBtn" type="button">CHANGE SHIP</button>
+      <button class="ghost-btn" id="menuFromPauseBtn" type="button">&#9733; SHIP SHOP</button>
     </section>
 
     <section class="overlay split" id="overScreen" hidden>
@@ -593,9 +675,14 @@
         <p class="rank" id="finalRank"></p>
         <div class="stat-grid" id="finalStats"></div>
         <div class="new-best" id="newBest" hidden>&#9733; NEW BEST &#9733;</div>
+        <div class="coin-recap" id="coinRecap">
+          <div class="coin-earned"><span class="coin-ic" aria-hidden="true"></span><span id="coinsEarned">+0 COINS</span></div>
+          <div class="coin-break" id="coinBreak"></div>
+          <div class="coin-hint" id="coinHint"></div>
+        </div>
         <p class="save-status" id="saveStatus" aria-live="polite" hidden></p>
         <button class="big-btn" id="againBtn" type="button">&#8635;&nbsp; FLY AGAIN</button>
-        <button class="ghost-btn" id="menuFromOverBtn" type="button">CHANGE SHIP</button>
+        <button class="ghost-btn" id="menuFromOverBtn" type="button">&#9733; SHIP SHOP</button>
         <button class="ghost-btn board-jump" id="overBoardBtn" type="button">VIEW LEADERBOARD &#8595;</button>
       </div>
       <aside class="menu-side" id="overSide">
@@ -624,6 +711,8 @@
   var stage = document.getElementById("stage");
   var scoreVal = document.getElementById("scoreVal");
   var bestVal = document.getElementById("bestVal");
+  var coinVal = document.getElementById("coinVal");
+  var shopCoinsEl = document.getElementById("shopCoins");
   var comboEl = document.getElementById("combo");
   var bannerEl = document.getElementById("banner");
   var toastEl = document.getElementById("toast");
@@ -673,29 +762,76 @@
 
   /* Ship skins */
   var SKINS = [
-    { name: "Nova Cyan", stripe: ["#a5f3fc", "#06b6d4", "#155e75"], wing: ["#e2e8f0", "#7d8aa5", "#0891b2", "#164e63"],
+    { name: "Nova Cyan", short: "NOVA", price: 0, stripe: ["#a5f3fc", "#06b6d4", "#155e75"], wing: ["#e2e8f0", "#7d8aa5", "#0891b2", "#164e63"],
       fin: "#0e7490", glow: "34,211,238", shadow: "rgba(34,211,238,0.65)",
       flame: [["rgba(255,251,235,0.95)", "rgba(251,191,36,0.88)", "rgba(249,115,22,0.45)", "rgba(244,114,182,0)"],
               ["rgba(255,255,255,1)", "rgba(253,230,138,0.8)", "rgba(251,191,36,0)"]],
       engine: ["rgba(251,191,36,0.42)", "rgba(244,114,182,0.16)"], bullet: "#67e8f9" },
-    { name: "Magenta Viper", stripe: ["#fbcfe8", "#ec4899", "#831843"], wing: ["#fdf2f8", "#c48bb0", "#db2777", "#500724"],
+    { name: "Magenta Viper", short: "VIPER", price: 100, stripe: ["#fbcfe8", "#ec4899", "#831843"], wing: ["#fdf2f8", "#c48bb0", "#db2777", "#500724"],
       fin: "#9d174d", glow: "244,114,182", shadow: "rgba(244,114,182,0.65)",
       flame: [["rgba(255,241,242,0.95)", "rgba(244,114,182,0.9)", "rgba(190,24,93,0.5)", "rgba(124,58,237,0)"],
               ["rgba(255,255,255,1)", "rgba(251,207,232,0.85)", "rgba(244,114,182,0)"]],
       engine: ["rgba(244,114,182,0.45)", "rgba(167,139,250,0.18)"], bullet: "#f9a8d4" },
-    { name: "Solar Gold", stripe: ["#fef3c7", "#f59e0b", "#92400e"], wing: ["#fffbeb", "#c9a86a", "#d97706", "#451a03"],
+    { name: "Solar Gold", short: "SOLAR", price: 500, stripe: ["#fef3c7", "#f59e0b", "#92400e"], wing: ["#fffbeb", "#c9a86a", "#d97706", "#451a03"],
       fin: "#b45309", glow: "251,191,36", shadow: "rgba(251,191,36,0.65)",
       flame: [["rgba(255,255,255,0.95)", "rgba(253,224,71,0.92)", "rgba(249,115,22,0.55)", "rgba(220,38,38,0)"],
               ["rgba(255,255,255,1)", "rgba(254,240,138,0.85)", "rgba(253,224,71,0)"]],
       engine: ["rgba(253,224,71,0.45)", "rgba(249,115,22,0.2)"], bullet: "#fde68a" },
-    { name: "Venom Lime", stripe: ["#ecfccb", "#84cc16", "#365314"], wing: ["#f7fee7", "#9db98a", "#65a30d", "#1a2e05"],
+    { name: "Venom Lime", short: "VENOM", price: 250, stripe: ["#ecfccb", "#84cc16", "#365314"], wing: ["#f7fee7", "#9db98a", "#65a30d", "#1a2e05"],
       fin: "#4d7c0f", glow: "163,230,53", shadow: "rgba(163,230,53,0.6)",
       flame: [["rgba(247,254,231,0.95)", "rgba(163,230,53,0.9)", "rgba(22,163,74,0.5)", "rgba(13,148,136,0)"],
               ["rgba(255,255,255,1)", "rgba(217,249,157,0.85)", "rgba(163,230,53,0)"]],
-      engine: ["rgba(163,230,53,0.42)", "rgba(45,212,191,0.18)"], bullet: "#bef264" }
+      engine: ["rgba(163,230,53,0.42)", "rgba(45,212,191,0.18)"], bullet: "#bef264" },
+    { name: "Infinity Prism", short: "PRISM", price: 1000, stripe: ["#ffffff", "#e879f9", "#6d28d9"], wing: ["#ffffff", "#c4b5fd", "#ec4899", "#312e81"],
+      fin: "#a21caf", glow: "232,121,249", shadow: "rgba(232,121,249,0.7)",
+      flame: [["rgba(255,255,255,0.97)", "rgba(103,232,249,0.92)", "rgba(232,121,249,0.55)", "rgba(124,58,237,0)"],
+              ["rgba(255,255,255,1)", "rgba(251,207,232,0.88)", "rgba(103,232,249,0)"]],
+      engine: ["rgba(232,121,249,0.48)", "rgba(103,232,249,0.22)"], bullet: "#f0abfc" }
   ];
   var skinIndex = 0;
   function skin() { return SKINS[skinIndex]; }
+
+  /* ================================================================
+     Coins + ship shop. Every run pays out coins from its score
+     (higher score = more coins); coins buy ship skins. Balance,
+     owned ships and the equipped ship are saved on this device.
+     ================================================================ */
+  var coins = 0;
+  var ownedSkins = [true, false, false, false, false];
+  var coinsAwarded = false; // one payout per run, never twice
+  function fmtNum(n) { return String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  (function loadWallet() {
+    try {
+      var c = parseInt(window.localStorage.getItem("voidRunnerCoins"), 10);
+      if (isFinite(c) && c > 0) coins = Math.min(c, 999999999);
+      var owned = JSON.parse(window.localStorage.getItem("voidRunnerOwnedSkins") || "[]");
+      if (owned && owned.length) {
+        for (var i = 0; i < SKINS.length; i++) ownedSkins[i] = !!owned[i];
+      }
+      ownedSkins[0] = true; // Nova is always free
+      var eq = parseInt(window.localStorage.getItem("voidRunnerSkin"), 10);
+      if (isFinite(eq) && SKINS[eq] && ownedSkins[eq]) skinIndex = eq;
+    } catch (err) { /* private mode etc: wallet just lives for this session */ }
+  })();
+  function saveWallet() {
+    try {
+      window.localStorage.setItem("voidRunnerCoins", String(coins));
+      window.localStorage.setItem("voidRunnerOwnedSkins", JSON.stringify(ownedSkins));
+      window.localStorage.setItem("voidRunnerSkin", String(skinIndex));
+    } catch (err) { /* session-only wallet */ }
+  }
+  function updateCoinsUI() {
+    if (coinVal) coinVal.textContent = fmtNum(coins);
+    if (shopCoinsEl) shopCoinsEl.textContent = fmtNum(coins);
+  }
+  /* The payout: score / 10, +50 per dreadnought downed,
+     +25 for a FEVER combo (x12) or +10 for a x6 combo. */
+  function coinsForRun(final) {
+    var base = Math.round(final / 10);
+    var bossBonus = bossKills * 50;
+    var comboBonus = bestCombo >= 12 ? 25 : (bestCombo >= 6 ? 10 : 0);
+    return { base: base, bossBonus: bossBonus, comboBonus: comboBonus, total: base + bossBonus + comboBonus };
+  }
 
   /* ================================================================
      Pre-rendered deep-space backdrop per zone: nebula, Milky Way
@@ -1020,6 +1156,18 @@
         (function (k) { setTimeout(function () { tone(notes[k], 0.34, "triangle", 0.13); }, 260 + k * 130); })(i);
       }
     },
+    coins: function () {
+      var notes = [988, 1319, 1568, 2093];
+      for (var i = 0; i < notes.length; i++) {
+        (function (k) { setTimeout(function () { tone(notes[k], 0.18, "sine", 0.11); }, k * 85); })(i);
+      }
+    },
+    buy: function () {
+      tone(784, 0.14, "triangle", 0.13);
+      setTimeout(function () { tone(1175, 0.16, "triangle", 0.13); }, 90);
+      setTimeout(function () { tone(1568, 0.3, "triangle", 0.14); }, 180);
+    },
+    denied: function () { tone(220, 0.16, "square", 0.06, 185); setTimeout(function () { tone(185, 0.2, "square", 0.06, 147); }, 130); },
     over: function () { tone(392, 0.3, "triangle", 0.14, 392); setTimeout(function () { tone(262, 0.55, "triangle", 0.14, 196); }, 240); }
   };
 
@@ -1124,7 +1272,7 @@
     score = 0; elapsed = 0; level = 1; levelTimer = 0;
     combo = 0; comboTimer = 0; bestCombo = 0;
     orbsCollected = 0; gemsCollected = 0; kills = 0; bossKills = 0;
-    hearts = MAX_HEARTS; fever = 0;
+    hearts = MAX_HEARTS; fever = 0; coinsAwarded = false;
     shake = 0; flash = 0; fireTimer = 0.35;
     spawnRock = 0.6; spawnOrb = 0.4; spawnPower = rand(7, 11);
     spawnDrone = rand(7, 10); spawnComet = rand(10, 15); spawnGem = rand(9, 14);
@@ -1142,6 +1290,7 @@
   }
 
   function startGame() {
+    if (!ownedSkins[skinIndex]) skinIndex = 0;
     ensureAudio(); startMusic();
     reset();
     state = "playing";
@@ -1166,6 +1315,7 @@
     combo = 0; fever = 0; hideCombo(); updateChips();
     startScreen.hidden = false; pauseScreen.hidden = true; overScreen.hidden = true;
     startScreen.scrollTop = 0;
+    updateCoinsUI(); updateShop();
   }
 
   function pauseGame() {
@@ -1222,6 +1372,35 @@
     }
     document.getElementById("finalStats").innerHTML = html;
     document.getElementById("newBest").hidden = !isBest;
+    /* Pay out the run's coins and show the breakdown. */
+    var payout = coinsForRun(final);
+    if (!coinsAwarded) {
+      coinsAwarded = true;
+      coins += payout.total;
+      saveWallet();
+    }
+    updateCoinsUI(); updateShop();
+    document.getElementById("coinsEarned").textContent = "+" + fmtNum(payout.total) + " COINS";
+    var breakParts = ["Score " + fmtNum(final) + " \u00f7 10 = " + fmtNum(payout.base)];
+    if (payout.bossBonus) breakParts.push("dreadnought bonus +" + fmtNum(payout.bossBonus));
+    if (payout.comboBonus) breakParts.push("combo bonus +" + fmtNum(payout.comboBonus));
+    document.getElementById("coinBreak").textContent =
+      breakParts.join(" \u00b7 ") + " \u00b7 Balance: " + fmtNum(coins) + " coins";
+    var hint = "";
+    var cheapest = null;
+    for (var si = 0; si < SKINS.length; si++) {
+      if (!ownedSkins[si] && (!cheapest || SKINS[si].price < cheapest.price)) cheapest = SKINS[si];
+    }
+    if (cheapest && coins >= cheapest.price) {
+      hint = "\u2605 You can afford the " + cheapest.short + " ship (" + fmtNum(cheapest.price) + " coins) in the SHIP SHOP!";
+    } else if (cheapest) {
+      hint = "Next ship: " + cheapest.short + " for " + fmtNum(cheapest.price) + " coins \u2014 " +
+        fmtNum(cheapest.price - coins) + " to go. Higher score = more coins!";
+    } else {
+      hint = "\u2605 You own every ship, Infinity Legend!";
+    }
+    document.getElementById("coinHint").textContent = hint;
+    if (payout.total > 0) setTimeout(function () { sfx.coins(); }, 650);
     setTimeout(function () {
       if (state === "over") { overScreen.hidden = false; overScreen.scrollTop = 0; }
     }, 750);
@@ -3397,20 +3576,61 @@
     else if (state === "paused") resumeGame();
   });
 
-  /* ship skin picker */
+  /* ship shop: tap an owned ship to equip it, tap a locked ship
+     to buy it with coins (and equip it straight away). */
   var skinBtns = document.querySelectorAll(".skin-btn");
+  function updateShop() {
+    for (var j = 0; j < skinBtns.length; j++) {
+      var idx = parseInt(skinBtns[j].getAttribute("data-skin"), 10) || 0;
+      var sk = SKINS[idx];
+      var owned = !!ownedSkins[idx];
+      var equipped = idx === skinIndex;
+      skinBtns[j].classList.toggle("selected", equipped);
+      skinBtns[j].classList.toggle("locked", !owned);
+      skinBtns[j].classList.toggle("can-afford", !owned && coins >= sk.price);
+      var status = skinBtns[j].querySelector(".status");
+      if (status) {
+        if (equipped) status.textContent = "EQUIPPED";
+        else if (owned) status.textContent = "OWNED";
+        else status.innerHTML = '<span class="coin-ic sm" aria-hidden="true"></span>' + fmtNum(sk.price);
+      }
+      skinBtns[j].setAttribute("aria-label",
+        sk.name + " ship" + (equipped ? ", equipped" : owned ? ", owned, tap to equip"
+          : ", locked, costs " + fmtNum(sk.price) + " coins" +
+            (coins >= sk.price ? ", tap to buy" : ", you need " + fmtNum(sk.price - coins) + " more coins")));
+    }
+  }
+  function equipSkin(idx, justBought) {
+    skinIndex = idx;
+    saveWallet();
+    updateCoinsUI(); updateShop();
+    ensureAudio(); startMusic();
+    if (justBought) sfx.buy(); else tone(740, 0.12, "triangle", 0.1, 1108);
+    burst(ship.x, ship.y, justBought ? 60 : 26,
+      [skin().bullet, "#fde68a", "#ffffff"], justBought ? 340 : 260, 0.7, 3.8);
+    shockwave(ship.x, ship.y, skin().glow, justBought ? 170 : 120);
+    showToast(justBought
+      ? "\u2605 " + skin().short + " UNLOCKED! \u2605"
+      : skin().name.toUpperCase() + " READY");
+  }
   for (var sbi = 0; sbi < skinBtns.length; sbi++) {
     (function (btn) {
       btn.addEventListener("click", function () {
-        skinIndex = parseInt(btn.getAttribute("data-skin"), 10) || 0;
-        for (var j = 0; j < skinBtns.length; j++) {
-          skinBtns[j].classList.toggle("selected", skinBtns[j] === btn);
+        var idx = parseInt(btn.getAttribute("data-skin"), 10) || 0;
+        if (ownedSkins[idx]) { equipSkin(idx, false); return; }
+        var price = SKINS[idx].price;
+        if (coins >= price) {
+          coins -= price;
+          ownedSkins[idx] = true;
+          equipSkin(idx, true);
+        } else {
+          ensureAudio(); startMusic();
+          sfx.denied();
+          btn.classList.remove("shake");
+          void btn.offsetWidth;
+          btn.classList.add("shake");
+          showToast("NEED " + fmtNum(price - coins) + " MORE COINS FOR " + SKINS[idx].short);
         }
-        ensureAudio(); startMusic();
-        tone(740, 0.12, "triangle", 0.1, 1108);
-        burst(ship.x, ship.y, 26, [skin().bullet, "#ffffff"], 260, 0.6, 3.6);
-        shockwave(ship.x, ship.y, skin().glow, 120);
-        showToast(skin().name.toUpperCase() + " READY");
       });
     })(skinBtns[sbi]);
   }
@@ -3433,6 +3653,8 @@
   resize();
   updateHud(true);
   updateHearts();
+  updateCoinsUI();
+  updateShop();
   requestAnimationFrame(frame);
 })();
 </script>
