@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { height: 100%; }
+  html, body { height: 100%; overscroll-behavior: none; }
   body {
     margin: 0;
     background:
@@ -206,7 +206,7 @@
   /* dash button (touch) */
   #dashBtn {
     position: absolute; right: 14px; bottom: 14px; z-index: 4;
-    width: 76px; height: 76px; border-radius: 50%;
+    width: 88px; height: 88px; border-radius: 50%;
     background: radial-gradient(circle at 35% 28%, rgba(255,255,255,.55), rgba(103,232,249,.34) 42%, rgba(8,145,178,.20) 72%, rgba(34,211,238,.08));
     border: 2px solid rgba(165,243,252,.8); color: #ecfeff;
     font-family: "Orbitron", sans-serif; font-weight: 800; font-size: 13px; letter-spacing: .14em;
@@ -729,7 +729,7 @@
   </header>
 
   <div id="stage">
-    <canvas id="game" aria-label="Void Runner game area. Drag, move your mouse, or use arrow keys or WASD to steer the ship. Your blasters fire by themselves. Press Space to dash."></canvas>
+    <canvas id="game" aria-label="Void Runner game area. Drag anywhere, move your mouse, or use arrow keys or WASD to steer the ship. Your blasters fire by themselves. Double-tap or press Space to dash."></canvas>
     <div id="hearts" aria-label="Hull hearts"></div>
     <div id="bossBar" hidden>
       <div class="boss-name">VOID DREADNOUGHT</div>
@@ -749,7 +749,7 @@
         <div class="infinity-badge">&#8734; INFINITY EDITION &#8734;</div>
         <p class="lede">Blasters armed, hunter drones incoming, and a dreadnought waiting in the dark. Blast the asteroids, grab the orbs and gems, chain combos into FEVER — and survive the boss.</p>
         <div class="how">
-          <span><b>Drag / mouse / WASD</b> to steer</span>
+          <span><b>Drag anywhere</b> to steer — lift to stop</span>
           <span><b>Blasters</b> fire by themselves</span>
           <span><b>Space / DASH</b> to smash through</span>
           <span><b>Combo &times;12</b> = FEVER mode</span>
@@ -856,7 +856,7 @@
       <p class="kicker">PILOT MANUAL</p>
       <h2 class="panel-title">HOW TO <span class="pink">PLAY</span></h2>
       <div class="how-list">
-        <div class="how-card"><span class="h-ic" aria-hidden="true">&#128377;</span><b>Steer</b> with drag, mouse, arrow keys or WASD. Your blasters fire by themselves!</div>
+        <div class="how-card"><span class="h-ic" aria-hidden="true">&#128377;</span><b>Steer</b> by dragging anywhere — the ship glides with your thumb and stops gently when you lift. Mouse, arrow keys and WASD work too. Your blasters fire by themselves!</div>
         <div class="how-card"><span class="h-ic" aria-hidden="true">&#9889;</span><b>Dash</b> with Space, Shift, double-tap or the DASH button to smash straight through rocks and drones.</div>
         <div class="how-card"><span class="h-ic" aria-hidden="true">&#127916;</span><b>Screen tilt:</b> the whole view leans and rolls as you turn, dash and fight the boss — like a camera. It never steers for you; your controls still fly the ship.</div>
         <div class="how-card"><span class="h-ic" aria-hidden="true">&#128293;</span>Chain orbs, gems, near misses and kills into a <b>combo</b>. Reach <b>&times;12 for FEVER mode</b> — double points and a rainbow trail!</div>
@@ -873,7 +873,7 @@
     </section>
   </div>
 
-  <footer>Steer with <b>drag, mouse, arrows or WASD</b> &middot; <b>Space</b> dashes &middot; screen <b>tilts as you turn</b> &middot; earn <b>badges</b> &middot; beware the <b>dreadnought</b></footer>
+  <footer>Steer with <b>drag anywhere, mouse, arrows or WASD</b> &middot; <b>double-tap / Space</b> dashes &middot; screen <b>tilts as you turn</b> &middot; earn <b>badges</b></footer>
 </div>
 
 <script>
@@ -905,11 +905,13 @@
   var badgeToast = document.getElementById("badgeToast");
   var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var W = 0, H = 0, DPR = 1;
+  var W = 0, H = 0, DPR = 1, maxDPR = 2;
   var bgCanvas = document.createElement("canvas");
   var bgTimer = null;
 
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  /* frame-rate independent smoothing factor for a given rate (per second) */
+  function smoothK(rate, dt) { return 1 - Math.exp(-rate * dt); }
   function rand(a, b) { return a + Math.random() * (b - a); }
   function dist2(ax, ay, bx, by) { var dx = ax - bx, dy = ay - by; return dx * dx + dy * dy; }
   function seeded(seed) {
@@ -1385,7 +1387,7 @@
 
   function resize() {
     var r = stage.getBoundingClientRect();
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    DPR = Math.min(window.devicePixelRatio || 1, maxDPR);
     W = Math.max(280, r.width); H = Math.max(320, r.height);
     canvas.width = Math.round(W * DPR);
     canvas.height = Math.round(H * DPR);
@@ -1394,6 +1396,8 @@
     else { clearTimeout(bgTimer); bgTimer = setTimeout(renderBackground, 90); }
     ship.x = clamp(ship.x, 24, W - 24);
     ship.y = clamp(ship.y, 24, H - 24);
+    pointer.x = clamp(pointer.x, 20, W - 20);
+    pointer.y = clamp(pointer.y, 20, H - 20);
     if (!ship.placed) { ship.x = W / 2; ship.y = H * 0.74; ship.tx = ship.x; ship.ty = ship.y; ship.placed = true; }
   }
 
@@ -1571,7 +1575,7 @@
   try { tiltEnabled = window.localStorage.getItem("voidRunnerTilt") !== "0"; } catch (err) { /* default on */ }
   var spawnRock = 0, spawnOrb = 0, spawnPower = 6, spawnDrone = 8, spawnComet = 12, spawnGem = 10;
   var ambientTimer = 0;
-  var fireTimer = 0.3, ghostTimer = 0;
+  var fireTimer = 0.3, ghostTimer = 0, trailTimer = 0;
   var rocks = [], orbs = [], powers = [], particles = [], floaters = [];
   var bullets = [], drones = [], comets = [], gems = [], plasma = [];
   var shockwaves = [], ghosts = [], stars = [], dust = [], meteors = [];
@@ -1581,11 +1585,20 @@
 
   var ship = {
     x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, r: 15, angle: -Math.PI / 2, bank: 0,
+    steerX: 0, steerY: -1, knockTime: 0,
     placed: false, invuln: 0, dashTime: 0, dashCd: 0, trail: []
   };
   var fx = { shield: false, magnet: 0, slow: 0, double: 0, weapon: 0 };
   var keys = {};
-  var pointer = { active: false, x: 0, y: 0, using: false };
+  /* pointer.x/y is the steering target. Touch drags are relative:
+     the target starts at the ship and follows the thumb's movement
+     (amplified a little), so the ship never jumps to your finger. */
+  var pointer = {
+    active: false, using: false, id: null, type: "",
+    x: 0, y: 0, curX: 0, curY: 0,
+    startX: 0, startY: 0, shipX: 0, shipY: 0,
+    lastTapAt: 0, lastTapX: 0, lastTapY: 0
+  };
 
   var STAR_COLORS = ["#ffffff", "#dbeafe", "#bfdbfe", "#fef3c7", "#fde68a", "#fbcfe8", "#a5f3fc"];
   for (var i = 0; i < 230; i++) {
@@ -1619,8 +1632,11 @@
     fx = { shield: false, magnet: 0, slow: 0, double: 0, weapon: 0 };
     ship.x = W / 2; ship.y = H * 0.72; ship.tx = ship.x; ship.ty = ship.y;
     ship.vx = 0; ship.vy = 0; ship.bank = 0; ship.angle = -Math.PI / 2;
+    ship.steerX = 0; ship.steerY = -1; ship.knockTime = 0;
     ship.invuln = 1.2; ship.dashTime = 0; ship.dashCd = 0; ship.trail = [];
-    pointer.using = false;
+    pointer.active = false; pointer.using = false; pointer.id = null;
+    pointer.x = ship.x; pointer.y = ship.y; pointer.lastTapAt = 0;
+    keys = {};
     bossBar.hidden = true;
     updateHud(true); updateChips(); updateHearts(); hideCombo();
   }
@@ -1650,7 +1666,8 @@
     comets = []; gems = []; plasma = []; ghosts = [];
     zoneIndex = 0; renderBackground();
     ship.x = W / 2; ship.y = H * 0.74; ship.vx = 0; ship.vy = 0;
-    ship.angle = -Math.PI / 2; ship.bank = 0; ship.trail = [];
+    ship.angle = -Math.PI / 2; ship.bank = 0; ship.trail = []; ship.knockTime = 0;
+    pointer.active = false; pointer.using = false; pointer.id = null; keys = {};
     combo = 0; fever = 0; hideCombo(); updateChips();
     hidePanels();
     startScreen.hidden = false; pauseScreen.hidden = true; overScreen.hidden = true;
@@ -1661,6 +1678,8 @@
   function pauseGame() {
     if (state !== "playing") return;
     state = "paused";
+    keys = {};
+    pointer.active = false; pointer.using = false; pointer.id = null; pointer.type = "";
     music.mode = "menu";
     document.body.classList.remove("playing");
     pauseScreen.hidden = false;
@@ -2152,8 +2171,15 @@
     addFloater(ship.x, ship.y - 38, hearts === 1 ? "LAST HEART!" : "HULL HIT!", "#fb7185", 20);
     // knock the ship away from the impact
     var dx = ship.x - fromX, dy = ship.y - fromY, m = Math.hypot(dx, dy) || 1;
-    ship.vx += (dx / m) * 380; ship.vy += (dy / m) * 380 + 120;
+    ship.vx = (dx / m) * 420; ship.vy = (dy / m) * 420 + 110;
+    ship.knockTime = 0.3;
     pointer.using = false;
+    if (pointer.active) {
+      // re-anchor the drag here so steering resumes from the new spot
+      pointer.startX = pointer.curX; pointer.startY = pointer.curY;
+      pointer.shipX = ship.x; pointer.shipY = ship.y;
+      pointer.x = ship.x; pointer.y = ship.y;
+    }
     sfx.hit();
     if (navigator.vibrate) navigator.vibrate(130);
     return false;
@@ -2163,11 +2189,14 @@
   function tryDash() {
     if (state !== "playing" || ship.dashCd > 0) return;
     ensureAudio();
-    ship.dashTime = 0.26; ship.dashCd = 1.3;
+    ship.dashTime = 0.24; ship.dashCd = 1.15;
     ship.invuln = Math.max(ship.invuln, 0.34);
-    var dx = ship.vx, dy = ship.vy, m = Math.hypot(dx, dy);
-    if (m < 30) { dx = Math.cos(ship.angle); dy = Math.sin(ship.angle); m = 1; }
-    ship.vx += (dx / m) * 620; ship.vy += (dy / m) * 620;
+    /* dash where you're steering (predictable), else where you're
+       moving, else where the nose points */
+    var dx = ship.steerX, dy = ship.steerY, m = Math.hypot(dx, dy);
+    if (m < 0.1) { dx = ship.vx; dy = ship.vy; m = Math.hypot(dx, dy); }
+    if (m < 0.1) { dx = Math.cos(ship.angle); dy = Math.sin(ship.angle); m = 1; }
+    ship.vx = (dx / m) * 900; ship.vy = (dy / m) * 900;
     tiltKick = clamp(-(dx / m) * 0.075, -0.075, 0.075);
     burst(ship.x, ship.y, 16, ["#67e8f9", "#a5f3fc", "#ffffff"], 240, 0.4, 3.5);
     sfx.dash();
@@ -2268,9 +2297,8 @@
         target = Math.sin(now / 3200) * 0.01;
       }
     }
-    var k = Math.min(1, dtRaw * (state === "playing" ? 7.5 : 3.2));
-    camRoll += (target - camRoll) * k;
-    camZoom += (zoomTarget - camZoom) * Math.min(1, dtRaw * 5);
+    camRoll += (target - camRoll) * smoothK(state === "playing" ? 6.5 : 3, dtRaw);
+    camZoom += (zoomTarget - camZoom) * smoothK(5, dtRaw);
     tiltKick *= Math.pow(0.015, dtRaw);
     if (Math.abs(tiltKick) < 0.0008) tiltKick = 0;
   }
@@ -2337,7 +2365,7 @@
         orbs[i].x += Math.sin(orbs[i].phase) * 22 * dtRaw;
         if (orbs[i].y > H + 26) orbs.splice(i, 1);
       }
-      if (state === "menu" && Math.random() < 0.6) {
+      if (state === "menu" && Math.random() < Math.min(1, dtRaw * 36)) {
         particles.push({
           x: ship.x + rand(-3, 3), y: ship.y + 20 + Math.sin(now / 620) * 7,
           vx: rand(-18, 18), vy: rand(80, 150),
@@ -2392,52 +2420,78 @@
     if (ship.invuln > 0) ship.invuln -= dtRaw;
     if (ship.dashTime > 0) ship.dashTime -= dtRaw;
     if (ship.dashCd > 0) ship.dashCd -= dtRaw;
-    dashBtn.classList.toggle("cooling", ship.dashCd > 0);
+    if (ship.knockTime > 0) ship.knockTime -= dtRaw;
+    var cooling = ship.dashCd > 0;
+    if (dashBtn.classList.contains("cooling") !== cooling) dashBtn.classList.toggle("cooling", cooling);
 
-    /* ---- ship movement ---- */
-    var ax = 0, ay = 0, KEY_ACC = 2600;
-    if (keys.left) ax -= KEY_ACC;
-    if (keys.right) ax += KEY_ACC;
-    if (keys.up) ay -= KEY_ACC;
-    if (keys.down) ay += KEY_ACC;
-    if (ax !== 0 || ay !== 0) {
+    /* ---- ship movement: one smooth steering model for every input.
+       The wanted velocity points at the target (or along the keys),
+       capped so the ship never teleports and easing out as it
+       arrives; the real velocity springs toward it, so starts,
+       stops and turns stay fluid at any frame rate. Dash and
+       knockback keep their momentum instead. ---- */
+    var maxSpeed = clamp(Math.min(W, H) * 1.95, 700, 980);
+    var wantX = 0, wantY = 0, steering = false;
+    var kx = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+    var ky = (keys.down ? 1 : 0) - (keys.up ? 1 : 0);
+    if (kx !== 0 || ky !== 0) {
       pointer.using = false;
-      ship.vx += ax * dtRaw; ship.vy += ay * dtRaw;
+      var km = Math.hypot(kx, ky);
+      wantX = (kx / km) * maxSpeed * 0.94;
+      wantY = (ky / km) * maxSpeed * 0.94;
+      steering = true;
     } else if (pointer.using) {
-      var k = 1 - Math.pow(0.0001, dtRaw);
-      var nx = ship.x + (pointer.x - ship.x) * Math.min(1, k * 1.9);
-      var ny = ship.y + (pointer.y - ship.y) * Math.min(1, k * 1.9);
-      ship.vx = (nx - ship.x) / Math.max(dtRaw, 0.001);
-      ship.vy = (ny - ship.y) / Math.max(dtRaw, 0.001);
-      ship.x = nx; ship.y = ny;
+      var pdx = pointer.x - ship.x, pdy = pointer.y - ship.y;
+      var pd = Math.hypot(pdx, pdy);
+      if (pd > 3) {
+        var wantSpeed = Math.min(maxSpeed, pd * 8);
+        wantX = (pdx / pd) * wantSpeed;
+        wantY = (pdy / pd) * wantSpeed;
+        steering = true;
+      }
     }
-    if (!(pointer.using && ax === 0 && ay === 0)) {
-      var damp = Math.pow(0.12, dtRaw);
-      if (ship.dashTime <= 0) { ship.vx *= damp; ship.vy *= damp; }
-      ship.x += ship.vx * dtRaw;
-      ship.y += ship.vy * dtRaw;
+    if (steering) {
+      var wm = Math.hypot(wantX, wantY) || 1;
+      ship.steerX = wantX / wm; ship.steerY = wantY / wm;
     }
-    ship.x = clamp(ship.x, 20, W - 20);
-    ship.y = clamp(ship.y, 20, H - 20);
+    if (ship.dashTime > 0 || ship.knockTime > 0) {
+      var drag = Math.pow(ship.dashTime > 0 ? 0.22 : 0.08, dtRaw);
+      ship.vx *= drag; ship.vy *= drag;
+    } else {
+      var sk = smoothK(steering ? 17 : 15, dtRaw);
+      ship.vx += (wantX - ship.vx) * sk;
+      ship.vy += (wantY - ship.vy) * sk;
+      if (!steering && Math.hypot(ship.vx, ship.vy) < 4) { ship.vx = 0; ship.vy = 0; }
+    }
+    ship.x += ship.vx * dtRaw;
+    ship.y += ship.vy * dtRaw;
+    if (ship.x < 20) { ship.x = 20; if (ship.vx < 0) ship.vx = 0; }
+    if (ship.x > W - 20) { ship.x = W - 20; if (ship.vx > 0) ship.vx = 0; }
+    if (ship.y < 20) { ship.y = 20; if (ship.vy < 0) ship.vy = 0; }
+    if (ship.y > H - 20) { ship.y = H - 20; if (ship.vy > 0) ship.vy = 0; }
     var spd = Math.hypot(ship.vx, ship.vy);
-    if (spd > 60) {
+    if (spd > 50) {
       var targetAngle = Math.atan2(ship.vy, ship.vx);
       var diff = targetAngle - ship.angle;
       while (diff > Math.PI) diff -= Math.PI * 2;
       while (diff < -Math.PI) diff += Math.PI * 2;
-      ship.angle += diff * Math.min(1, dtRaw * 14);
+      ship.angle += diff * smoothK(11, dtRaw);
     } else {
       var up = -Math.PI / 2, d2 = up - ship.angle;
       while (d2 > Math.PI) d2 -= Math.PI * 2;
       while (d2 < -Math.PI) d2 += Math.PI * 2;
-      ship.angle += d2 * Math.min(1, dtRaw * 5);
+      ship.angle += d2 * smoothK(6, dtRaw);
     }
-    var bankTarget = clamp(ship.vx / 1050, -0.55, 0.55);
-    ship.bank += (bankTarget - ship.bank) * Math.min(1, dtRaw * 8);
+    var bankTarget = clamp(ship.vx / 950, -0.5, 0.5);
+    ship.bank += (bankTarget - ship.bank) * smoothK(7.5, dtRaw);
 
     /* trail, ghosts, engine particles */
-    ship.trail.push({ x: ship.x - Math.cos(ship.angle) * 16, y: ship.y - Math.sin(ship.angle) * 16, life: 0.34 });
-    if (ship.trail.length > 26) ship.trail.shift();
+    trailTimer -= dtRaw;
+    if (trailTimer <= 0) {
+      trailTimer = 0.016;
+      ship.trail.push({ x: ship.x - Math.cos(ship.angle) * 16, y: ship.y - Math.sin(ship.angle) * 16, life: 0.34 });
+      if (ship.trail.length > 26) ship.trail.shift();
+    }
     for (i = ship.trail.length - 1; i >= 0; i--) {
       ship.trail[i].life -= dtRaw;
       if (ship.trail[i].life <= 0) ship.trail.splice(i, 1);
@@ -2449,7 +2503,7 @@
         ghosts.push({ x: ship.x, y: ship.y, angle: ship.angle, bank: ship.bank, life: 0.34, max: 0.34 });
       }
     }
-    if (Math.random() < 0.9) {
+    if (Math.random() < Math.min(1, dtRaw * 54)) {
       particles.push({
         x: ship.x - Math.cos(ship.angle) * 19 + rand(-3, 3),
         y: ship.y - Math.sin(ship.angle) * 19 + rand(-3, 3),
@@ -3761,6 +3815,20 @@
     }
     ctx.globalCompositeOperation = "source-over";
 
+    /* steering target ring: shows where the ship is gliding to */
+    if (state === "playing" && pointer.using &&
+        Math.hypot(pointer.x - ship.x, pointer.y - ship.y) > 26) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(" + skin().glow + ",0.55)";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 6]);
+      ctx.beginPath(); ctx.arc(pointer.x, pointer.y, 13, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "rgba(255,255,255,0.75)";
+      ctx.beginPath(); ctx.arc(pointer.x, pointer.y, 2.4, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
     if (state !== "over") {
       var bob = state === "menu" && !reducedMotion ? Math.sin(now / 620) * 7 : 0;
       drawShip(now, bob);
@@ -3886,12 +3954,25 @@
     }
   }
 
-  /* ---------------- main loop ---------------- */
-  var last = performance.now();
+  /* ---------------- main loop ----------------
+     dt is capped at 1/30s so a hitch slows the game for a beat
+     instead of making everything jump. If frames stay slow on a
+     weaker phone, resolution steps down until it runs fluidly. */
+  var last = performance.now(), frameMsAvg = 16.7, slowFrames = 0;
   function frame(now) {
-    var dt = Math.min((now - last) / 1000, 0.05);
+    var rawMs = now - last;
     last = now;
-    update(dt, now);
+    if (state === "playing" && rawMs > 0 && rawMs < 120) {
+      frameMsAvg += (rawMs - frameMsAvg) * 0.05;
+      if (frameMsAvg > 20.5) {
+        if (++slowFrames > 110 && maxDPR > 1) {
+          maxDPR = maxDPR > 1.5 ? 1.5 : (maxDPR > 1.25 ? 1.25 : 1);
+          slowFrames = 0; frameMsAvg = 16.7;
+          resize();
+        }
+      } else if (slowFrames > 0) slowFrames--;
+    }
+    update(clamp(rawMs / 1000, 0, 1 / 30), now);
     draw(now);
     requestAnimationFrame(frame);
   }
@@ -3901,13 +3982,37 @@
     var r = canvas.getBoundingClientRect();
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   }
+  var TOUCH_SENSITIVITY = 1.3;
   canvas.addEventListener("pointerdown", function (e) {
     ensureAudio(); startMusic();
     if (state !== "playing") return;
+    if (pointer.active && e.pointerId !== pointer.id) return; // one steering finger
     var p = canvasPos(e);
     pointer.active = true; pointer.using = true;
-    pointer.x = p.x; pointer.y = p.y - 46;
-    if (e.pointerType === "mouse") pointer.y = p.y;
+    pointer.id = e.pointerId; pointer.type = e.pointerType;
+    pointer.curX = p.x; pointer.curY = p.y;
+    pointer.startX = p.x; pointer.startY = p.y;
+    if (e.pointerType === "mouse") {
+      pointer.shipX = ship.x; pointer.shipY = ship.y;
+      pointer.x = clamp(p.x, 20, W - 20);
+      pointer.y = clamp(p.y, 20, H - 20);
+    } else {
+      /* relative drag: target starts at the ship, so touching down
+         never yanks it; double-tap dashes where you're steering */
+      var nowMs = performance.now();
+      var isDoubleTap = nowMs - pointer.lastTapAt < 320 &&
+        Math.hypot(p.x - pointer.lastTapX, p.y - pointer.lastTapY) < 80;
+      pointer.lastTapAt = isDoubleTap ? 0 : nowMs;
+      pointer.lastTapX = p.x; pointer.lastTapY = p.y;
+      if (isDoubleTap) {
+        tryDash();
+        pointer.shipX = clamp(ship.x + ship.steerX * 190, 20, W - 20);
+        pointer.shipY = clamp(ship.y + ship.steerY * 190, 20, H - 20);
+      } else {
+        pointer.shipX = ship.x; pointer.shipY = ship.y;
+      }
+      pointer.x = pointer.shipX; pointer.y = pointer.shipY;
+    }
     if (canvas.setPointerCapture) {
       try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
     }
@@ -3915,17 +4020,42 @@
   });
   canvas.addEventListener("pointermove", function (e) {
     if (state !== "playing") return;
-    var p = canvasPos(e);
-    if (e.pointerType === "mouse" || pointer.active) {
+    var ev = e;
+    if (e.getCoalescedEvents) {
+      var list = e.getCoalescedEvents();
+      if (list && list.length) ev = list[list.length - 1];
+    }
+    var p = canvasPos(ev);
+    if (e.pointerType === "mouse") {
+      if (pointer.active && pointer.id !== e.pointerId) return;
       pointer.using = true;
-      pointer.x = p.x;
-      pointer.y = e.pointerType === "mouse" ? p.y : p.y - 46;
+      pointer.curX = p.x; pointer.curY = p.y;
+      pointer.x = clamp(p.x, 20, W - 20);
+      pointer.y = clamp(p.y, 20, H - 20);
+    } else if (pointer.active && e.pointerId === pointer.id) {
+      pointer.using = true;
+      pointer.curX = p.x; pointer.curY = p.y;
+      pointer.x = clamp(pointer.shipX + (p.x - pointer.startX) * TOUCH_SENSITIVITY, 20, W - 20);
+      pointer.y = clamp(pointer.shipY + (p.y - pointer.startY) * TOUCH_SENSITIVITY, 20, H - 20);
     }
   });
-  function endPointer() { pointer.active = false; }
+  function endPointer(e) {
+    if (pointer.id !== null && e.pointerId !== pointer.id) return;
+    var wasTouch = pointer.type !== "mouse";
+    pointer.active = false; pointer.id = null; pointer.type = "";
+    if (wasTouch) pointer.using = false; // lift your thumb, ship glides to a stop
+  }
   canvas.addEventListener("pointerup", endPointer);
   canvas.addEventListener("pointercancel", endPointer);
+  canvas.addEventListener("pointerleave", function (e) {
+    if (e.pointerType === "mouse" && !pointer.active) pointer.using = false;
+  });
+  canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   canvas.addEventListener("dblclick", function (e) { e.preventDefault(); tryDash(); });
+  window.addEventListener("blur", function () {
+    keys = {};
+    pointer.active = false; pointer.using = false; pointer.id = null; pointer.type = "";
+  });
 
   dashBtn.addEventListener("pointerdown", function (e) {
     e.preventDefault(); e.stopPropagation(); tryDash();
