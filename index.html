@@ -4,7 +4,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
 <meta name="color-scheme" content="dark" />
-<link rel="icon" href="data:," />
+<meta name="theme-color" content="#02030d" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Void Runner" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/svg+xml" href="icon-192.svg" />
+<link rel="apple-touch-icon" href="icon-512.svg" />
 <title>Void Runner: Infinity Edition — a surprise game for Jamil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1007,6 +1014,7 @@
           <button class="action-btn violet" id="menuHowBtn" type="button"><span class="ic" aria-hidden="true">?</span><span>HOW TO PLAY<span class="sub">controls &amp; tips</span></span></button>
           <button class="action-btn green" id="menuSoundBtn" type="button"><span class="ic" aria-hidden="true">&#128266;</span><span>SOUND<span class="sub sound-label">ON</span></span></button>
           <button class="action-btn" id="menuTiltBtn" type="button"><span class="ic" aria-hidden="true">&#127916;</span><span>SCREEN TILT<span class="sub tilt-label">ON</span></span></button>
+          <button class="action-btn cyan wide" id="menuInstallBtn" type="button"><span class="ic" aria-hidden="true">&#128241;</span><span>INSTALL APP<span class="sub">free &middot; adds Void Runner to your home screen</span></span></button>
         </div>
       </div>
       <aside class="menu-side" id="menuSide">
@@ -7183,6 +7191,43 @@
     document.addEventListener("DOMContentLoaded", init);
   } else {
     init();
+  }
+})();
+</script>
+<script>
+/* Void Runner PWA: install button + offline service worker (website only; harmless elsewhere). */
+(function () {
+  var deferred = null;
+  var btn = document.getElementById("menuInstallBtn");
+  function installed() {
+    return (window.matchMedia && (window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: fullscreen)").matches)) || window.navigator.standalone === true;
+  }
+  if (btn && installed()) { btn.querySelector("span:last-child").firstChild.textContent = "APP INSTALLED \u2713"; btn.disabled = true; }
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; });
+  window.addEventListener("appinstalled", function () { deferred = null; if (btn) { btn.querySelector("span:last-child").firstChild.textContent = "APP INSTALLED \u2713"; btn.disabled = true; } });
+  function help() {
+    var old = document.getElementById("installHelp"); if (old) old.remove();
+    var d = document.createElement("div"); d.id = "installHelp"; d.setAttribute("role", "dialog");
+    d.style.cssText = "position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(2,3,13,.78);padding:20px";
+    var embedded = window.self !== window.top;
+    d.innerHTML = '<div style="max-width:340px;background:#0b1030;border:2px solid #22d3ee;border-radius:18px;padding:22px;color:#e8f6ff;font-family:inherit;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.6)">' +
+      '<div style="font-size:40px">\uD83D\uDCF1</div><h3 style="margin:6px 0 10px;letter-spacing:.08em">INSTALL VOID RUNNER</h3>' +
+      (embedded
+        ? '<p style="margin:0 0 14px;line-height:1.45">Open the game website in Chrome, then tap <b>INSTALL APP</b> there:<br><b style="color:#67e8f9">scratchinstructor1-glitch.github.io/Void-runner</b></p>'
+        : '<p style="margin:0 0 14px;line-height:1.5;text-align:left">1. Tap Chrome\u2019s <b>\u22EE</b> menu (top right)<br>2. Tap <b>Install app</b> or <b>Add to Home screen</b><br>3. Tap <b>Install</b> \u2014 done! \uD83D\uDE80</p>') +
+      '<button type="button" style="background:linear-gradient(90deg,#0891b2,#7c3aed);color:#fff;border:0;border-radius:12px;padding:12px 28px;font-size:17px;font-weight:700;cursor:pointer">OK</button></div>';
+    d.querySelector("button").addEventListener("click", function () { d.remove(); });
+    d.addEventListener("click", function (e) { if (e.target === d) d.remove(); });
+    document.body.appendChild(d);
+  }
+  if (btn) btn.addEventListener("click", function () {
+    if (deferred) { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; }).catch(function () {}); }
+    else help();
+  });
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () { /* not the website (e.g. itch.io): play on as normal */ });
+    });
   }
 })();
 </script>
