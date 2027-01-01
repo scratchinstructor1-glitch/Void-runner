@@ -1,6 +1,6 @@
 /* Void Runner PWA service worker: offline app shell, fresh pages when online. */
-var CACHE = "void-runner-v3-auto";
-var SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.svg", "./icon-512.svg", "./icon-maskable-512.svg"];
+var CACHE = "void-runner-v4-logo";
+var SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192-v3.svg", "./icon-512-v3.svg", "./icon-maskable-512-v3.svg"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
 });
@@ -18,6 +18,13 @@ self.addEventListener("fetch", function (e) {
       caches.open(CACHE).then(function (c) { c.put("./index.html", copy); });
       return res;
     }).catch(function () { return caches.match("./index.html"); }));
+    return;
+  }
+  if (/manifest\.webmanifest|icon-.*\.svg/.test(url.pathname)) {
+    e.respondWith(fetch(e.request).then(function (res) {
+      if (res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(e.request, copy); }); }
+      return res;
+    }).catch(function () { return caches.match(e.request); }));
     return;
   }
   e.respondWith(caches.match(e.request).then(function (hit) {

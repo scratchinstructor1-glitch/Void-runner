@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 512 512">
+<title>Void Runner Infinity Edition</title>
+<defs>
+<radialGradient id="bg" cx="68%" cy="12%" r="115%"><stop offset="0%" stop-color="#2b1065"/><stop offset="42%" stop-color="#0a1033"/><stop offset="100%" stop-color="#01020a"/></radialGradient>
+<radialGradient id="nebM" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ff2bd6" stop-opacity=".55"/><stop offset="100%" stop-color="#ff2bd6" stop-opacity="0"/></radialGradient>
+<radialGradient id="nebC" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#00e5ff" stop-opacity=".5"/><stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="inf" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00eaff"/><stop offset="38%" stop-color="#38bdf8"/><stop offset="58%" stop-color="#a855f7"/><stop offset="100%" stop-color="#ff00c8"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff3b0"/><stop offset="45%" stop-color="#f5c542"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+<linearGradient id="hull" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="38%" stop-color="#0f172a"/><stop offset="100%" stop-color="#020617"/></linearGradient>
+<linearGradient id="flameC" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#67e8f9"/><stop offset="100%" stop-color="#0891b2" stop-opacity="0"/></linearGradient>
+<linearGradient id="flameM" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#f0abfc"/><stop offset="100%" stop-color="#d946ef" stop-opacity="0"/></linearGradient>
+<radialGradient id="planet" cx="32%" cy="28%" r="85%"><stop offset="0%" stop-color="#155e75"/><stop offset="55%" stop-color="#082f49"/><stop offset="100%" stop-color="#020617"/></radialGradient>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<g transform="translate(256 256) scale(0.96) translate(-256 -256)">
+<ellipse cx="330" cy="150" rx="210" ry="130" fill="url(#nebM)"/>
+<ellipse cx="150" cy="330" rx="200" ry="150" fill="url(#nebC)"/>
+<ellipse cx="390" cy="360" rx="180" ry="130" fill="url(#nebC)" opacity=".7"/>
+<g fill="#ffffff"><circle cx="62" cy="76" r="4"/><circle cx="132" cy="44" r="3"/><circle cx="468" cy="238" r="3.5"/><circle cx="42" cy="220" r="3"/><circle cx="84" cy="452" r="4"/><circle cx="438" cy="458" r="3.5"/><circle cx="256" cy="36" r="3"/><circle cx="474" cy="76" r="3"/></g>
+<g fill="#fde68a"><path d="M104 118l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path d="M424 302l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M150 452l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></g>
+<!-- ringed planet -->
+<g transform="rotate(-16 402 108)">
+<ellipse cx="402" cy="108" rx="88" ry="24" fill="none" stroke="url(#gold)" stroke-width="9" opacity=".95"/>
+<ellipse cx="402" cy="108" rx="104" ry="30" fill="none" stroke="#67e8f9" stroke-width="3" opacity=".8"/>
+</g>
+<circle cx="402" cy="108" r="46" fill="url(#planet)"/>
+<path d="M362 84a46 46 0 0 1 62-24" fill="none" stroke="#a5f3fc" stroke-width="6" stroke-linecap="round"/>
+<g transform="rotate(-16 402 108)"><path d="M318 116a88 24 0 0 0 168 0" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/></g>
+<!-- infinity loop: gold rim, dark edge, neon body -->
+<g fill="none" stroke-linecap="round" filter="url(#glow)">
+<path d="M256 322 C198 228 74 208 74 322 C74 436 198 416 256 322 C314 228 438 208 438 322 C438 436 314 416 256 322" stroke="url(#gold)" stroke-width="86"/>
+<path d="M256 322 C198 228 74 208 74 322 C74 436 198 416 256 322 C314 228 438 208 438 322 C438 436 314 416 256 322" stroke="#050816" stroke-width="74"/>
+<path d="M256 322 C198 228 74 208 74 322 C74 436 198 416 256 322 C314 228 438 208 438 322 C438 436 314 416 256 322" stroke="url(#inf)" stroke-width="60"/>
+<path d="M110 272 C140 238 198 248 238 300" stroke="#ffffff" stroke-width="8" opacity=".75"/>
+<path d="M402 272 C372 238 314 248 274 300" stroke="#ffffff" stroke-width="8" opacity=".55"/>
+</g>
+<!-- twin engine flames over the crossing -->
+<polygon points="222,318 206,420 238,356 252,430 256,322" fill="url(#flameC)"/>
+<polygon points="290,318 306,420 274,356 260,430 256,322" fill="url(#flameM)"/>
+<!-- heroic ship -->
+<g filter="url(#glow)" stroke="#f8fafc" stroke-width="7" stroke-linejoin="round">
+<polygon points="256,62 300,196 392,300 372,338 300,300 292,344 256,322 220,344 212,300 140,338 120,300 212,196" fill="url(#hull)"/>
+</g>
+<polygon points="256,62 300,196 392,300 372,338 300,300 292,344 256,322" fill="#1e1b4b" opacity=".55"/>
+<polygon points="256,62 282,176 256,300 230,176" fill="#0ea5e9" opacity=".28"/>
+<ellipse cx="256" cy="150" rx="24" ry="48" fill="#082f49" stroke="url(#gold)" stroke-width="6"/>
+<ellipse cx="247" cy="132" rx="8" ry="22" fill="#a5f3fc"/>
+<g stroke="url(#gold)" stroke-width="9" stroke-linecap="round"><path d="M190 252l34 18"/><path d="M322 252l-34 18"/><path d="M238 252v44"/><path d="M274 252v44"/></g>
+<g stroke="#ff2bd6" stroke-width="7" stroke-linecap="round"><path d="M166 306l38-14"/><path d="M346 306l-38-14"/></g>
+<circle cx="256" cy="228" r="10" fill="#fde68a"/>
+</g>
+</svg>
