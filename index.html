@@ -939,13 +939,17 @@
     .big-btn, #combo, #toast, .skin-btn .dot { transition: none; }
     .big-btn::after, .brand h1, .infinity-badge, #combo.fever { animation: none; }
   }
+
+  .menu-logo { width:min(168px,42vw); height:auto; display:block; margin:0 auto 6px; border-radius:28px; box-shadow:0 0 34px rgba(0,234,255,.45),0 0 54px rgba(255,0,200,.35); }
+  .brand-logo { width:38px; height:38px; border-radius:10px; vertical-align:middle; margin-right:8px; box-shadow:0 0 14px rgba(0,234,255,.5); }
+  #updateToast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:10000; background:linear-gradient(90deg,#0891b2,#c026d3); color:#fff; border:2px solid #f5c542; border-radius:999px; padding:13px 22px; font-size:16px; font-weight:800; cursor:pointer; box-shadow:0 12px 34px rgba(0,0,0,.55); }
 </style>
 </head>
 <body>
 <div id="app">
   <header>
     <div class="brand">
-      <h1>VOID RUNNER</h1>
+      <h1><img class="brand-logo" src="icon-192.svg" alt="" onerror="this.remove()">VOID RUNNER</h1>
       <span class="for">infinity edition · for Jamil</span>
     </div>
     <div class="hud" aria-label="Game status">
@@ -977,6 +981,7 @@
 
     <section class="overlay split" id="startScreen">
       <div class="menu-main">
+        <img class="menu-logo" src="icon-512.svg" alt="Void Runner infinity ship logo" onerror="this.remove()">
         <p class="kicker">SURPRISE, JAMIL</p>
         <h2>VOID<br><span class="pink">RUNNER</span></h2>
         <div class="infinity-badge">&#8734; INFINITY EDITION &#8734;</div>
@@ -7224,9 +7229,45 @@
     if (deferred) { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; }).catch(function () {}); }
     else help();
   });
+  /* Auto-update: check for a new version on open / return, apply it by itself.
+     In the menu it reloads once automatically; mid-game it only shows a tap-to-update pill. */
   if ("serviceWorker" in navigator && location.protocol === "https:") {
+    var hadController = !!navigator.serviceWorker.controller;
+    var reloading = false;
+    function inMenu() {
+      var ids = ["startScreen", "pauseScreen", "overScreen"];
+      for (var i = 0; i < ids.length; i++) { var el = document.getElementById(ids[i]); if (el && !el.hidden) return true; }
+      return false;
+    }
+    function applyUpdate() {
+      if (reloading) return;
+      try {
+        if (sessionStorage.getItem("vr-auto-updated")) return; /* loop guard */
+        sessionStorage.setItem("vr-auto-updated", "1");
+      } catch (e) {}
+      reloading = true;
+      location.reload();
+    }
+    function showUpdateToast() {
+      if (document.getElementById("updateToast")) return;
+      var b = document.createElement("button");
+      b.id = "updateToast"; b.type = "button";
+      b.textContent = "\u2728 New version! Tap to update";
+      b.addEventListener("click", applyUpdate);
+      document.body.appendChild(b);
+    }
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadController) return; /* first install: nothing to update */
+      if (inMenu()) applyUpdate(); else showUpdateToast();
+    });
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js").catch(function () { /* not the website (e.g. itch.io): play on as normal */ });
+      navigator.serviceWorker.register("sw.js").then(function (reg) {
+        function check() { reg.update().catch(function () {}); }
+        check();
+        document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") check(); });
+        window.addEventListener("focus", check);
+        setInterval(check, 60000);
+      }).catch(function () { /* not the website (e.g. itch.io): play on as normal */ });
     });
   }
 })();

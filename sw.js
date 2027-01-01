@@ -1,5 +1,5 @@
 /* Void Runner PWA service worker: offline app shell, fresh pages when online. */
-var CACHE = "void-runner-v2-logo";
+var CACHE = "void-runner-v3-auto";
 var SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.svg", "./icon-512.svg", "./icon-maskable-512.svg"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
@@ -28,3 +28,5 @@ self.addEventListener("fetch", function (e) {
     return hit || net;
   }));
 });
+
+self.addEventListener("message", function (e) { if (e.data === "SKIP_WAITING") self.skipWaiting(); });
